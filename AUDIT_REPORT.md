@@ -304,3 +304,127 @@ Almost all internal navigation uses absolute `https://github.com/AkashSingh3031/
 | **P1 (High)** | Populate `3]. System Design/` (LLD + HLD), `1]. DSA + CP/2]. Competitive Programming/14]. AtCoder/Readme.md`, and empty CodeChef/Striver files (`STNGAME.cpp`, `6]. Stock buy and Sell.cpp`). | Empty content |
 | **P2 (Medium)** | Remove the 2,218 empty `Add Contents.txt` / `Add_context.txt` and 661 whitespace-only `Add Context.txt` files; deduplicate identical CodeChef `Div. 1-4` and project duplicates; archive/annotate discontinued platforms (Google Code Jam/Kick Start/Hash Code, `binarysearch.com`). | ~3,000+ junk/dup files |
 | **P3 (Low)** | Clean up CV dataset duplicates, check large binary assets / `package-lock.json` policy, and strip IPython `??` cells from the 4 CV notebooks. | Projects & media |
+
+---
+
+# Phase 2: Cleanup, Deduplication & URL-Safe Restructure
+
+**Branch:** `feat/v2-modernization` · **Date:** 2026-12-01 · **Status:** complete, uncommitted (awaiting maintainer commit)
+
+Phase 2 was started by one tool and finished by another. The first pass (`purge_placeholders.py`, `migrate_repo.py --apply`, `rewrite_links.py`, `build_catalog.py`) stopped with the work below unfinished; the completion pass is logged separately so nothing is double counted.
+
+## P2.1 Scripts (all in `scripts/`, all re-runnable; a second run reports 0 changes)
+
+| Script | Purpose |
+|---|---|
+| `purge_placeholders.py` | Purges placeholder `.txt`, corrupted `.xlsx`-as-`Readme.md`, legacy lockfiles; regenerates `REMAINING_STUBS.md` |
+| `migrate_repo.py` | First-pass dedup + `git mv` into the v2 tree; writes `_migration_map.json` |
+| `finish_migration.py` | Completion pass: leftover moves, rule-based dedup, final renames; regenerates `MIGRATION_MAP.md` |
+| `fix_project_refs.py` | Repairs code references broken by renamed project folders/files, then verifies them |
+| `fix_notebooks.py` | Classifies notebooks, replaces IPython `??` cells, `ast`-checks every code cell |
+| `rewrite_links.py` | Rewrites self-referential GitHub URLs and relative links from the migration map |
+| `update_docs.py` | Retires dead Google contest links; regenerates the `CONTRIBUTING.md` tree from the real layout |
+| `restore_platform_dirs.py` | Restores Xcode/Gradle-mandated folder names; writes `platform_dir_exceptions.txt` |
+| `check_links.py` | Verification gate: case-exact internal link checker |
+| `build_catalog.py` | Generates `catalog.json` / `CATALOG.md` from `content/` |
+
+## P2.2 Defects found in the first pass and fixed in the completion pass
+
+| # | Defect | Fix |
+|---|---|---|
+| 1 | **44 tracked files were never migrated.** `migrate_repo.py` parsed `git ls-files` with default path quoting, so every file with a non-ASCII character in its name (21 solutions containing a typographic `’`, 23 face-mask dataset images) failed the `exists()` check and was silently skipped, leaving `1]. DSA + CP/` and `4]. Projects/` on disk. | `finish_migration.py` reads `git ls-files -z` with `core.quotepath=off`; all 44 moved. |
+| 2 | Because those legacy folders still existed, `rewrite_links.py` treated **28 legacy links in `README.md` and 1 in `content/competitive-programming/README.md`** as valid and left them pointing at `1]. DSA + CP/...`. | Re-ran after the folders were gone: 32 links rewritten. |
+| 3 | 1 migrated file name still contained `=` (`0-0-u=458093892-...jpg`). | Renamed to `[a-z0-9.-]`. |
+| 4 | `Work@Tech` was slugified to the meaningless `work-tech`. | `git mv` to `work-at-tech`; 4 README links updated. |
+| 5 | **Renaming project-internal folders broke code that referenced them** (not detected by the first pass). | 62 references fixed by `fix_project_refs.py` — see P2.5. |
+| 6 | Only 212 duplicates were consolidated; 133 identical groups remained. | 99 more consolidated; 46 groups retained deliberately — see P2.4. |
+| 7 | `REMAINING_STUBS.md` listed pre-migration paths and missed a 1-byte `.rs` stub. | Regenerated with v2 paths; stub detection now covers every small text file. |
+| 8 | `AGENTS.md` Rule #2 named `refactor/v2-modernization`. | Now `feat/v2-modernization`. `CLAUDE.md` is a one-line `@AGENTS.md` import so the two cannot drift. |
+
+## P2.3 Purge (exact counts, from `git diff --cached --no-renames HEAD`)
+
+- Placeholder files removed: **2,883** = `Add Contents.txt` 2,219 + `Add Context.txt` 661 + `Add_context.txt` 3. (Phase 1 estimated 2,879; the request cited ~2,889.)
+- Corrupted blank `.xlsx` files saved as `Readme.md` (LeetCode Study Plan / Explore Card): **18**.
+- Legacy lockfiles removed from `legacy-archive/01-google-clone` and `02-netflix-clone`: **2**. Lockfiles remaining anywhere in the repo: **0**.
+- IDE / hosting cache files removed (`.idea/`, `.firebase/`): **8**.
+- Stale indexes retired: `Repository_Status.md`, `Learn.md` (**2**).
+- Genuine stubs kept for Phase 3/4: **7** (listed in `REMAINING_STUBS.md`).
+
+## P2.4 Deduplication
+
+**311 duplicate files consolidated** into a canonical path, each recorded in `MIGRATION_MAP.md` as `Consolidated duplicate`:
+
+| Pass | Files | Rules |
+|---|---|---|
+| First | 212 | CodeChef `Div. 1-4` copies; LeetCode contest vs problem copies; Coding Ninjas "Striver sheet" vs Striver sheet; HackerEarth Codemonk vs All Problems |
+| Completion | 99 | Face-mask dataset byte-identical images (85); Coding Ninjas "Striver sheet" copies hidden by defect #1 (7); GfG curated-list copies (3); HackerRank tree solutions mis-filed under stacks (3); stray `res/img.png` duplicate of `drawable/wind_icon.png` (1) |
+
+**46 identical groups (95 files) deliberately NOT consolidated**, because merging them would break something:
+
+- 37 groups are assets each project needs its own copy of to run standalone: `04-basic-notepad` / `05-advanced-notepad` icons + `TextEditor.py` (26), Create-React-App boilerplate shared by three React apps (8), analog-clock assets (2), `_img.jpg` shared by two JS demos (1).
+- 3 groups are platform-mandated twins (Android `ic_launcher.xml` / `ic_launcher_round.xml`, `ic_main*.xml`, Xcode `Contents.json`).
+- 6 groups are **content defects for Phase 3**, not storage duplicates — two different problems carrying the same file:
+  - `hackerrank/.../03-python/1-introduction/05-division.py` == `06-loops.py`
+  - `striver-sde-sheet/cpp/23-day-23-graph/leetcode/05-detect-a-cycle-in-undirected-graph-using-dfs.cpp` == `06-...-directed-graph-using-dfs.cpp`
+  - `.../23-day-23-graph/leetcode/04-...-undirected-graph-using-bfs.cpp` == `07-...-directed-graph-using-bfs.cpp`
+  - `.../17-day-17-binary-tree/leetcode/1-inorder-traversal.cpp` == `4-morris-inorder-traversal.cpp`
+  - `.../08-day-8-greedy-algorithm/geeksforgeeks/1-n-meetings-in-one-room.cpp` == `6-activity-selection.cpp` (plausibly legitimate)
+  - `.../12-day-12-heaps/leetcode/4-find-median-from-data-stream.cpp` == `.../22-day-22-.../2-find-median-in-a-stream-of-running-integers.cpp` (same problem listed on two days)
+
+## P2.5 Restructure and renames
+
+- **6,358 files moved with `git mv`** into `content/`, `roadmaps/`, `assets/`. Tracked files: 9,593 at `HEAD` -> 6,369 staged.
+- Java files keep `ClassName.java` casing; files inside projects that were already URL-safe keep their names (imports depend on them).
+- Defunct Google Code Jam / Kick Start / Hash Code solutions archived under `content/competitive-programming/legacy-archive/google-competitions/`. `codingcompetitions.withgoogle.com` was verified dead (HTTP 404, 2026-12-01); **33 links** repointed to `https://github.com/google/coding-competitions-archive` (verified HTTP 200) and a "discontinued" banner added.
+- 2021-era clones archived under `content/projects/legacy-archive/` (`01-google-clone`, `02-netflix-clone`, `008-real-time-face-mask-detection`).
+
+**Code references repaired after folder/file renames (62, `fix_project_refs.py`):**
+
+| Project | Change | Verification run |
+|---|---|---|
+| `23-hms-react-php-golang` | 29 imports across 8 files (`./Components/...` -> `./components/...`, `Routes`, `Patient`, `Doctor`, `Admin`, `Department`, `Feedback`) | All 60 relative imports resolve to a real file with exact case: **0 unresolved** |
+| `11-image-filter/src/main.py` | 25 `Output images` paths -> `output-images` | `compile()` OK; `ruff --select E9,F63,F7,F82` clean |
+| `008-real-time-face-mask-detection` | `face_detector\...` -> `face-detector/...` (also removes a Windows-only backslash path); dataset categories -> `with-mask` / `without-mask` | `compile()` OK; ruff clean |
+| `012-fault-detection-in-image` | `Test images` -> `test-images` in `.py` (2) and `.ipynb` (1) | `compile()` OK; notebook JSON + `ast` OK |
+| `01-linear-regression` | `Life Expectancy Data.csv` -> `life-expectancy-data.csv` | notebook JSON + `ast` OK |
+| `favouriteplaces` app icon | `Group 121.png` -> `group-121.png` in `Contents.json` | JSON parses |
+
+These were syntax/resolution checks only. **No project was built or executed** (no `npm install`, no TensorFlow/OpenCV/PyQt run).
+
+## P2.6 Platform-mandated folder names (approved exceptions to the `[a-z0-9-]` rule)
+
+The strict folder rule broke two toolchains whose folder names are part of the format. With maintainer approval (2026-12-01) the original names were restored by `scripts/restore_platform_dirs.py` (`git mv`, original names taken from the migration map) and are listed in `scripts/platform_dir_exceptions.txt`:
+
+- **iOS `favouriteplaces`** (16 folders): `FavouritePlaces.xcodeproj`, `project.xcworkspace`, `Aanuj.xcuserdatad` (x2), `FavouritePlaces`, `Assets.xcassets`, `AccentColor.colorset`, `AppIcon.appiconset`, `Documentation.docc`, `Places.xcdatamodeld`, `Model.xcdatamodel`, `Preview Content`, `Preview Assets.xcassets`, `Views`, `FavouritePlacesTests`, `FavouritePlacesUITests`.
+- **Android `weather-application`** (1 folder): `app/src/androidTest`.
+
+The project root folders and every file name remain URL-safe. Verification: all 14 group-relative `path =` entries in `project.pbxproj` resolve to an existing file/folder (0 missing). `xcodebuild -list` could **not** be run (only Command Line Tools are installed, no full Xcode), and no Gradle build was run, so neither project has been opened or built.
+
+## P2.7 Notebooks
+
+- 12 notebooks scanned; **all 12 are genuine ML / computer-vision / NLP notebooks and stay `.ipynb`**. There are no pure-note or DSA notebooks in the repository, so nothing was converted to `.md` + `.py`.
+- 4 IPython introspection cells replaced with `help(...)` (`mp_drawing.DrawingSpec??` in `002`, `003`, `006`; `mp_drawing.draw_landmarks??` in `004`). All code cells in all 12 notebooks now pass `ast.parse`. Notebooks were not executed.
+- Stored cell *outputs* in `fault-detection.ipynb` still print the old `Test image N.jpg` names (historical output, left untouched).
+
+## P2.8 Verification gate (final run)
+
+| Check | Command | Result |
+|---|---|---|
+| Non-URL-safe folder names under `content/`, `roadmaps/`, `scripts/`, `assets/` | `find ... -type d` vs `^[a-z0-9-]+$`, minus `scripts/platform_dir_exceptions.txt` | **0** unapproved; 17 approved platform exceptions (P2.6) |
+| File names outside `[A-Za-z0-9._-]` | `find ... -type f` | **0** |
+| Legacy top-level folders remaining | `git ls-files` | **0** |
+| Broken internal links | `scripts/check_links.py` (82 `.md`, 351 internal links, case-exact) | **0** |
+| Self-referential GitHub `tree/blob/raw` URLs | `scripts/check_links.py` | **0** |
+| Links with legacy `%5D` / `]. ` syntax | `scripts/check_links.py` | **0** |
+| Lockfiles | `find` | **0** |
+| Scripts | `py_compile` on all 10; `ruff --select E,F,W,B,I` | compile OK; 8 style findings remain in first-pass scripts (unused loop variables, `B023`), no errors |
+
+Not covered by the gate: the 3,402 external links were not fetched; `#anchor` fragments are not validated; links inside notebook Markdown cells are not checked.
+
+## P2.9 Carried into Phase 3
+
+- `content/dsa/problems/` does not exist yet: no existing file maps to it, and an empty folder or placeholder README would violate Rule 4.
+- 7 stubs in `REMAINING_STUBS.md`; 6 same-file-for-different-problem defects in P2.4.
+- First-pass authored READMEs (`roadmaps/*`, `content/dsa/patterns`, `content/system-design/*`, `blind-75-neetcode-150`, `apna-college`) are 226–1,062 bytes each and need real content.
+- `catalog.json` (760 KB) and `scripts/_migration_map.json` (1.7 MB) are generated artifacts; decide whether to commit or gitignore them.
+- All Phase 1 code defects (merge-conflict markers, compile failures) are untouched by Phase 2.

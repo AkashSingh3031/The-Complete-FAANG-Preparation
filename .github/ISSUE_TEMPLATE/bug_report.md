@@ -10,7 +10,7 @@ labels: 'bug'
 
 (A clear and concise description of what the bug is.)
 
-### Have you read the [Contributing Guidelines](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/CONTRIBUTING.md)?
+### Have you read the [Contributing Guidelines](../../CONTRIBUTING.md)?
 
 **Describe the bug**
 - A clear and concise description of what the bug is.

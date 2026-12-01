@@ -1,8 +1,8 @@
 <p align="center">
-    <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#readme" target="_blank"> <img src="https://readme-typing-svg.herokuapp.com?font=Tourney&center=true&vCenter=true&color=2CFF00&size=75&pause=750&width=1280&height=80&lines=The+Complete+FAANG+Preparation"/> </a>
+    <a href="README.md#readme" target="_blank"> <img src="https://readme-typing-svg.herokuapp.com?font=Tourney&center=true&vCenter=true&color=2CFF00&size=75&pause=750&width=1280&height=80&lines=The+Complete+FAANG+Preparation"/> </a>
 </p>
 
-[![FAANG](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/images/FAANGM.gif)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#readme)
+[![FAANG](assets/images/faangm.gif)](README.md#readme)
 
 <details open>
 	<summary align="center"><a align="center" href="#" target="_blank"><img align="center" src="https://custom-icon-badges.demolab.com/badge/Total_Views-black?style=plastic&logo=eye&logoColor=2CFF00" width="200px" height="40px" /></a></summary>	
@@ -12,7 +12,7 @@
 </details>
 
 [![Hello programmer Welcome to my profile](https://custom-icon-badges.demolab.com/badge/Hello,Programmer!-Welcome-orange.svg?style=flat&logo=github)](https://github.com/AkashSingh3031)
-[![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation)
+[![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](README.md)
 [![GitHub Streak](https://custom-icon-badges.demolab.com/badge/dynamic/json?logo=fire&logoColor=fff&color=orange&label=github%20streak&query=%24.currentStreak.length&suffix=%20days&url=https%3A%2F%2Fstreak-stats.demolab.com%2F%3Fuser%3DAkashSingh3031%26type%3Djson)](https://github.com/AkashSingh3031)
 [![Last Commit](https://custom-icon-badges.demolab.com/github/last-commit/AkashSingh3031/The-Complete-FAANG-Preparation?style=plastic&logo=history)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/commits/master)
 [![Awesome Contributors](https://custom-icon-badges.demolab.com/github/contributors/AkashSingh3031/The-Complete-FAANG-Preparation?label=Awesome%20Contributors&style=plastic&logo=heart-fill)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/graphs/contributors)
@@ -28,7 +28,7 @@
 [![GitHub Stars](https://custom-icon-badges.demolab.com/github/stars/AkashSingh3031/The-Complete-FAANG-Preparation?style=social&logo=star&logoColor=black)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/stargazers)
 [![GitHub Forks](https://custom-icon-badges.demolab.com/github/forks/AkashSingh3031/The-Complete-FAANG-Preparation?style=social&logo=fork&logoColor=black)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/network/members)
 [![GitHub Watchers](https://custom-icon-badges.demolab.com/github/watchers/AkashSingh3031/The-Complete-FAANG-Preparation?style=social&logo=eye&logoColor=black)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/watchers)
-[![License](https://custom-icon-badges.demolab.com/badge/License-MIT-red.svg?style=social&logo=law&logoColor=black)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/LICENSE)
+[![License](https://custom-icon-badges.demolab.com/badge/License-MIT-red.svg?style=social&logo=law&logoColor=black)](LICENSE)
 [![Size](https://custom-icon-badges.demolab.com/github/repo-size/AkashSingh3031/The-Complete-FAANG-Preparation?style=social&logo=file-code&logoColor=black&label=Repo%20Size%20)](https://github.com/AkashSingh3031)
 <!-- [![Lines of code](https://img.shields.io/tokei/lines/github/AkashSingh3031/The-Complete-FAANG-Preparation?style=social&logo=github&label=Lines%20of%20Code)](https://github.com/AkashSingh3031) -->
 <!-- 
@@ -146,7 +146,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 [![CLASS OF 2022 - Yearbook](https://user-images.githubusercontent.com/60146338/207295394-51549613-c597-4982-bd22-fb7894f02c13.png)](https://education.github.com/graduation/yearbook?sort=az&page=2&search=akashsingh3031#AkashSingh3031)</code>
 
 ## [`Welcome to The-Complete-FAANG-Preparation Discussions!`](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/discussions)
-<code>[![Discussion Tab](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/images/Discussion%20Tab.PNG)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/discussions)</code> -->
+<code>[![Discussion Tab](assets/images/discussion-tab.png)](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/discussions)</code> -->
 
 
 <div align="center">
@@ -164,7 +164,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 1. </th>
 			<th align="left" valign="top"> 
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#-tables"> 
+				<a href="README.md#-tables"> 
 					CodeStudio Learning Resources <br> Important Books
 				</a> 
 			</th>
@@ -174,11 +174,11 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 2. </th>
 			<th align="left" valign="top">
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#social-networks"> 
+				<a href="README.md#social-networks"> 
 					My Social Networks
 				</a> 
 				<br>
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#coding-profiles"> 
+				<a href="README.md#coding-profiles"> 
 					My Coding Profiles
 				</a> 
 			</th>
@@ -188,7 +188,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 3. </th>
 			<th align="left" valign="top">
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#-full-repository-status------learning-index-"> 
+				<a href="README.md#-full-repository-status------learning-index-"> 
 					Full Learning Path
 				</a> 
 			</th>
@@ -198,7 +198,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 4. </th>
 			<th align="left" valign="top">
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#-project-admin"> 
+				<a href="README.md#-project-admin"> 
 					Awesome Contributors ✨🎉
 				</a> 
 			</th>
@@ -208,7 +208,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 5. </th>
 			<th align="left" valign="top">
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#placed-students-in-awesome-Companies--1"> 
+				<a href="README.md#placed-students-in-awesome-Companies--1"> 
 					Placed Students in Awesome Companies ✨🎉
 				</a> 
 			</th>
@@ -218,7 +218,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 6. </th>
 			<th align="left" valign="top">
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#contributing-"> 
+				<a href="README.md#contributing-"> 
 					Contributing Guidelines [How to Contribute]
 				</a> 
 			</th>
@@ -228,7 +228,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 7. </th>
 			<th align="left" valign="top">
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#stargazers-over-time-"> 
+				<a href="README.md#stargazers-over-time-"> 
 					Stargazers Over Time 📊📈 Chart
 				</a> 
 			</th>
@@ -238,7 +238,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 		<tr>
 			<th valign="top"> 8. </th>
 			<th align="left" valign="top">
-				<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#mit-license-"> 
+				<a href="README.md#mit-license-"> 
 					MIT LICENSE 📜
 				</a> 
 			</th>
@@ -250,7 +250,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 
 <!--
 <p align="center">
-    <a href="https://bit.ly/3FvaHo9" target="_blank"> <img align="center" src="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/images/codestudio-1.png" width="500px" height="150px" /> </a> 
+    <a href="https://bit.ly/3FvaHo9" target="_blank"> <img align="center" src="assets/images/codestudio-1.png" width="500px" height="150px" /> </a> 
 </p>
 
 <div align="center">
@@ -395,10 +395,10 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 </div> -->
 
 <h1 align='center'>
-	<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/Repository_Status.md">
+	<a href="MIGRATION_MAP.md">
 		<code> Full Repository Status </code>
 	</a><br>
-	<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/Learn.md">
+	<a href="MIGRATION_MAP.md">
 	    <code> Learning Index </code>
 	</a>
 </h1>
@@ -422,7 +422,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 	                        <tr>
 	                            <th> 1. </th>
 	                            <th align="left"> 
-									<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/0%5D.%20Miscellaneous%20Stuff/Aptitude%20%26%20Reasoning"> 
+									<a href="content/cs-fundamentals"> 
 										Aptitude & Reasoning 
 									</a>
 	                            </th>
@@ -432,7 +432,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 	                        <tr>
 	                            <th> 2. </th>
 	                            <th align="left"> 
-									<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/0%5D.%20Miscellaneous%20Stuff/Basic%20Programming%20MCQs"> 
+									<a href="content/cs-fundamentals/mcqs"> 
 										Basic Programming MCQs 
 									</a>
 	                            </th>
@@ -442,7 +442,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 	                        <tr>
 	                            <th> 3. </th>
 	                            <th align="left"> 
-									<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/0%5D.%20Miscellaneous%20Stuff/Puzzles"> 
+									<a href="content/cs-fundamentals"> 
 										Puzzles 
 									</a>
 	                            </th>
@@ -467,7 +467,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th valign="top"> 1. </th>
                             <th align="left" valign="top"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/1%5D.%20DSA"> 
+								<a href="content/dsa/foundation"> 
 									DSA 
 								</a>
                             </th>
@@ -483,7 +483,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 1. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/1%5D.%20DSA/1%5D.%20Data%20Structures"> 
+												<a href="content/dsa/foundation/data-structures"> 
 													Data Structures 
 												</a>
 											</th>
@@ -493,7 +493,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 2. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/1%5D.%20DSA/2%5D.%20Algorithms"> 
+												<a href="content/dsa/foundation/algorithms"> 
 													Algorithms 
 												</a>
 											</th>
@@ -503,7 +503,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 3. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/1%5D.%20DSA/3%5D.%20450%20DSA%20by%20Love%20Babbar"> 
+												<a href="content/dsa/sheets/love-babbar-450"> 
 													450 DSA by Love Babbar 
 												</a>
 											</th>
@@ -513,7 +513,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 4. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/1%5D.%20DSA/4%5D.%20Striver%20Series"> 
+												<a href="content/dsa/sheets"> 
 													Striver Series 
 												</a>
 											</th>
@@ -523,7 +523,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 5. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/1%5D.%20DSA/5%5D.%20DSA%20Sheet%20by%20Apna%20College"> 
+												<a href="content/dsa/sheets/apna-college"> 
 													DSA Sheet by Apna College 
 												</a>
 											</th>
@@ -537,7 +537,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th valign="top"> 2. </th>
                             <th align="left" valign="top"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming"> 
+								<a href="content/competitive-programming/legacy-archive"> 
 									CP 
 								</a>
                             </th>
@@ -554,20 +554,20 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 1. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/01%5D.%20Google"> 
+												<a href="content/competitive-programming/legacy-archive/google-competitions"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Social%20Media/google.png" width="15" height="15"> Google 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/01%5D.%20Google/1%5D.%20Code%20Jam"> 
+												<a href="content/competitive-programming/legacy-archive/google-competitions/1-code-jam"> 
 													1️⃣Code Jam 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/01%5D.%20Google/2%5D.%20Hash%20Code"> 
+												<a href="content/competitive-programming/legacy-archive/google-competitions"> 
 													2️⃣Hash Code 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/01%5D.%20Google/3%5D.%20Kick%20Start"> 
+												<a href="content/competitive-programming/legacy-archive/google-competitions/3-kick-start"> 
 													3️⃣Kick Start 
 												</a>
 											</th>
@@ -577,16 +577,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 2. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/02%5D.%20Facebook"> 
+												<a href="content/competitive-programming/meta-facebook"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Social%20Media/meta.png" width="15" height="15"> Facebook (Meta) 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/02%5D.%20Facebook/1%5D.%20Hacker%20Cup"> 
+												<a href="content/competitive-programming/meta-facebook"> 
 													1️⃣Facebook Hackercup 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/02%5D.%20Facebook/2%5D.%20FB%20Hack"> 
+												<a href="content/competitive-programming/meta-facebook"> 
 													2️⃣FB Hack 
 												</a>
 											</th>
@@ -596,68 +596,68 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 3. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode"> 
+												<a href="content/competitive-programming/leetcode"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/LeetCode.png" width="15" height="15"> LeetCode
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/1%5D.%20Problems"> 
+												<a href="content/competitive-programming/leetcode/1-problems"> 
 													1️⃣Problems 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/2%5D.%20Contests"> 
+												<a href="content/competitive-programming"> 
 													2️⃣Contests 
 												</a> 
 													<br>&emsp; 
-													<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/2%5D.%20Contests/1%5D.%20Weekly%20Contests"> 
+													<a href="content/competitive-programming/leetcode"> 
 														📕Weekly Contests 
 													</a>
 													<br>&emsp; 
-													<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/2%5D.%20Contests/2%5D.%20Biweekly%20Contests"> 
+													<a href="content/competitive-programming/leetcode"> 
 														📕Biweekly Contests 
 													</a>
 												<br>
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan"> 
+												<a href="content/competitive-programming/leetcode"> 
 													3️⃣Study Plan 
 												</a>
 													<br>&emsp; 
-													<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/1%5D.%20Comprehensive%20Study%20Plans"> 
+													<a href="content/competitive-programming/leetcode"> 
 														📕Comprehensive Study Plans 
 													</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/1%5D.%20Comprehensive%20Study%20Plans/1%5D.%20LeetCode%2075"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖LeetCode 75 
 														</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/1%5D.%20Comprehensive%20Study%20Plans/2%5D.%20Data%20Structure"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖Data Structure 
 														</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/1%5D.%20Comprehensive%20Study%20Plans/3%5D.%20Algorithm"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖Algorithm 
 														</a>
 													<br>&emsp; 
-													<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/2%5D.%20In-Depth%20Topics"> 
+													<a href="content/competitive-programming/leetcode"> 
 														📕In-Depth Topics 
 													</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/2%5D.%20In-Depth%20Topics/1%5D.%20SQL"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖SQL	 
 														</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/2%5D.%20In-Depth%20Topics/2%5D.%20Programming%20Skills"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖Programming Skills 
 														</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/2%5D.%20In-Depth%20Topics/3%5D.%20Binary%20Search"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖Binary Search 
 														</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/2%5D.%20In-Depth%20Topics/4%5D.%20Graph%20Theory"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖Graph Theory 
 														</a>
 														<br>&emsp;&emsp; 
-														<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/03%5D.%20LeetCode/3%5D.%20Study%20Plan/2%5D.%20In-Depth%20Topics/5%5D.%20Dynamic%20Programming"> 
+														<a href="content/competitive-programming/leetcode"> 
 															📖Dynamic Programming 
 														</a>
 											</th>
@@ -667,16 +667,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 4. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/04%5D.%20Coding%20Ninjas"> 
+												<a href="content/competitive-programming/coding-ninjas"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/Coding%20Ninjas.png" width="18" height="15"> Coding Ninjas 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/04%5D.%20Coding%20Ninjas/1%5D.%20Practice"> 
+												<a href="content/competitive-programming/coding-ninjas/1-practice"> 
 													1️⃣Practice 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/04%5D.%20Coding%20Ninjas/2%5D.%20Contests"> 
+												<a href="content/competitive-programming/coding-ninjas/2-contests"> 
 													2️⃣Contests 
 												</a>
 											</th>
@@ -686,16 +686,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 5. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/05%5D.%20GeeksforGeeks"> 
+												<a href="content/competitive-programming/geeksforgeeks"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/GeeksforGeeks-1.png" width="15" height="12"> GeeksforGeeks 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/05%5D.%20GeeksforGeeks/1%5D.%20Problems"> 
+												<a href="content/competitive-programming/geeksforgeeks/1-problems"> 
 													1️⃣Problems 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/05%5D.%20GeeksforGeeks/2%5D.%20Events/Series"> 
+												<a href="content/competitive-programming/geeksforgeeks/2-events/series"> 
 													2️⃣Contests 
 												</a>
 											</th>
@@ -705,20 +705,20 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 6. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/06%5D.%20InterviewBit"> 
+												<a href="content/competitive-programming/interviewbit"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/InterviewBit.png" width="15" height="15"> InterviewBit 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/06%5D.%20InterviewBit/1%5D.%20Practice"> 
+												<a href="content/competitive-programming/interviewbit/1-practice"> 
 													1️⃣Practice 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/06%5D.%20InterviewBit/2%5D.%20Resources"> 
+												<a href="content/competitive-programming/interviewbit"> 
 													2️⃣Resources 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/06%5D.%20InterviewBit/3%5D.%20Contests/1%5D.%20CodeDrift"> 
+												<a href="content/competitive-programming/interviewbit"> 
 													3️⃣Contests 
 												</a>
 											</th>
@@ -728,20 +728,20 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 7. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/07%5D.%20PrepBytes"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/prepbytes.png" width="15" height="15"> PrepBytes 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/07%5D.%20PrepBytes/1%5D.%20Competitive%20Coding"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													1️⃣Competitive Coding 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/07%5D.%20PrepBytes/2%5D.%20Interview%20Coding"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													2️⃣Interview Coding 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/07%5D.%20PrepBytes/3%5D.%20Company%20Coding"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													3️⃣Company Coding 
 												</a>
 											</th>
@@ -751,20 +751,20 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 8. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/08%5D.%20Work%40Tech"> 
+												<a href="content/competitive-programming/work-at-tech"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/workattech.png" width="15" height="15"> Work@Tech 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/08%5D.%20Work%40Tech/1%5D.%20Basic%20Coding%20For%20Beginners"> 
+												<a href="content/competitive-programming/work-at-tech/1-basic-coding-for-beginners"> 
 													1️⃣Basic Coding For Beginners 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/08%5D.%20Work%40Tech/2%5D.%20Data%20Structures%20%26%20Algorithms"> 
+												<a href="content/competitive-programming/work-at-tech/2-data-structures-and-algorithms"> 
 													2️⃣Data Structures & Algorithms 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/08%5D.%20Work%40Tech/3%5D.%20Machine%20Coding"> 
+												<a href="content/competitive-programming/work-at-tech"> 
 													3️⃣Machine Coding 
 												</a>
 											</th>
@@ -774,24 +774,24 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 9. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/09%5D.%20CodeSignal"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/codesignal.png" width="15" height="15"> CodeSignal 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/09%5D.%20CodeSignal/1%5D.%20Arcade"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													1️⃣Arcade 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/09%5D.%20CodeSignal/2%5D.%20Interview%20Practice"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													2️⃣Interview Practice 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/09%5D.%20CodeSignal/3%5D.%20Challenges"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													3️⃣Challenges 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/09%5D.%20CodeSignal/4%5D.%20Company%20Challenges"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													4️⃣Company Challenges 
 												</a>
 											</th>
@@ -801,16 +801,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 10. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/10%5D.%20HackerRank"> 
+												<a href="content/competitive-programming/hackerrank"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/HackerRank.png" width="15" height="15"> HackerRank 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/10%5D.%20HackerRank/1%5D.%20Prepare"> 
+												<a href="content/competitive-programming/hackerrank/1-prepare"> 
 													1️⃣Prepare 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/10%5D.%20HackerRank/2%5D.%20Compete"> 
+												<a href="content/competitive-programming/hackerrank"> 
 													2️⃣Compete 
 												</a>
 											</th>
@@ -820,16 +820,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 11. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/11%5D.%20HackerEarth"> 
+												<a href="content/competitive-programming/hackerearth"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/HackerEarth.png" width="15" height="15"> HackerEarth 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/11%5D.%20HackerEarth/1%5D.%20Practice"> 
+												<a href="content/competitive-programming/hackerearth/1-practice"> 
 													1️⃣Practice 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/11%5D.%20HackerEarth/2%5D.%20Compete"> 
+												<a href="content/competitive-programming/hackerearth"> 
 													2️⃣Compete 
 												</a>
 											</th>
@@ -839,20 +839,20 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 12. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/12%5D.%20CodeChef"> 
+												<a href="content/competitive-programming/codechef"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/CodeChef.png" width="15" height="15"> CodeChef 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/12%5D.%20CodeChef/1%5D.%20Learn"> 
+												<a href="content/competitive-programming/codechef"> 
 													1️⃣Learn 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/12%5D.%20CodeChef/2%5D.%20Practice"> 
+												<a href="content/competitive-programming/codechef"> 
 													2️⃣Practice 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/12%5D.%20CodeChef/3%5D.%20Compete"> 
+												<a href="content/competitive-programming/codechef/3-compete"> 
 													3️⃣Compete 
 												</a>
 											</th>
@@ -862,16 +862,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 13. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/13%5D.%20CodeForces"> 
+												<a href="content/competitive-programming/codeforces"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/CodeForces.png" width="15" height="15"> CodeForces 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/13%5D.%20CodeForces/1%5D.%20Problem%20Set"> 
+												<a href="content/competitive-programming/codeforces/1-problem-set"> 
 													1️⃣Problem Set 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/13%5D.%20CodeForces/2%5D.%20Contests"> 
+												<a href="content/competitive-programming/codeforces/2-contests"> 
 													2️⃣Contests 
 												</a>
 											</th>
@@ -881,12 +881,12 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 14. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/14%5D.%20AtCoder"> 
+												<a href="content/competitive-programming/atcoder"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/AtCoder.png" width="15" height="15"> AtCoder 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/14%5D.%20AtCoder/Contest"> 
+												<a href="content/competitive-programming/atcoder"> 
 													1️⃣Contest 
 												</a>
 											</th>
@@ -896,16 +896,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 15. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/15%5D.%20Sphere%20Online%20Judge%20(SPOJ)"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/spoj.png" width="15" height="15"> Sphere Online Judge (SPOJ) 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/15%5D.%20Sphere%20Online%20Judge%20(SPOJ)/1%5D.%20Problems"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													1️⃣Problems 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/15%5D.%20Sphere%20Online%20Judge%20(SPOJ)/2%5D.%20Contests"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													2️⃣Contests 
 												</a>
 											</th>
@@ -915,16 +915,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 16. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/16%5D.%20LightOJ"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/lightoj.png" width="15" height="15"> LightOJ 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/16%5D.%20LightOJ/1%5D.%20Problems"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													1️⃣Problems 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/16%5D.%20LightOJ/2%5D.%20Compete"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													2️⃣Compete 
 												</a>
 											</th>
@@ -934,16 +934,16 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 17. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/17%5D.%20Toph"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/toph.png" width="15" height="15"> Toph 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/17%5D.%20Toph/1%5D.%20Problems"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													1️⃣Problems 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/17%5D.%20Toph/2%5D.%20Contests"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													2️⃣Contests 
 												</a>
 											</th>
@@ -953,7 +953,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 18. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/18%5D.%20Australian%20%20Maths%20Trust%20(AMT)"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/AMT.png" width="25" height="15"> Australian Maths Trust (AMT) 
 												</a>
 											</th>
@@ -965,20 +965,20 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
 										<tr>
 											<th> 19. </th>
 											<th align="left"> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/19%5D.%20CSES"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													<img src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Tech%20Tools/CSES.png" width="25" height="15"> CSES 
 												</a>
 											</th>
 											<th align="left">
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/19%5D.%20CSES/1%5D.%20CSES%20Problem%20Set"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													1️⃣CSES Problem Set 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/19%5D.%20CSES/2%5D.%20BOI%20Contest%20Collection"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													2️⃣BOI Contest Collection 
 												</a> 
 												<br> 
-												<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/1%5D.%20DSA%20%2B%20CP/2%5D.%20Competitive%20Programming/19%5D.%20CSES/3%5D.%20CEOI%20Contest%20Collection"> 
+												<a href="content/competitive-programming/legacy-archive"> 
 													3️⃣CEOI Contest Collection 
 												</a>
 											</th>
@@ -1006,7 +1006,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 1. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/2%5D.%20Technical%20Subjects/0%5D.%20Object%20Oriented%20Programming%20(OOP)"> 
+								<a href="content/cs-fundamentals/oops-and-concurrency"> 
 									OOP 
 								</a>
                             </th>
@@ -1016,7 +1016,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 2. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/2%5D.%20Technical%20Subjects/1%5D.%20Operating%20System%20(OS)"> 
+								<a href="content/cs-fundamentals/operating-systems"> 
 									OS 
 								</a>
                             </th>
@@ -1026,7 +1026,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 3. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/2%5D.%20Technical%20Subjects/2%5D.%20Database%20Management%20System%20(DBMS)"> 
+								<a href="content/cs-fundamentals/dbms-and-sql"> 
 									DBMS 
 								</a>
                             </th>
@@ -1036,7 +1036,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 4. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/2%5D.%20Technical%20Subjects/3%5D.%20Structured%20Query%20Language%20(SQL)"> 
+								<a href="content/cs-fundamentals/dbms-and-sql/sql"> 
 									SQL 
 								</a>
                             </th>
@@ -1046,7 +1046,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 5. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/2%5D.%20Technical%20Subjects/4%5D.%20Computer%20Network%20(CN)"> 
+								<a href="content/cs-fundamentals/computer-networks"> 
 									CN 
 								</a>
                             </th>
@@ -1069,7 +1069,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 1. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/3%5D.%20System%20Design/01%5D.%20Low%20Level%20Design"> 
+								<a href="content/system-design"> 
 									Low-Level Design
 								</a>
                             </th>
@@ -1079,7 +1079,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 2. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/3%5D.%20System%20Design/02%5D.%20High%20Level%20Design"> 
+								<a href="content/system-design"> 
 									High-Level Design 
 								</a>
                             </th>
@@ -1103,7 +1103,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 1. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/4%5D.%20Projects/Blockchain%20Development"> 
+								<a href="content/projects/blockchain"> 
 									Blockchain Development
 								</a>
                             </th>
@@ -1113,7 +1113,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 2. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/4%5D.%20Projects/Data%20Science"> 
+								<a href="content/projects/ai-ml"> 
 									Data Science 
 								</a>
                             </th>
@@ -1123,7 +1123,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 3. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/4%5D.%20Projects/Internet%20of%20Things%20(IOT)"> 
+								<a href="content/projects"> 
 									Internet of Things (IoT)
 								</a>
                             </th>
@@ -1133,7 +1133,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 4. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/4%5D.%20Projects/Web%20Development"> 
+								<a href="content/projects/web"> 
 									Web Development
 								</a>
                             </th>
@@ -1143,7 +1143,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 5. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/4%5D.%20Projects/Mobile%20Development"> 
+								<a href="content/projects/mobile"> 
 									Mobile Development 
 								</a>
                             </th>
@@ -1153,7 +1153,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 6. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/tree/master/4%5D.%20Projects/Desktop%20Development"> 
+								<a href="content/projects/iot-and-desktop/desktop"> 
 									Desktop Development 
 								</a>
                             </th>
@@ -1178,7 +1178,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th valign="top"> 1. </th>
                             <th align="left" valign="top"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/5%5D.%20Important%20Books%20and%20Resources/Important_Books_Link.md"> 
+								<a href="content/resources/important-books-link.md"> 
 									📚Important Books 
 								</a>
                             </th>
@@ -1407,12 +1407,12 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th valign="top"> 2. </th>
                             <th align="left" valign="top"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/5%5D.%20Important%20Books%20and%20Resources/Readme.md"> 
+								<a href="content/resources/README.md"> 
 									📓Learning Resources
 								</a>
                             </th>
                             <th> 
-								<a href="https://bit.ly/3FvaHo9" target="_blank"><img align="center" src="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/images/codestudio-1.png" width="300px" height="80px" /></a> <br><img src="https://readme-typing-svg.herokuapp.com?font=Impact&center=true&color=F78D1AFF&size=50&width=420&height=80&lines=Learning+Resources" />
+								<a href="https://bit.ly/3FvaHo9" target="_blank"><img align="center" src="assets/images/codestudio-1.png" width="300px" height="80px" /></a> <br><img src="https://readme-typing-svg.herokuapp.com?font=Impact&center=true&color=F78D1AFF&size=50&width=420&height=80&lines=Learning+Resources" />
                                 <table border="3">
                                     <thead>
                                         <tr>
@@ -1484,7 +1484,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                                     </tbody>
                                 </table> 
 								<br> 
-								<a href="https://www.geeksforgeeks.org" target="_blank"><img align="center" src="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/images/GFG-1.png" width="300px" height="50px" /></a> <br><img src="https://readme-typing-svg.herokuapp.com?font=Impact&center=true&color=308D46&size=50&width=420&height=80&lines=Learning+Resources" />
+								<a href="https://www.geeksforgeeks.org" target="_blank"><img align="center" src="assets/images/gfg-1.png" width="300px" height="50px" /></a> <br><img src="https://readme-typing-svg.herokuapp.com?font=Impact&center=true&color=308D46&size=50&width=420&height=80&lines=Learning+Resources" />
                                 <table border="3">
                                     <thead>
                                         <tr>
@@ -1596,7 +1596,7 @@ Dive into this repository, a comprehensive resource covering Data Structures, Al
                         <tr>
                             <th> 1. </th>
                             <th align="left"> 
-								<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/6%5D.%20Behavioural%20Interview/behavioural-interview-ques.md"> 
+								<a href="content/behavioral-and-career/behavioural-interview-ques.md"> 
 									Behavioral Interview Questions 
 								</a>
                             </th>
@@ -1629,7 +1629,7 @@ Thanks goes to these **Wonderful People** 👨🏻‍💻:
 <table>
 <!-- 1st Row -->
 <tr>
-<td align="center"><a href="https://github.com/AkashSingh3031"><img src="https://avatars.githubusercontent.com/u/60146338?s=400&u=0efcf847bb1584e6653c26096e9855ed09d2a5ad&v=4" width="100px;" alt=""/><br /><sub><b>AkashSingh3031</b></sub></a><br /><a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="Project Management">📆</a> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/commits?author=AkashSingh3031" title="Commits">✍️</a> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/graphs/contributors" title="Contribution Graph">📊</a> <br> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="Design">🎨</a> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="Code">👨🏻‍💻</a> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="Document">📓</a></td>
+<td align="center"><a href="https://github.com/AkashSingh3031"><img src="https://avatars.githubusercontent.com/u/60146338?s=400&u=0efcf847bb1584e6653c26096e9855ed09d2a5ad&v=4" width="100px;" alt=""/><br /><sub><b>AkashSingh3031</b></sub></a><br /><a href="README.md" title="Project Management">📆</a> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/commits?author=AkashSingh3031" title="Commits">✍️</a> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/graphs/contributors" title="Contribution Graph">📊</a> <br> <a href="README.md" title="Design">🎨</a> <a href="README.md" title="Code">👨🏻‍💻</a> <a href="README.md" title="Document">📓</a></td>
  
 <td align="center"><a href="https://github.com/Anuradha0501"><img src="https://avatars.githubusercontent.com/u/71958796?v=4" width="100px;" alt=""/><br /><sub><b>Anuradha0501</b></sub></a><br /><a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/commits?author=Anuradha0501" title="Commits">💻</a> <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/graphs/contributors" title="Contribution Graph">📊</a></td>
  
@@ -1854,17 +1854,17 @@ Thanks goes to these **Wonderful People** 👨🏻‍💻:
 <tr>
 <td align="center">
 	<a href="https://github.com/AkashSingh3031">
-		<img src="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/images/Placed%20Students/Vickky%20-%20%5BTCS%20%2B%20Zoho%5D.jpeg" width="200px;" alt=""/>
+		<img src="assets/images/placed-students/vickky-tcs-plus-zoho.jpeg" width="200px;" alt=""/>
 		<br>
 		<sub>
 			<h4>Vikky<h>
 		</sub>
 	</a>
 	<hr>
-	<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="TCS">
+	<a href="README.md" title="TCS">
 		<img src="#" width="25px;" alt="TCS"/>
 	</a> 
-	<a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="Zoho">
+	<a href="README.md" title="Zoho">
 		<img src="#" width="25px;" alt="Zoho"/>
 	</a> 
 </td>
@@ -1876,9 +1876,9 @@ Thanks goes to these **Wonderful People** 👨🏻‍💻:
 ## `Contributing` <img align="center" src="https://github.com/AkashSingh3031/AkashSingh3031/blob/main/images/Handshake.gif" height="30px">
 We'd love your contributions! Kindly follow the steps below to get started:
 
-0. Star <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="this">this</a> repository.
+0. Star <a href="README.md" title="this">this</a> repository.
 
-1. Fork <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="this">this</a> repository.
+1. Fork <a href="README.md" title="this">this</a> repository.
 
 2. Clone the forked repository.
 ```css
@@ -1911,7 +1911,7 @@ git push -u origin <your_branch_name>
 
 8. Create a <a href="https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request" title="Pull Request">Pull-Request</a> to `develop` !
 
-9. Congratulations! 🎉 Sit and relax, you've made your contribution to <a href="https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation" title="The-Complete-FAANG-Preparation">The Complete FAANG Preparation</a>. ✌️ ❤️ 💥
+9. Congratulations! 🎉 Sit and relax, you've made your contribution to <a href="README.md" title="The-Complete-FAANG-Preparation">The Complete FAANG Preparation</a>. ✌️ ❤️ 💥
 ---
 
 ## `Stargazers Over Time 📊📈` 
@@ -1930,7 +1930,7 @@ git push -u origin <your_branch_name>
 [![Stargazers over time](https://starchart.cc/AkashSingh3031/The-Complete-FAANG-Preparation.svg)](https://starchart.cc/AkashSingh3031/The-Complete-FAANG-Preparation)
 -->
 
-## [`MIT LICENSE 📜`](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/LICENSE)
+## [`MIT LICENSE 📜`](LICENSE)
 
 | Permissions       | Limitations  | Conditions                      |
 |-------------------|--------------|---------------------------------|
