@@ -75,7 +75,10 @@ jobs:
           python skills/sql-query-trainer/scripts/run_drill.py 05-second-highest-salary \
             --sql "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees)"
           python skills/study-plan-generator/scripts/generate_plan.py --level intermediate --duration 12-week --json > /dev/null
-          python skills/project-builder-coach/scripts/audit_readme.py mcp-server/README.md
+          # audit_readme.py exits 1 for any README scoring under 70 (by design), so the smoke test
+          # checks that it runs and emits a valid report, not what the score is.
+          python skills/project-builder-coach/scripts/audit_readme.py mcp-server/README.md --json > audit.json || [ $? -eq 1 ]
+          python -c "import json; r = json.load(open('audit.json')); assert r['max_score'] == 100 and len(r['criteria']) == 10, r; print('README audit ran, score', r['score'])"
 
       - name: Install MCP server dependencies
         working-directory: mcp-server
