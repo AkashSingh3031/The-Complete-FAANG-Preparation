@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Created
+    Created --> Active: start
+    Active --> Suspended: pause
+    Suspended --> Active: resume
+    Active --> Completed: finish
+    Active --> Failed: error
+    Failed --> Active: retry
+    Completed --> [*]

@@ -1,0 +1,26 @@
+classDiagram
+    class Service {
+        -Repository repository
+        -Strategy strategy
+        +handle(request) Result
+    }
+    class Strategy {
+        <<interface>>
+        +choose(candidates) Candidate
+    }
+    class DefaultStrategy {
+        +choose(candidates) Candidate
+    }
+    class Repository {
+        <<interface>>
+        +find(id) Entity
+        +save(entity) void
+    }
+    class Entity {
+        +id
+        +state
+    }
+    Service --> Strategy : uses
+    Service --> Repository : uses
+    Strategy <|.. DefaultStrategy
+    Repository --> Entity : stores

@@ -644,3 +644,47 @@ Most of the prose in the CS-fundamentals, HLD, AI and behavioral sections was pr
 5. Skipped by the verifier: 11 Android sources and 12 HackerRank MySQL files. The Rust stub is uncompiled (no toolchain).
 6. Legacy-archive Dependabot alerts (repository setting).
 7. The `content/dsa/sheets/*` folders keep their original per-day layout; only the 31 flagship problems use the standardized `<slug>/` layout.
+
+---
+
+# Agent Skills and MCP Server (`feat/skills-and-mcp`)
+
+**Date:** 2026-12-02 · **Status:** complete, uncommitted
+
+## What was added
+
+| Area | Files | How it was checked |
+|---|---|---|
+| Agent Skills | `skills/<name>/` x 7: `dsa-pattern-coach`, `project-builder-coach`, `system-design-architect`, `cs-fundamentals-tutor`, `sql-query-trainer`, `behavioral-star-coach`, `study-plan-generator`. Each `SKILL.md` is about 100 lines with `name`, `description`, `license`, `compatibility`, `metadata`; guides in `references/`, runners in `scripts/`, data and templates in `assets/` | `scripts/validate_skills.py --expect 7`: 0 problems. `npx skills add <repo> --list` discovers all 7 |
+| Structured sources | `content/projects/blueprints.yaml` (8 blueprints, all five domains), `roadmaps/roadmap.yaml` (27 milestones, three levels) | The export fails on any missing path, problem slug or project id |
+| API exports | `scripts/export_prepverse_api.py` -> `dist/api/{catalog,projects,roadmap,stats}.json` (generated, gitignored) | Run in CI; consumed by the MCP server tests |
+| Skill assets | `scripts/sync_skill_assets.py` copies problems, SQL schema/seed/drills, blueprints, roadmap and the four Top 25 banks into the skills so each works when installed alone | `--check` mode is part of `validate_skills.py` |
+| MCP server | `mcp-server/` (TypeScript, `@modelcontextprotocol/sdk` 1.32, stdio, `bin: faang-mcp`): 10 tools, 5 resources (one templated), 4 prompts, and the `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`, `resources/read` for `skill://` URIs with SHA-256 digests) | `npm test`: **29 tests pass** over an in-memory transport and a real stdio launch |
+| CI | `.github/workflows/validate-skills-mcp.yml` | YAML parses; every command in it passes locally. The workflow itself has not run |
+
+## What the MCP tests cover
+
+Every tool is called. Real Python, C++ and Java submissions are compiled and run (accepted, wrong answer, runtime error, timeout, compile error). All 14 SQL reference queries are graded against their own drills; wrong-order and wrong-row-count cases are detected; `ATTACH`, `PRAGMA` and multi-statement input are rejected; writes do not persist. Study plans are checked for length, revision weeks and full milestone coverage for all 12 level/duration pairs. SM-2 intervals are checked against known values. All 44 skill files are read through `resources/read` and compared with the digest and size in the `skills/list` manifest.
+
+Separately, the Python skill scripts and their TypeScript counterparts were compared on 17 inputs (12 plans, 5 README audits): identical output.
+
+## Limits
+
+- **Not published.** `@prepverse/faang-mcp` does not exist on npm, so `npx @prepverse/faang-mcp` does not work yet; the README documents running from a clone. `npx skills add AkashSingh3031/The-Complete-FAANG-Preparation` needs `skills/` on the default branch.
+- **`evaluate_solution` is not a security sandbox.** It uses a child process with a temp directory, minimal environment, timeout and output cap, with the user's privileges.
+- **No company tags.** The repository has no verified company data; the `company` filter returns nothing and says so.
+- **Skills extension.** Implemented from the published extension page (`skills/list`, `skills/get`, manifests, `resources/read`). `resources/directory/read` is not implemented. It was tested only against this server's own client calls, not against a host that consumes the extension.
+- **FTS5 index is built in memory at start-up** from the bundled JSON, not at compile time.
+- **Coverage follows the repository:** 31 problems, 14 SQL drills, 8 blueprints.
+- **Skill content was not tested with a live agent.** The skills are validated for format, links and working scripts; how well an agent follows them was not evaluated.
+- Requires Node.js 22.13+ (`node:sqlite`, still flagged experimental by Node).
+
+## Pre-commit fixes on `feat/skills-and-mcp` (2026-12-02)
+
+| Item | Finding | Fix | Check |
+|---|---|---|---|
+| `gets()` | Still present in 3 files (`01-hello.c`, `04-playing-with-characters.c`, `32-words-in-sentence.cpp`). `gets` was removed from C11 and C++14, so glibc does not declare it and GCC rejects the call; Apple Clang's SDK still declares it, which is why the local gate passed | `fgets` plus newline strip in the two C files; `std::getline` in the C++ file | Compiled with `-std=c11 -Werror=implicit-function-declaration` / `-std=c++17` and run with sample input: output identical in form to the originals. `gets(` occurrences left in `content/`: 0 |
+| Legacy-archive manifests | `requirements.txt` (face-mask detection) and two `package.json` files were still live manifests; `requirements.txt` had been edited by merged Dependabot PRs (for example `keras==3.13.2` beside `tensorflow>=1.15.2`) | Renamed with `git mv` to `requirements.legacy.txt` / `package.legacy.json`; added `legacy-archive/README.md` and a README for the face-mask project listing the recorded dependencies; `validate_schemas.py` now fails if a scanner-visible manifest reappears there | `validate_schemas.py`: 0 problems; links: 0 broken |
+| CI Node version | Workflow used `'22'` | Now `'>=22.13.0 <23'` with a comment (`node:sqlite`) | YAML parses |
+
+Not resolved by this change: Dependabot security pull requests for the sample projects **outside** `legacy-archive/` that keep real manifests (for example the open `pillow` branch targets `content/projects/iot-and-desktop/.../11-image-filter/src/requirements.txt`). Those need either the same rename or a repository setting. The Ubuntu/GCC result is still unconfirmed until `verify-code` runs on GitHub.

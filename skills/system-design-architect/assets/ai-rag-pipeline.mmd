@@ -1,0 +1,13 @@
+flowchart LR
+    Docs["Documents"] --> Parse["Parse and chunk"]
+    Parse --> Embed["Embed"]
+    Embed --> Index["Vector + keyword index"]
+    Query["User question"] --> Guard["Input guardrails"]
+    Guard --> Retrieve["Hybrid retrieve + ACL filter"]
+    Index --> Retrieve
+    Retrieve --> Rerank["Rerank top-k"]
+    Rerank --> Prompt["Assemble grounded prompt"]
+    Prompt --> LLM["LLM"]
+    LLM --> Out["Output guardrails"]
+    Out --> Answer["Answer with citations"]
+    Answer --> Eval["Logging and evaluation"]

@@ -1,0 +1,474 @@
+{
+ "drills": [
+  {
+   "id": "01-filter-and-sort",
+   "number": 1,
+   "title": "filter and sort",
+   "question": "Employees earning more than 100000, highest paid first (ties by name).",
+   "level": "beginner",
+   "reference_sql": "SELECT emp_name, salary\nFROM employees\nWHERE salary > 100000\nORDER BY salary DESC, emp_name;",
+   "expected_rows": [
+    [
+     "Asha",
+     "250000"
+    ],
+    [
+     "Bilal",
+     "180000"
+    ],
+    [
+     "Chitra",
+     "180000"
+    ],
+    [
+     "Esha",
+     "150000"
+    ],
+    [
+     "Hari",
+     "140000"
+    ],
+    [
+     "Dev",
+     "120000"
+    ]
+   ]
+  },
+  {
+   "id": "02-inner-join",
+   "number": 2,
+   "title": "inner join",
+   "question": "Each employee with their department name (employees without a department are dropped).",
+   "level": "beginner",
+   "reference_sql": "SELECT e.emp_name, d.dept_name\nFROM employees AS e\nJOIN departments AS d ON d.dept_id = e.dept_id\nORDER BY d.dept_name, e.emp_name;",
+   "expected_rows": [
+    [
+     "Asha",
+     "Engineering"
+    ],
+    [
+     "Bilal",
+     "Engineering"
+    ],
+    [
+     "Chitra",
+     "Engineering"
+    ],
+    [
+     "Dev",
+     "Engineering"
+    ],
+    [
+     "Hari",
+     "Finance"
+    ],
+    [
+     "Indu",
+     "Finance"
+    ],
+    [
+     "Esha",
+     "Sales"
+    ],
+    [
+     "Farhan",
+     "Sales"
+    ],
+    [
+     "Gita",
+     "Sales"
+    ]
+   ]
+  },
+  {
+   "id": "03-left-join-missing",
+   "number": 3,
+   "title": "left join missing",
+   "question": "Departments that have no employees (anti-join with LEFT JOIN ... IS NULL).",
+   "level": "beginner",
+   "reference_sql": "SELECT d.dept_name\nFROM departments AS d\nLEFT JOIN employees AS e ON e.dept_id = d.dept_id\nWHERE e.emp_id IS NULL;",
+   "expected_rows": [
+    [
+     "Research"
+    ]
+   ]
+  },
+  {
+   "id": "04-group-by-having",
+   "number": 4,
+   "title": "group by having",
+   "question": "Headcount and average salary per department, only departments with at least 3 people.",
+   "level": "beginner",
+   "reference_sql": "SELECT d.dept_name, COUNT(*) AS headcount, CAST(ROUND(AVG(e.salary)) AS INTEGER) AS avg_salary\nFROM employees AS e\nJOIN departments AS d ON d.dept_id = e.dept_id\nGROUP BY d.dept_name\nHAVING COUNT(*) >= 3\nORDER BY d.dept_name;",
+   "expected_rows": [
+    [
+     "Engineering",
+     "4",
+     "182500"
+    ],
+    [
+     "Sales",
+     "3",
+     "111667"
+    ]
+   ]
+  },
+  {
+   "id": "05-second-highest-salary",
+   "number": 5,
+   "title": "second highest salary",
+   "question": "Second highest DISTINCT salary (classic interview question).",
+   "level": "intermediate",
+   "reference_sql": "SELECT MAX(salary) AS second_highest\nFROM employees\nWHERE salary < (SELECT MAX(salary) FROM employees);",
+   "expected_rows": [
+    [
+     "180000"
+    ]
+   ]
+  },
+  {
+   "id": "06-self-join-manager",
+   "number": 6,
+   "title": "self join manager",
+   "question": "Employees who earn more than half of their manager's salary.",
+   "level": "intermediate",
+   "reference_sql": "SELECT e.emp_name AS employee, m.emp_name AS manager\nFROM employees AS e\nJOIN employees AS m ON m.emp_id = e.manager_id\nWHERE e.salary * 2 > m.salary\nORDER BY e.emp_name;",
+   "expected_rows": [
+    [
+     "Bilal",
+     "Asha"
+    ],
+    [
+     "Chitra",
+     "Asha"
+    ],
+    [
+     "Dev",
+     "Bilal"
+    ],
+    [
+     "Esha",
+     "Asha"
+    ],
+    [
+     "Farhan",
+     "Esha"
+    ],
+    [
+     "Gita",
+     "Esha"
+    ],
+    [
+     "Hari",
+     "Asha"
+    ],
+    [
+     "Indu",
+     "Hari"
+    ]
+   ]
+  },
+  {
+   "id": "07-correlated-subquery",
+   "number": 7,
+   "title": "correlated subquery",
+   "question": "Employees paid above the average of their own department.",
+   "level": "intermediate",
+   "reference_sql": "SELECT e.emp_name, e.salary\nFROM employees AS e\nWHERE e.salary > (SELECT AVG(x.salary) FROM employees AS x WHERE x.dept_id = e.dept_id)\nORDER BY e.emp_name;",
+   "expected_rows": [
+    [
+     "Asha",
+     "250000"
+    ],
+    [
+     "Esha",
+     "150000"
+    ],
+    [
+     "Hari",
+     "140000"
+    ]
+   ]
+  },
+  {
+   "id": "08-window-rank",
+   "number": 8,
+   "title": "window rank",
+   "question": "Salary rank inside each department. DENSE_RANK gives tied salaries the same rank with no gaps.",
+   "level": "experienced",
+   "reference_sql": "SELECT d.dept_name, e.emp_name, e.salary,\n       DENSE_RANK() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS salary_rank\nFROM employees AS e\nJOIN departments AS d ON d.dept_id = e.dept_id\nORDER BY d.dept_name, salary_rank, e.emp_name;",
+   "expected_rows": [
+    [
+     "Engineering",
+     "Asha",
+     "250000",
+     "1"
+    ],
+    [
+     "Engineering",
+     "Bilal",
+     "180000",
+     "2"
+    ],
+    [
+     "Engineering",
+     "Chitra",
+     "180000",
+     "2"
+    ],
+    [
+     "Engineering",
+     "Dev",
+     "120000",
+     "3"
+    ],
+    [
+     "Finance",
+     "Hari",
+     "140000",
+     "1"
+    ],
+    [
+     "Finance",
+     "Indu",
+     "85000",
+     "2"
+    ],
+    [
+     "Sales",
+     "Esha",
+     "150000",
+     "1"
+    ],
+    [
+     "Sales",
+     "Gita",
+     "95000",
+     "2"
+    ],
+    [
+     "Sales",
+     "Farhan",
+     "90000",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "09-top-earner-per-dept",
+   "number": 9,
+   "title": "top earner per dept",
+   "question": "Highest paid employee(s) per department using a CTE + window function (ties are all returned).",
+   "level": "experienced",
+   "reference_sql": "WITH ranked AS (\n    SELECT dept_id, emp_name, salary,\n           RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk\n    FROM employees\n    WHERE dept_id IS NOT NULL\n)\nSELECT d.dept_name, r.emp_name, r.salary\nFROM ranked AS r\nJOIN departments AS d ON d.dept_id = r.dept_id\nWHERE r.rnk = 1\nORDER BY d.dept_name;",
+   "expected_rows": [
+    [
+     "Engineering",
+     "Asha",
+     "250000"
+    ],
+    [
+     "Finance",
+     "Hari",
+     "140000"
+    ],
+    [
+     "Sales",
+     "Esha",
+     "150000"
+    ]
+   ]
+  },
+  {
+   "id": "10-recursive-cte-hierarchy",
+   "number": 10,
+   "title": "recursive cte hierarchy",
+   "question": "Reporting chain below Asha (emp_id 1) with the depth of each person.",
+   "level": "experienced",
+   "reference_sql": "WITH RECURSIVE chain (emp_id, emp_name, depth) AS (\n    SELECT emp_id, emp_name, 0 FROM employees WHERE emp_id = 1\n    UNION ALL\n    SELECT e.emp_id, e.emp_name, c.depth + 1\n    FROM employees AS e\n    JOIN chain AS c ON e.manager_id = c.emp_id\n)\nSELECT depth, emp_name FROM chain ORDER BY depth, emp_name;",
+   "expected_rows": [
+    [
+     "0",
+     "Asha"
+    ],
+    [
+     "1",
+     "Bilal"
+    ],
+    [
+     "1",
+     "Chitra"
+    ],
+    [
+     "1",
+     "Esha"
+    ],
+    [
+     "1",
+     "Hari"
+    ],
+    [
+     "1",
+     "Jatin"
+    ],
+    [
+     "2",
+     "Dev"
+    ],
+    [
+     "2",
+     "Farhan"
+    ],
+    [
+     "2",
+     "Gita"
+    ],
+    [
+     "2",
+     "Indu"
+    ]
+   ]
+  },
+  {
+   "id": "11-many-to-many-hours",
+   "number": 11,
+   "title": "many to many hours",
+   "question": "Total hours booked per project, with the number of people on it.",
+   "level": "intermediate",
+   "reference_sql": "SELECT p.project_name, COUNT(a.emp_id) AS people, SUM(a.hours) AS total_hours\nFROM projects AS p\nJOIN assignments AS a ON a.project_id = p.project_id\nGROUP BY p.project_name\nORDER BY total_hours DESC;",
+   "expected_rows": [
+    [
+     "Search Revamp",
+     "3",
+     "400"
+    ],
+    [
+     "CRM Migration",
+     "3",
+     "310"
+    ],
+    [
+     "Mobile App",
+     "2",
+     "210"
+    ],
+    [
+     "Audit 2024",
+     "1",
+     "90"
+    ]
+   ]
+  },
+  {
+   "id": "12-running-total",
+   "number": 12,
+   "title": "running total",
+   "question": "Running payroll total in order of hire date (window frame).",
+   "level": "experienced",
+   "reference_sql": "SELECT hire_date, emp_name, salary,\n       SUM(salary) OVER (ORDER BY hire_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_payroll\nFROM employees\nORDER BY hire_date;",
+   "expected_rows": [
+    [
+     "2015-03-01",
+     "Asha",
+     "250000",
+     "250000"
+    ],
+    [
+     "2016-11-20",
+     "Esha",
+     "150000",
+     "400000"
+    ],
+    [
+     "2017-04-05",
+     "Hari",
+     "140000",
+     "540000"
+    ],
+    [
+     "2017-07-15",
+     "Bilal",
+     "180000",
+     "720000"
+    ],
+    [
+     "2018-01-10",
+     "Chitra",
+     "180000",
+     "900000"
+    ],
+    [
+     "2019-02-14",
+     "Farhan",
+     "90000",
+     "990000"
+    ],
+    [
+     "2020-06-01",
+     "Dev",
+     "120000",
+     "1110000"
+    ],
+    [
+     "2021-09-30",
+     "Gita",
+     "95000",
+     "1205000"
+    ],
+    [
+     "2022-01-17",
+     "Indu",
+     "85000",
+     "1290000"
+    ],
+    [
+     "2023-05-08",
+     "Jatin",
+     "70000",
+     "1360000"
+    ]
+   ]
+  },
+  {
+   "id": "13-exists-unassigned",
+   "number": 13,
+   "title": "exists unassigned",
+   "question": "Employees who are not assigned to any project (NOT EXISTS is NULL-safe, unlike NOT IN).",
+   "level": "intermediate",
+   "reference_sql": "SELECT e.emp_name\nFROM employees AS e\nWHERE NOT EXISTS (SELECT 1 FROM assignments AS a WHERE a.emp_id = e.emp_id)\nORDER BY e.emp_name;",
+   "expected_rows": [
+    [
+     "Asha"
+    ],
+    [
+     "Hari"
+    ],
+    [
+     "Jatin"
+    ]
+   ]
+  },
+  {
+   "id": "14-case-salary-band",
+   "number": 14,
+   "title": "case salary band",
+   "question": "Bucket employees into salary bands with CASE and count each band.",
+   "level": "beginner",
+   "reference_sql": "SELECT CASE\n           WHEN salary >= 180000 THEN 'A: 180k+'\n           WHEN salary >= 100000 THEN 'B: 100k-180k'\n           ELSE 'C: under 100k'\n       END AS band,\n       COUNT(*) AS employees\nFROM employees\nGROUP BY band\nORDER BY band;",
+   "expected_rows": [
+    [
+     "A: 180k+",
+     "3"
+    ],
+    [
+     "B: 100k-180k",
+     "3"
+    ],
+    [
+     "C: under 100k",
+     "4"
+    ]
+   ]
+  }
+ ]
+}

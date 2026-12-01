@@ -1,0 +1,12 @@
+flowchart LR
+    Client["Client (web / mobile)"] --> LB["Load balancer"]
+    LB --> API["API service"]
+    API --> Cache["Cache"]
+    API --> DB["Primary database"]
+    DB --> Replica["Read replica"]
+    API --> Queue["Queue / event stream"]
+    Queue --> Worker["Async worker"]
+    Worker --> DB
+    Worker --> Store["Object storage"]
+    Client --> CDN["CDN"]
+    CDN --> Store

@@ -1,0 +1,274 @@
+# Structured project blueprints: the source of truth for dist/api/projects.json
+# (scripts/export_prepverse_api.py) and for the project-builder-coach skill.
+# The long-form write-ups for four of these are in roadmaps/02-intermediate-sde/project-blueprints.md.
+#
+# Every blueprint has: id, title, domain (web | mobile | ai-ml | blockchain | iot-and-desktop),
+# level (beginner | intermediate | experienced), summary, skills_practiced, scope (in / out),
+# milestones (title + done_when), verification (how to prove it works), interview_questions,
+# and optional reference_paths (existing source in this repository to study, not to copy).
+
+blueprints:
+  - id: todo-list-web
+    title: To-do list with local persistence
+    domain: web
+    level: beginner
+    estimated_weeks: 1
+    summary: A single-page task manager that survives a page reload, built with plain HTML, CSS and JavaScript.
+    skills_practiced: [dom-manipulation, event-handling, local-storage, accessibility, input-validation]
+    scope:
+      in: [add / complete / edit / delete tasks, "filter: all / active / completed", persistence in localStorage, keyboard support]
+      out: [accounts, sync between devices, drag-and-drop ordering]
+    milestones:
+      - title: Render a hard-coded list from an array
+        done_when: The page is generated from data, not hand-written list items.
+      - title: Add and delete tasks with validation
+        done_when: Blank tasks are rejected and the list updates without a reload.
+      - title: Complete, edit and filter
+        done_when: Each filter shows the right subset and the empty state has a message.
+      - title: Persist to localStorage
+        done_when: Tasks and their state survive a reload; corrupt stored data does not crash the page.
+      - title: Polish and one feature of your own
+        done_when: Works at phone width and with the keyboard only.
+    verification:
+      - User-entered text is inserted with textContent, never innerHTML (try a task named "<img src=x onerror=alert(1)>").
+      - Clearing localStorage and reloading shows the empty state, not an error.
+      - The README run instructions work from a clean clone.
+    interview_questions:
+      - Why textContent instead of innerHTML?
+      - What happens when localStorage is full or disabled?
+      - How would you add sync between two devices?
+      - How does event delegation work and where did you use it?
+    reference_paths: [content/projects/web/javascript-projects]
+
+  - id: url-shortener
+    title: URL shortener with analytics
+    domain: web
+    level: intermediate
+    estimated_weeks: 4
+    summary: A REST service that creates short links, redirects, and reports click analytics, with accounts and rate limiting.
+    skills_practiced: [rest-api-design, relational-modelling, indexing, caching, rate-limiting, authentication, background-jobs, testing]
+    scope:
+      in: [create short link with optional alias and expiry, redirect, per-day click analytics, accounts with ownership checks, per-user and per-IP rate limits]
+      out: [custom landing pages, paid plans, real-time dashboards]
+    milestones:
+      - title: Create and redirect
+        done_when: Unit tests cover code generation, collisions and expiry.
+      - title: Accounts and ownership
+        done_when: A user cannot read or modify another user's links (tested).
+      - title: Cache in front of the lookup
+        done_when: You have before/after latency numbers and a defined behaviour when the cache is down.
+      - title: Asynchronous click recording and analytics endpoint
+        done_when: Recording a click does not add latency to the redirect.
+      - title: Rate limiting
+        done_when: Exceeding the limit returns 429 with a Retry-After header.
+    verification:
+      - Two concurrent create requests never receive the same code (test with parallel requests).
+      - Target URLs are validated against a scheme allow-list (javascript: URLs are rejected).
+      - Passwords are stored as salted hashes; no secret is committed.
+      - CI runs the test suite on every push.
+    interview_questions:
+      - How do you guarantee two requests never get the same short code?
+      - 301 or 302 for the redirect, and what does each do to your analytics?
+      - What happens when the cache is unavailable?
+      - How would you shard the links table?
+      - How would you stop the service being used for phishing?
+    reference_paths: [content/system-design/hld-distributed-systems/case-studies/url-shortener.md, content/system-design/lld-machine-coding/rate-limiter]
+
+  - id: offline-expense-tracker
+    title: Offline-first expense tracker
+    domain: mobile
+    level: intermediate
+    estimated_weeks: 5
+    summary: A mobile app that works fully offline and synchronises with a backend when a connection returns.
+    skills_practiced: [local-database, repository-pattern, background-sync, conflict-resolution, idempotent-apis, state-management, schema-migration]
+    scope:
+      in: [add / edit / delete expenses, monthly summary with chart, offline use, background sync, budget notification]
+      out: [bank integrations, multi-currency conversion, shared budgets]
+    milestones:
+      - title: Local CRUD behind a repository layer
+        done_when: The UI reads only from the local database and the logic has unit tests.
+      - title: Summary screen
+        done_when: Totals per category are correct for a month boundary test case.
+      - title: Backend with a changes-since endpoint
+        done_when: Sending the same change twice does not create two records.
+      - title: Background sync with retry and backoff
+        done_when: Airplane-mode edits appear on the server after reconnecting.
+      - title: Conflict handling
+        done_when: Editing one expense on two offline devices resolves by the documented rule.
+    verification:
+      - Money is stored as integer minor units, never floating point.
+      - Deletes are synced (soft-delete flag), not just creates and updates.
+      - A local schema migration from version 1 to version 2 keeps existing data.
+      - The app is usable with the network disabled from first launch.
+    interview_questions:
+      - What does last-write-wins lose, and when would you need something stronger?
+      - What if the device clock is wrong?
+      - How do you sync deletes?
+      - How do you make a sync request idempotent?
+      - How do you migrate the on-device schema when you ship a new version?
+    reference_paths: [content/projects/mobile]
+
+  - id: tabular-ml-classifier
+    title: Tabular classifier with honest evaluation
+    domain: ai-ml
+    level: beginner
+    estimated_weeks: 2
+    summary: Train and evaluate a classifier on a public tabular dataset, with a baseline, cross-validation and an error analysis.
+    skills_practiced: [data-cleaning, train-test-split, baselines, cross-validation, metrics, feature-engineering, reproducibility]
+    scope:
+      in: [exploratory analysis, a trivial baseline, two models, cross-validated metrics, error analysis, a reproducible script]
+      out: [deep learning, deployment, hyper-parameter search at scale]
+    milestones:
+      - title: Load, inspect and clean the data
+        done_when: Missing values and class balance are reported, with the cleaning decisions written down.
+      - title: Baseline
+        done_when: You have the score of a majority-class or single-feature baseline to beat.
+      - title: Two models with cross-validation
+        done_when: Each reports mean and spread across folds, not a single lucky split.
+      - title: Error analysis
+        done_when: You can show which kinds of rows the model gets wrong and a hypothesis why.
+      - title: Reproducible run
+        done_when: One command with a fixed random seed regenerates every number in the README.
+    verification:
+      - The test set is split off before any preprocessing is fitted (no leakage).
+      - The metric matches the problem (not accuracy alone on imbalanced classes).
+      - Results in the README are regenerated by the script, not typed by hand.
+    interview_questions:
+      - What is data leakage and how did you prevent it?
+      - Why this metric rather than accuracy?
+      - How do you know the model is better than the baseline and not just lucky?
+      - What would you do with ten times more data?
+    reference_paths: [content/projects/ai-ml/python/machine-learning-projects]
+
+  - id: rag-document-qa
+    title: Question answering over your documents (RAG)
+    domain: ai-ml
+    level: experienced
+    estimated_weeks: 5
+    summary: Ingest documents, retrieve relevant chunks and generate cited answers, with measured retrieval quality.
+    skills_practiced: [chunking, embeddings, vector-search, hybrid-retrieval, prompt-design, evaluation, prompt-injection-defence, cost-estimation]
+    scope:
+      in: [ingest PDF / Markdown, chunk and index, answers with citations, an evaluation set with Recall@k]
+      out: [fine-tuning, agents and tool use, multi-tenant access control]
+    milestones:
+      - title: Ingestion and chunking
+        done_when: Tests cover headings, tables and very long paragraphs.
+      - title: Index and retrieve
+        done_when: A labelled set of 30-50 questions gives a Recall@5 number.
+      - title: Answer generation with citations
+        done_when: Every answer cites chunks, and unanswerable questions return "not found in the documents".
+      - title: Improve retrieval and show the delta
+        done_when: A before/after table for at least one change (chunk size, hybrid search or reranking).
+      - title: Interface
+        done_when: A command-line or web interface answers a question end to end.
+    verification:
+      - The evaluation set and its script are in the repository and re-runnable.
+      - A document containing an instruction aimed at the model does not change the system's behaviour beyond the answer text.
+      - Cost per query is estimated with the assumptions stated.
+    interview_questions:
+      - Why did retrieval fail on your worst questions?
+      - When does dense retrieval fail where keyword search works, and the reverse?
+      - How do you keep the index fresh when documents change?
+      - How do you evaluate groundedness?
+      - What does one query cost and what dominates it?
+    reference_paths: [content/system-design/ai-llm-system-design/production-rag.md, content/system-design/ai-llm-system-design/hybrid-search.md, content/system-design/ai-llm-system-design/evals-and-guardrails.md]
+
+  - id: crowdfunding-contract
+    title: Crowdfunding smart contract with a web front end
+    domain: blockchain
+    level: intermediate
+    estimated_weeks: 4
+    summary: An on-chain state machine for campaigns with contributions, creator withdrawal on success and refunds on failure.
+    skills_practiced: [smart-contract-state-machines, checks-effects-interactions, pull-payments, events, contract-testing, wallet-integration, security-review]
+    scope:
+      in: [create campaign with goal and deadline, contribute, withdraw on success, refund on failure, minimal web front end]
+      out: [tokens and governance, upgradable proxies, mainnet deployment]
+    milestones:
+      - title: Contract with the campaign state machine
+        done_when: Every state and transition is listed in the README.
+      - title: Tests for every transition and revert
+        done_when: Each revert condition and a re-entrancy attempt have a test.
+      - title: Local deployment script
+        done_when: One command deploys to a local chain.
+      - title: Front end
+        done_when: A wallet can list campaigns, contribute, and withdraw or refund.
+      - title: Written security review
+        done_when: The attacks considered and how each is prevented are documented.
+    verification:
+      - Balances are updated before funds are sent (checks-effects-interactions).
+      - Refunds use the pull pattern, with no loop over all contributors.
+      - Every state change emits an event.
+      - Only a local chain or public testnet is used; no real funds.
+    interview_questions:
+      - What is re-entrancy and how does your contract prevent it?
+      - Why pull payments instead of pushing refunds in a loop?
+      - How precise is the block timestamp and why does that matter for the deadline?
+      - What can the campaign creator do that they should not be able to?
+      - What is stored on-chain versus off-chain, and why?
+    reference_paths: [content/projects/blockchain]
+
+  - id: sensor-dashboard
+    title: Sensor telemetry dashboard
+    domain: iot-and-desktop
+    level: intermediate
+    estimated_weeks: 4
+    summary: A device (real or simulated) publishes readings; a service stores them and a dashboard shows live values, history and alerts.
+    skills_practiced: [publish-subscribe-messaging, time-series-storage, device-simulation, backpressure, alert-thresholds, data-retention, unreliable-networks]
+    scope:
+      in: [a simulator or microcontroller publishing readings, ingestion service, time-series storage, live dashboard, threshold alerts]
+      out: [over-the-air firmware updates, fleet management for thousands of devices, custom hardware design]
+    milestones:
+      - title: Device simulator
+        done_when: It publishes timestamped readings at a configurable rate and can simulate drop-outs.
+      - title: Ingestion and storage
+        done_when: Duplicate and out-of-order readings are handled by a documented rule.
+      - title: Live dashboard and history
+        done_when: The latest value updates without a reload and a time range can be charted.
+      - title: Alerts
+        done_when: A threshold alert fires once per incident, not once per reading.
+      - title: Retention and downsampling
+        done_when: Old raw data is aggregated or deleted by a scheduled job.
+    verification:
+      - The system recovers when the device is offline for five minutes and then reconnects.
+      - Each reading carries a device id and a device-side timestamp.
+      - Device credentials are per device and not hard-coded in the repository.
+      - The whole system runs from the simulator alone, with no hardware required.
+    interview_questions:
+      - Which delivery guarantee does your messaging layer give and what do duplicates do to your data?
+      - How do you handle a device whose clock is wrong?
+      - How would this change with ten thousand devices?
+      - Why this storage layout for time-series data?
+      - How do you stop one noisy sensor from flooding the alert channel?
+    reference_paths: [content/projects/iot-and-desktop]
+
+  - id: desktop-notes-app
+    title: Desktop notes app with search
+    domain: iot-and-desktop
+    level: beginner
+    estimated_weeks: 2
+    summary: A desktop GUI application for notes with tags, full-text search and autosave to a local database.
+    skills_practiced: [gui-event-loops, model-view-separation, local-sqlite, full-text-search, autosave, packaging]
+    scope:
+      in: [create / edit / delete notes, tags, search, autosave, import and export as Markdown]
+      out: [cloud sync, collaborative editing, rich-text formatting]
+    milestones:
+      - title: Data layer with tests
+        done_when: Notes and tags can be created, queried and deleted with no GUI running.
+      - title: Main window
+        done_when: Selecting a note shows it and edits are saved.
+      - title: Search
+        done_when: Search matches title and body and stays responsive with a thousand notes.
+      - title: Autosave and crash safety
+        done_when: Killing the process loses at most the last few seconds of typing.
+      - title: Package
+        done_when: The README explains how to run it from source and how to build a distributable.
+    verification:
+      - Slow work (search, import) does not freeze the window.
+      - The database file lives in the user's data directory, not next to the source code.
+      - Logic is testable without the GUI (model and view are separate).
+    interview_questions:
+      - Why must long work stay off the UI thread, and how did you do that?
+      - How does your search work and how would it scale?
+      - What happens if the app crashes mid-save?
+      - How is the code split between the view and the data model?
+    reference_paths: [content/projects/iot-and-desktop/desktop/gui-projects]

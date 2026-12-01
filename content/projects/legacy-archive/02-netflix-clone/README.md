@@ -1,3 +1,5 @@
+> **Archived, not maintained.** The dependency manifest is stored as [`package.legacy.json`](package.legacy.json) so that dependency scanners ignore this folder. See the [legacy archive notes](../README.md) before trying to run it.
+
 👉 [See Live Demo](https://netflix-clone-b1517.web.app/)
 
 ## Stack Used :-

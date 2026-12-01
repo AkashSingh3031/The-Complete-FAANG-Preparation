@@ -6,11 +6,14 @@
 # The sample projects under content/projects/ are learning material pinned to the versions
 # they were written against, so no version-update pull requests are configured for them.
 #
-# Note: this file controls version updates only. Dependabot *security alerts* are a
-# repository setting and are raised from any package.json it finds, including the two
-# reference-only apps in content/projects/legacy-archive/ (their lockfiles were removed in
-# Phase 2, which removes the transitive-dependency alerts). To silence the rest, dismiss
-# them in the Security tab or disable alerts for those manifests in the repository settings.
+# content/projects/legacy-archive/ holds no dependency manifests at all: they are stored as
+# package.legacy.json / requirements.legacy.txt (see that folder's README.md), which
+# Dependabot does not recognise, so it raises neither alerts nor pull requests for them.
+#
+# Note: this file controls version updates only. Dependabot security updates are a
+# repository setting and can still open pull requests for the remaining sample projects
+# that keep a real package.json / requirements.txt (for example under
+# content/projects/iot-and-desktop and content/projects/web).
 version: 2
 updates:
   - package-ecosystem: "github-actions"

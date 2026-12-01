@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "description": "Portfolio README rubric. Each criterion is detected with case-insensitive regular expressions; weights sum to 100. Used by scripts/audit_readme.py and by the MCP tool audit_project_readme.",
+  "criteria": [
+    {"id": "summary", "title": "Says what it is in the first lines", "weight": 12, "check": "intro",
+     "advice": "Put one or two plain sentences under the title: what the project does and who it is for."},
+    {"id": "demo", "title": "Shows it working", "weight": 12, "any": ["!\\[[^\\]]*\\]\\([^)]+\\)", "<img\\s", "\\bdemo\\b", "screenshot", "live (site|link|demo)", "\\.gif\\b"],
+     "advice": "Add a screenshot, a short GIF or a link to a deployed demo near the top."},
+    {"id": "features", "title": "Lists features or scope", "weight": 10, "heading": ["features?", "scope", "what it does", "functionality"],
+     "advice": "Add a Features section with 3-6 bullets, and say what is deliberately out of scope."},
+    {"id": "run", "title": "Run instructions that can be copied", "weight": 16, "heading": ["run", "install", "setup", "set up", "getting started", "usage", "quick ?start", "build"], "requires_code_block": true,
+     "advice": "Add a section with the exact commands, in a code block, that work from a clean clone."},
+    {"id": "architecture", "title": "Explains how it works", "weight": 12, "heading": ["how it works", "architecture", "design", "structure", "overview"],
+     "advice": "Add 'How it works': the main components, the data model and a diagram if there is more than one moving part."},
+    {"id": "decisions", "title": "States decisions and trade-offs", "weight": 12, "any": ["trade-?offs?", "\\bdecisions?\\b", "\\bwhy (i|we) (chose|used|picked)", "\\binstead of\\b", "alternatives?"],
+     "advice": "Name at least one decision you made, what you gave up, and why. This is what interviewers ask about."},
+    {"id": "tests", "title": "Says how it is tested", "weight": 10, "any": ["\\btests?\\b", "\\btesting\\b", "pytest", "jest", "junit", "\\bci\\b", "github actions", "coverage"],
+     "advice": "Say how to run the tests and what they cover; link the CI run if you have one."},
+    {"id": "limitations", "title": "Admits limitations and next steps", "weight": 8, "heading": ["improve", "limitations?", "future", "roadmap", "next steps", "known issues", "todo"],
+     "advice": "Add 'What I would improve': known gaps and what you would do with more time."},
+    {"id": "length", "title": "Reasonable length", "weight": 4, "check": "length", "min_words": 120, "max_words": 2500,
+     "advice": "Aim for 120-2500 words: enough to explain the project, short enough to be read."},
+    {"id": "no_secrets", "title": "No secrets in the README", "weight": 4, "check": "no_secrets",
+     "none": ["AKIA[0-9A-Z]{16}", "(api[_-]?key|secret|token|password)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{20,}", "-----BEGIN [A-Z ]*PRIVATE KEY-----", "sk-[A-Za-z0-9]{20,}", "ghp_[A-Za-z0-9]{30,}"],
+     "advice": "A credential-like string was found. Remove it, rotate the key, and load secrets from environment variables."}
+  ]
+}

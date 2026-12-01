@@ -97,6 +97,30 @@ content/dsa/problems/<slug>/
     solution.cpp    solution.py    Solution.java
 ```
 
+## Use it with an AI assistant
+
+Seven [Agent Skills](skills) and an [MCP server](mcp-server/README.md) turn this repository into a coach inside Claude Code, Cursor, VS Code or Codex.
+
+```bash
+# install all seven skills (or one with --skill dsa-pattern-coach)
+npx skills add AkashSingh3031/The-Complete-FAANG-Preparation
+
+# MCP server, from a clone (see mcp-server/README.md for the build steps and other clients)
+claude mcp add faang-prep -- node /absolute/path/to/mcp-server/build/src/index.js
+```
+
+| Skill | Use it to |
+|---|---|
+| [`dsa-pattern-coach`](skills/dsa-pattern-coach/SKILL.md) | Practise a problem with hints instead of answers; runs your code against the tests |
+| [`project-builder-coach`](skills/project-builder-coach/SKILL.md) | Build a web, mobile, AI/ML, blockchain or IoT/desktop project milestone by milestone |
+| [`system-design-architect`](skills/system-design-architect/SKILL.md) | Take a timed 45-minute LLD, HLD or AI/LLM design interview with scored feedback |
+| [`cs-fundamentals-tutor`](skills/cs-fundamentals-tutor/SKILL.md) | Be quizzed on OS, DBMS, networks and OOP |
+| [`sql-query-trainer`](skills/sql-query-trainer/SKILL.md) | Write SQL that is executed and graded |
+| [`behavioral-star-coach`](skills/behavioral-star-coach/SKILL.md) | Audit behavioral stories against STAR / CARL |
+| [`study-plan-generator`](skills/study-plan-generator/SKILL.md) | Get a 2-week to 6-month plan for your level |
+
+The MCP server adds tools (`search_problems`, `evaluate_solution`, `run_sql_drill`, `generate_study_plan`, spaced-repetition tracking and more) and serves the same skills over MCP. It is not on npm yet, so `npx @prepverse/faang-mcp` works only after it is published; `npx skills add` needs these folders on the default branch.
+
 ## Verification
 
 Nothing in this repository is claimed to work without a check behind it.
@@ -105,6 +129,8 @@ Nothing in this repository is claimed to work without a check behind it.
 python3 scripts/verify_all.py        # compile / parse every source file, run every tested solution
 python3 scripts/check_links.py       # every internal Markdown link, case-exact
 python3 scripts/validate_schemas.py  # meta.yaml, tests.json and diagram blocks
+python3 scripts/validate_skills.py   # Agent Skills format and structure
+(cd mcp-server && npm test)           # MCP server: tools, SQL drills, code evaluation, skills endpoints
 ```
 
 | What | How it is checked |

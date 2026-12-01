@@ -1,0 +1,39 @@
+{
+  "name": "@prepverse/faang-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for The Complete FAANG Preparation: verified DSA problems, local solution evaluation, SQL drills, project blueprints, study plans with spaced repetition, and Agent Skills over MCP.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "faang-mcp": "build/src/index.js"
+  },
+  "files": [
+    "build/src",
+    "data",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "bundle-data": "node scripts/bundle-data.mjs",
+    "build": "npm run bundle-data && tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-reporter=spec \"build/test/*.test.js\"",
+    "start": "node build/src/index.js",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation.git",
+    "directory": "mcp-server"
+  },
+  "keywords": ["mcp", "model-context-protocol", "interview-preparation", "dsa", "agent-skills"],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
