@@ -14,11 +14,11 @@ with and without masks, used with an OpenCV face detector to label faces in a we
 | `dataset/` | Training images in two class folders |
 | `face-detector/` | Pre-trained Caffe face detector (`deploy.prototxt` and weights) |
 | `mask_detector.model` | Trained model produced by the training script |
-| `requirements.legacy.txt` | The dependency list (renamed from `requirements.txt`) |
+| `legacy-deps.txt` | The dependency list (renamed from `requirements.txt` so dependency scanners ignore it) |
 
 ## Dependencies (as recorded, not maintained)
 
-The versions below are what `requirements.legacy.txt` lists. They were last touched by
+The versions below are what `legacy-deps.txt` lists. They were last touched by
 automated update pull requests, not by anyone re-running the project, so the combination
 is **not known to work together**.
 

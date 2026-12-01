@@ -7,7 +7,7 @@
 # they were written against, so no version-update pull requests are configured for them.
 #
 # content/projects/legacy-archive/ holds no dependency manifests at all: they are stored as
-# package.legacy.json / requirements.legacy.txt (see that folder's README.md), which
+# package.legacy.json / legacy-deps.txt (see that folder's README.md), which
 # Dependabot does not recognise, so it raises neither alerts nor pull requests for them.
 #
 # Note: this file controls version updates only. Dependabot security updates are a
