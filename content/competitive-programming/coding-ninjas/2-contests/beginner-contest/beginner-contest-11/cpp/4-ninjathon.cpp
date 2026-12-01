@@ -1,3 +1,10 @@
+#include <algorithm>
+#include <iterator>
+#include <queue>
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity : O( N )
     Space Complexity : O( N ) 
@@ -11,7 +18,7 @@ int longestTrack(int n, vector < vector < int > > edges) {
       return 1;
    }
    // Creating a adjacency list out of edges.
-   vector < int > graph[n];
+   vector<vector < int >> graph(n);
    for (int i = 0; i < edges.size(); i++) {
       // Creating a undirected graph.
       graph[edges[i][0]].push_back(edges[i][1]);
@@ -60,3 +67,7 @@ int longestTrack(int n, vector < vector < int > > edges) {
    }
    return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

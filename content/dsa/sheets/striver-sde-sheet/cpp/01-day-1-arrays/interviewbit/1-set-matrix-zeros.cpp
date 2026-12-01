@@ -1,3 +1,13 @@
+#include <vector>
+
+using namespace std;
+
+// Class declaration normally supplied by the online judge.
+class Solution {
+  public:
+    void setZeroes(vector<vector<int>> &matrix);
+};
+
 void Solution::setZeroes(vector<vector<int>> &matrix) {
     // Do not write main() function.
     // Do not read input, instead use the arguments to the function.
@@ -26,3 +36,7 @@ void Solution::setZeroes(vector<vector<int>> &matrix) {
             matrix[i][0] = 0;
     }
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -30,7 +30,13 @@ For each test case, print the answer in a separate line.
 */
 
 
-#include <bits/stdc++.h>
+#include <cmath>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

@@ -1,4 +1,6 @@
-#include<bits/stdc++.h> 
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std; 
 
 class Solution
@@ -48,12 +50,12 @@ int main()
     {
         int n;
         cin>>n;
-        int A[n];
+        vector<int> A(n);
         for(int i=0;i<n;++i)
             cin>>A[i];
         
         Solution ob;
-        cout << ob.rightmostNonZeroDigit(n, A) << endl;
+        cout << ob.rightmostNonZeroDigit(n, A.data()) << endl;
     }
     return 0; 
 }

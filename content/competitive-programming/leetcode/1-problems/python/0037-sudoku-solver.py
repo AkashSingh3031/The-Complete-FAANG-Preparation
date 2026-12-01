@@ -1,3 +1,6 @@
+from typing import List
+import itertools
+
 class Solution:
     def solveSudoku(self, board: List[List[str]]) -> None:
         """

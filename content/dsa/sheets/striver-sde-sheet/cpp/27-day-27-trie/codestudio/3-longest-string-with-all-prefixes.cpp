@@ -1,3 +1,10 @@
+#include <algorithm>
+#include <iterator>
+#include <string>
+#include <vector>
+
+using namespace std;
+
 struct node{
     node *next[26]={NULL};
     bool isLeaf=false;
@@ -38,3 +45,7 @@ string completeString(int n, vector<string> &a){
     if(ans=="") return "None";
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

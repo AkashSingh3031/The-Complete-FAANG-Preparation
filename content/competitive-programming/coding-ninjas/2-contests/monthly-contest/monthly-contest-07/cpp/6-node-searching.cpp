@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(Q * log(N) * log(N))
     Space Complexity: O(N * log(N))
@@ -107,3 +111,7 @@ vector<int> nodeSearching(vector<vector<int>>&edges, vector<int>&v, vector<vecto
 
 	return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

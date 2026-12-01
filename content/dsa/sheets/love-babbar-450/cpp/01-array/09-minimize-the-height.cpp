@@ -1,6 +1,10 @@
 // Initial template for C++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <utility>
+#include <vector>
 using namespace std;
 
  // } Driver Code Ends
@@ -63,12 +67,12 @@ int main() {
         int n, k;
         cin >> k;
         cin >> n;
-        int arr[n];
+        vector<int> arr(n);
         for (int i = 0; i < n; i++) {
             cin >> arr[i];
         }
         Solution ob;
-        auto ans = ob.getMinDiff(arr, n, k);
+        auto ans = ob.getMinDiff(arr.data(), n, k);
         cout << ans << "\n";
     }
     return 0;

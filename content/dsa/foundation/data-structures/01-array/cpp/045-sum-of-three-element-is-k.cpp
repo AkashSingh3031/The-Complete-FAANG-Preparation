@@ -1,7 +1,10 @@
 /* An array of n elements, find three elements in the array, such that, their sum is equal to the
 given element K of that array.*/
 
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <array>
+#include <iostream>
 using namespace std;
 
 bool Triplet(int arr[], int arr_size, int sum)
@@ -12,7 +15,7 @@ bool Triplet(int arr[], int arr_size, int sum)
     {
         l = 0;
         r = arr_size - 1;
-        m = (l + r) / 2;
+        m = (l + (r - l) / 2);
         while (l < r)
         {
             if (arr[l] + arr[m] + arr[r] == sum)
@@ -33,7 +36,7 @@ int main()
     int n, k, arrsize;
     cout << "Enter number of elements:";
     cin >> n;
-    int array[n];
+    vector<int> array(n);
     cout << "Enter the elements:";
     for (int i = 0; i < n; i++)
     {
@@ -44,8 +47,8 @@ int main()
 
     for (int i = 0; i < n; i++)
 
-        arrsize = sizeof(array) / sizeof(array[0]);
-    Triplet(array, arrsize, k);
+        arrsize = array.size();
+    Triplet(array.data(), arrsize, k);
 
     return 0;
 }

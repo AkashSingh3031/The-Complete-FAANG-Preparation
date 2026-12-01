@@ -1,3 +1,5 @@
+from typing import List
+
 class Solution:
     def jump(self, nums: List[int]) -> int:
         n, start, end, step = len(nums), 0, 0, 0

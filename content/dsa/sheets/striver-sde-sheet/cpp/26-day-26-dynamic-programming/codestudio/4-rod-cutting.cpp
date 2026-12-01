@@ -1,8 +1,11 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <vector>
+
+using namespace std;
 int cutRod(vector<int> &price, int n)
 {
     // Write your code here.
-    int dp[n];
+    vector<int> dp(n);
     dp[0]=price[0];
     for(int i=1;i<n;i++)
     {
@@ -15,3 +18,7 @@ int cutRod(vector<int> &price, int n)
     }
     return dp[n-1];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -10,7 +10,10 @@ L = 6, N = 78
 arr[] = {5, 20, 3, 2, 5, 80}
 Output: 1
 Explanation: (2, 80) have difference of 78.*/
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+#include <iostream>
  
 using namespace std; 
 
@@ -25,7 +28,7 @@ int main()
     {
         int l,n;
         cin>>l>>n;
-        int arr[l];
+        vector<int> arr_storage(l); int *arr = arr_storage.data();
         for(int i=0;i<l;i++)
             cin>>arr[i];
         if(findPair(arr, l, n))

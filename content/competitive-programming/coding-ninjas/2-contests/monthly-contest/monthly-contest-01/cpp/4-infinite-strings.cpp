@@ -6,7 +6,11 @@
 */
 
 
+#include <vector>
 #include <cstring>
+#include <string>
+
+using namespace std;
 
 int infiniteStrings(string s, string t){
     // Initialize a variable 'lens' as the length of string 'S'.
@@ -35,8 +39,8 @@ int infiniteStrings(string s, string t){
     }
 
     // Initializing a 2D array to get next character from current position.
-    int nextChar[lens + 1][26];
-    memset(nextChar, -1, sizeof(nextChar));
+    vector<vector<int>> nextChar(lens + 1, vector<int>(26));
+    for (auto &row_ : nextChar) fill(row_.begin(), row_.end(), -1);
 
     // Filling 2D array 'nextChar'.
     for(int i = lens - 1; i >= 0; i--){
@@ -62,3 +66,7 @@ int infiniteStrings(string s, string t){
     // Returning the final answer.
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

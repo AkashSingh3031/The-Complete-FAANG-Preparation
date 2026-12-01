@@ -1,3 +1,8 @@
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
 /*
 Example
     Array: [1, 3, 5, 7, 9, 11, 0, 4, 6, 8]
@@ -30,3 +35,7 @@ void merge(vector<int> &arr, int endIndex) {
        	arr[i] = ans[i];
    	}
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

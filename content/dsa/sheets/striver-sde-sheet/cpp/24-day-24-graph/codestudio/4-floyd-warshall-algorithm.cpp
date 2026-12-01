@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <vector>
 using namespace std;
 const int maxx = 1e9;
 
@@ -30,3 +30,7 @@ int floydWarshall(int n, int m, int src, int dest, vector<vector<int>> &edges) {
     
     return adj[src][dest];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

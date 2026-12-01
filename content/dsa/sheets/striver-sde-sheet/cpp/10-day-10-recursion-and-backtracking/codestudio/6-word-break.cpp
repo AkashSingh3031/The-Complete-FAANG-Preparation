@@ -1,3 +1,8 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
 void words(string &s, int start, vector<string> &dictionary, vector<string> &ans, string &curr) {
     // We've reached end of string
     if(start >= s.size()) {
@@ -32,3 +37,7 @@ vector<string> wordBreak(string &s, vector<string> &dictionary)
     words(s, 0, dictionary, ans, curr);
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

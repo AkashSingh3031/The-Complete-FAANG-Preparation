@@ -39,7 +39,14 @@ For each test case, print a single line containing an integer, the minimum numbe
 
 
 
-#include <bits/stdc++.h>
+#include <climits>
+#include <cstring>
+#include <deque>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

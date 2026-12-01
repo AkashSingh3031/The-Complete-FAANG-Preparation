@@ -18,7 +18,23 @@
 
 ************************************************************/
 
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <queue>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+template <typename T>
+struct TreeNode {
+    T val;
+    int size;
+    TreeNode<T> *left;
+    TreeNode<T> *right;
+    TreeNode() : val(), size(0), left(nullptr), right(nullptr) {}
+    TreeNode(T x) : val(x), size(0), left(nullptr), right(nullptr) {}
+    TreeNode(T x, TreeNode<T> *a, TreeNode<T> *b) : val(x), size(0), left(a), right(b) {}
+};
 int getMaxWidth(TreeNode<int> *root)
 {
     // Write your code here.
@@ -41,3 +57,7 @@ int getMaxWidth(TreeNode<int> *root)
     return cnt;
     
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

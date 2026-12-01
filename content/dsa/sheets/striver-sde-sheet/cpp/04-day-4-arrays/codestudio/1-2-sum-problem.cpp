@@ -1,4 +1,9 @@
-#include <bits/stdc++.h> 
+#include <algorithm>
+#include <iterator>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
 vector<vector<int>> pairSum(vector<int> &arr, int s){
    // Write your code here.
     vector<int> res;
@@ -21,3 +26,7 @@ vector<vector<int>> pairSum(vector<int> &arr, int s){
     sort(r.begin(), r.end());
     return r;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

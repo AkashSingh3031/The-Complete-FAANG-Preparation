@@ -1,3 +1,18 @@
+#include <vector>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+struct graphNode {
+    int data;
+    graphNode *next;
+    std::vector<graphNode *> neighbours;
+    graphNode() : data(), next(nullptr) {}
+    graphNode(int x) : data(x), next(nullptr) {}
+    graphNode(int x, graphNode *a) : data(x), next(a) {}
+    graphNode(int x, std::vector<graphNode *> c) : data(x), next(nullptr), neighbours(c) {}
+};
+
 /***************************************************************************
 
 	Class for graph node is as follows:
@@ -48,3 +63,7 @@ graphNode *cloneGraph(graphNode *node)
     dfs(node,root,visited);
     return root;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

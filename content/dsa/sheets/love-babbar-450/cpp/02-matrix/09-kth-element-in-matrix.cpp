@@ -14,7 +14,10 @@ K = 3
 Output: 27
 Explanation: 27 is the 3rd smallest element.*/
 // kth largest element in a 2d array sorted row-wise and column-wise
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <vector>
 using namespace std;
 #define MAX 1000
 int mat[MAX][MAX];

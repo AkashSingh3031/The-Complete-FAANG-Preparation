@@ -38,7 +38,14 @@ For each query, print the answer on a new line.
 
 
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -74,7 +81,7 @@ int main()
         cin >> r;
         ll s = 0, m, e = n;
         while (s<e) {
-            m = (s + e) >> 1;
+            m = (s + (e - s) / 2);
             if(r < sqrt(radii[m])) e = m;
             else s = m+1;
             // else break;

@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <map>
+#include <stack>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends
@@ -73,7 +76,7 @@ int main() {
         cin >> E >> N;
         int u, v;
 
-        vector<int> adj[N];
+        vector<vector<int>> adj_storage(N); vector<int> *adj = adj_storage.data();
 
         for (int i = 0; i < E; i++) {
             cin >> u >> v;

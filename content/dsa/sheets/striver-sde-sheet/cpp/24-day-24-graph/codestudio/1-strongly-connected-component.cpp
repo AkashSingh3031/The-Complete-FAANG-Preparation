@@ -1,4 +1,7 @@
-#include<bits/stdc++.h>
+#include <stack>
+#include <vector>
+
+using namespace std;
 void dfs(int s, vector<int> &vis,vector<int> adj[], stack<int> &st){
    vis[s]=1;
    for(auto it : adj[s]){
@@ -21,8 +24,8 @@ vector<vector<int>> stronglyConnectedComponents(int n, vector<vector<int>> &edge
    // Write your code here.
    vector<vector<int>> ans;
    vector<int> vis(n,0);
-   vector<int> adj[n];
-   vector<int> tra[n];
+   vector<vector<int>> adj_storage(n); vector<int> *adj = adj_storage.data();
+   vector<vector<int>> tra_storage(n); vector<int> *tra = tra_storage.data();
    stack<int> st;
    for(auto it:edges){
        adj[it[0]].push_back(it[1]);
@@ -49,3 +52,7 @@ vector<vector<int>> stronglyConnectedComponents(int n, vector<vector<int>> &edge
    }
    return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,0 +1,10 @@
+title: "Invert Binary Tree"
+slug: invert-binary-tree
+level: beginner
+topics: [tree, dfs]
+sheets: [blind-75, neetcode-150, babbar-450]
+source: https://leetcode.com/problems/invert-binary-tree/
+complexity:
+  time: "O(n)"
+  space: "O(h)"
+solutions: [solution.cpp, solution.py, Solution.java]

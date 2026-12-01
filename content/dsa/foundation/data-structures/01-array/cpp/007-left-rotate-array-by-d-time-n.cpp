@@ -1,10 +1,11 @@
+#include <vector>
 #include <iostream>
 #include <cmath>
 using namespace std;
 
 void leftRotate(int arr[], int d, int n)
 {
-	int temp[d];
+	vector<int> temp(d);
 	for(int i = 0; i  < d; i++)
 	{
 		temp[i] = arr[i];

@@ -1,3 +1,9 @@
+#include <set>
+#include <string>
+#include <tuple>
+
+using namespace std;
+
 struct Node{
     Node* children[26];
     bool containsKey(char ch){
@@ -46,3 +52,7 @@ int distinctSubstring(string &word) {
     }
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,4 +1,8 @@
-#include<bits/stdc++.h>
+#include <functional>
+#include <queue>
+#include <vector>
+
+using namespace std;
 
 vector<int> findMedian(vector<int> &arr, int n){
     priority_queue<int> maxheap;
@@ -25,3 +29,7 @@ vector<int> findMedian(vector<int> &arr, int n){
     }
     return vec;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

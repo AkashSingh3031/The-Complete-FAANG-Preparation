@@ -1,3 +1,7 @@
+#include <algorithm>
+
+using namespace std;
+
 int pivot(int* arr, int n)
 {
    int lo = 0, hi = n - 1, mid = lo + (hi - lo) / 2;
@@ -38,3 +42,7 @@ int search(int* arr, int n, int key) {
        ans=binary_search(arr,s,pivot_res-1,key);
    return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

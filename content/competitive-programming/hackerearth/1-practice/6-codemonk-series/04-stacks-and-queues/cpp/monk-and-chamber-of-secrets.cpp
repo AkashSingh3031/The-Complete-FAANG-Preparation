@@ -33,7 +33,13 @@ Position refers to the index at which the spider was present in the initial give
 */
 
 
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <queue>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -59,7 +65,7 @@ int main()
 	fast_io;
     int n, x;
     cin >> n >> x;
-    int ar[n];
+    vector<int> ar(n);
     queue<int> q;
     FOR(i,n) { cin >> ar[i]; q.push(i); }
     int index = 0;

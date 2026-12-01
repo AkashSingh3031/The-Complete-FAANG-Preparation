@@ -15,7 +15,9 @@ Explanation:
 Since, each element in 
 {1,2,3} appears only once so there 
 is no majority element.*/
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -70,13 +72,13 @@ int main(){
     while(t--){
         int n;
         cin >> n;
-        int arr[n];
+        vector<int> arr(n);
         
         for(int i = 0;i<n;i++){
             cin >> arr[i];
         }
         Solution obj;
-        cout << obj.majorityElement(arr, n) << endl;
+        cout << obj.majorityElement(arr.data(), n) << endl;
     }
 
     return 0;

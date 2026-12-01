@@ -28,7 +28,12 @@ In a single line print maxmimum number of clothes we can collect.
     ***********************************************************
 */
 
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -54,7 +59,7 @@ int main()
 	fast_io;
     int n,m,g;
     cin >> n >> m >> g;
-    int t[n], a[m];
+    vector<int> t(n), a(m);
     FOR(i,n) cin >> t[i];
     FOR(i,m) cin >> a[i];
     

@@ -1,4 +1,7 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <vector>
+
+using namespace std;
 struct format{
    int deadline;
    int profit;
@@ -9,12 +12,12 @@ bool static comparator(struct format f1,format f2) {
 
 int jobScheduling(vector<vector<int>> &jobs) {
    int n = jobs.size();
-   struct format job[n];
+   vector<struct format> job(n);
    for(int i=0;i<n;i++) {
        job[i].deadline = jobs[i][0];
        job[i].profit = jobs[i][1];
    }
-   sort(job,job+n,comparator);
+   sort(job.begin(),job.begin() + n,comparator);
    int max_deadline = 0;
    for(int i=0;i<n;i++) {
        max_deadline = max(max_deadline, job[i].deadline);
@@ -32,3 +35,7 @@ int jobScheduling(vector<vector<int>> &jobs) {
      }
      return jobProfit;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

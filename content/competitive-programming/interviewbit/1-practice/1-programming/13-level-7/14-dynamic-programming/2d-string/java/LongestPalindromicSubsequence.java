@@ -1,4 +1,4 @@
-public class Solution {
+public class LongestPalindromicSubsequence {
     public int solve(String s) {
        StringBuilder sb=new StringBuilder(s);
        sb.reverse();

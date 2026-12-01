@@ -1,4 +1,13 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstdio>
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <set>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
 using namespace std;
 
 #define mp make_pair
@@ -39,7 +48,7 @@ void printVec(vi vec, int n)
 void fastscan( ll &number)
 {
     bool negative = false;
-    register int c;
+    int c;
 
     number = 0;
 

@@ -9,6 +9,41 @@
 #include <functional>
 #include <vector>
 #include <queue>
+#include <array>
+#include <bitset>
+#include <cassert>
+#include <cctype>
+#include <chrono>
+#include <climits>
+#include <cmath>
+#include <complex>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <deque>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <iterator>
+#include <limits>
+#include <list>
+#include <map>
+#include <memory>
+#include <numeric>
+#include <optional>
+#include <random>
+#include <set>
+#include <sstream>
+#include <stack>
+#include <stdexcept>
+#include <string>
+#include <string_view>
+#include <tuple>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
 using namespace std;
 
 long long maximumEnjoyment(int k, vector<int> &c, vector<int> &t) {
@@ -29,7 +64,7 @@ long long maximumEnjoyment(int k, vector<int> &c, vector<int> &t) {
     long long tot = 0, var = 0;
 
     // Declaring 'used' which stores if a dish from a certain cuisine has been selected.
-    bool used[n + 1] = {0};
+    vector<bool> used(n + 1);
 
     // Declaring a maximum heap 'unselected' for storing the dishes that have not been selected.
     priority_queue<vector<int>> unselected;
@@ -96,3 +131,7 @@ long long maximumEnjoyment(int k, vector<int> &c, vector<int> &t) {
     // Returning the final answer stored in 'ans'.
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

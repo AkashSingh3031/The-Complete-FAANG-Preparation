@@ -13,6 +13,7 @@ Output:
 5 1 2 3 4*/
 //Initial Template for C++
 
+#include <vector>
 #include <stdio.h>
 
 void rotate(int arr[], int n);
@@ -25,7 +26,7 @@ int main()
     {
         int n;
         scanf("%d",&n);
-        int a[n] , i;
+        int i; std::vector<int> a_storage(n); int *a = a_storage.data();
         for(i=0;i<n;i++)
         scanf("%d",&a[i]);
         rotate(a, n);

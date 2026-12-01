@@ -4,6 +4,7 @@
     Where 'N' is the number of Levels in Fracture.
 */
 #include <vector>
+#include <algorithm>
 using namespace std;
 
 int MaxLevels(int n, int f, vector<int>&A){
@@ -41,3 +42,7 @@ int MaxLevels(int n, int f, vector<int>&A){
 	// Return the result.
 	return res;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

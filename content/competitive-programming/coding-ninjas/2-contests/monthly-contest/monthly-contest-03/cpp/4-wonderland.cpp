@@ -1,3 +1,5 @@
+using namespace std;
+
 /*
     Time Complexity: O(log(N))
     Space Complexity: O(1)
@@ -12,7 +14,7 @@ int side(int n) {
 
     // Do the binary search.
     while (l < r) {
-        m = (l + r) / 2;
+        m = (l + (r - l) / 2);
 
         // If the number of gold coins is greater than the 'n' then go to right side else go to left side.
         if (m * m * m * 4 + m * m * 6 + m * 2 >= n)
@@ -25,3 +27,7 @@ int side(int n) {
     // In the end, return the ans.
     return ans * 2;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

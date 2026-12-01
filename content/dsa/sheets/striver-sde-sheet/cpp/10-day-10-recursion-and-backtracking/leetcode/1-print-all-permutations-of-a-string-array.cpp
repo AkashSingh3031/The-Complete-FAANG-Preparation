@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 class Solution {
 public:
 	void permuteRecursive(vector<int> &num, int begin, vector<vector<int> > &result)	{
@@ -19,3 +25,7 @@ public:
 	    return result;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

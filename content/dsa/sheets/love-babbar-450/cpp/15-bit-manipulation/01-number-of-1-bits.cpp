@@ -11,7 +11,8 @@ Output:
 Explanation:
 Binary representation is '110' 
 So the count of the set bit is 2.*/
-#include<bits/stdc++.h> 
+#include <algorithm>
+#include <iostream>
 using namespace std; 
 
   

@@ -29,7 +29,12 @@ Your answer will be considered correct if its absolute error doesn't exceed 10âˆ
 
 
 
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

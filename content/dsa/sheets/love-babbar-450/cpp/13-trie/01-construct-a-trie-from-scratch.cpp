@@ -14,7 +14,9 @@
         True
 */
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <string>
+#include <vector>
 #define ALPHABET_SIZE 26
 using namespace std;
 

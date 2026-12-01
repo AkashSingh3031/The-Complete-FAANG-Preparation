@@ -11,9 +11,9 @@ class Heap<T> {
     this.list.push(val);
     let i = this.list.length - 1;
     while (i > 1) {
-      let parentindex = i / 2;
+      let parentindex = Math.floor(i / 2);
       let compare = this.comparator(this.list[i]!, this.list[parentindex]!);
-      if (compare > 1) {
+      if (compare > 0) {
         let temp = this.list[i];
         this.list[i] = this.list[parentindex];
         this.list[parentindex] = temp;

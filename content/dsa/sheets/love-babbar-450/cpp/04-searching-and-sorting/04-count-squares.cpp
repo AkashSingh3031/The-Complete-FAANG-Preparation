@@ -14,7 +14,9 @@ Explanation:
 1 and 4 are the only Perfect Squares
 less than 9. So, the Output is 2.*/
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cmath>
+#include <iostream>
 using namespace std;
 
   

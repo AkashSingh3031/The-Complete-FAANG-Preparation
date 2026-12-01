@@ -1,4 +1,6 @@
-#include<bits/stdc++.h>
+#include <vector>
+#include <iostream>
+#include <stack>
 using namespace std;
 void stock_span(int input[],int n,int span[]){
     stack<int> s;
@@ -22,12 +24,12 @@ void stock_span(int input[],int n,int span[]){
 int main(){
     int n;
     cin>>n;
-    int input[n];
+    vector<int> input(n);
     for(int i=0;i<n;i++){
         cin>>input[i];
     }
-    int span[n];
-    stock_span(input,n,span);
+    vector<int> span(n);
+    stock_span(input.data(),n,span.data());
     for(int i=0;i<n;i++)
         cout<<span[i]<<" ";
 }

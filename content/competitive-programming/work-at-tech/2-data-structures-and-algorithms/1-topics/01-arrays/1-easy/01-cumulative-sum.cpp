@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
 Examples-1:
     Initial Array: [1, 2, 3, 4]
@@ -13,10 +17,15 @@ Examples-3:
 */
 
 vector<int> getCumulativeSum(vector<int> &arr) {
-   vector<int> cumulativeSum(n);
+   if (arr.empty()) return {};
+   vector<int> cumulativeSum(arr.size());
    cumulativeSum[0] = arr[0];
    for (int i = 1; i < arr.size(); i++) {
        cumulativeSum[i] = cumulativeSum[i - 1] + arr[i];
    }
    return cumulativeSum;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

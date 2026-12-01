@@ -1,3 +1,8 @@
+#include <iterator>
+#include <tuple>
+
+using namespace std;
+
 /*
     Time complexity: O(3 ^ (N * M))
     Space complexity: O(1)
@@ -37,3 +42,7 @@ int numberOfWays(int n, int m) {
 
     return get(n, m, 0, 0, 0, 0);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

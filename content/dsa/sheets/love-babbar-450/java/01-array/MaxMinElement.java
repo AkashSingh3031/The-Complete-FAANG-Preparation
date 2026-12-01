@@ -1,6 +1,6 @@
 /* Find the maximum and minimum element in array*/
 
-public class min_max_element {
+public class MaxMinElement {
 	public static void main(String[] args) {
 		int[] arr = { 1, -3, 6, -2, 23, 5, 3, 7, 9, 87, 56, 45, 12, 34, 20, 23 };
 		Pair ans = maxminpair(arr, arr.length - 1);
@@ -39,7 +39,7 @@ public class min_max_element {
 		Pair mml = new Pair();
 		Pair mmh = new Pair();
 
-		int mid = (start + end) / 2;
+		int mid = start + (end - start) / 2;
 
 		if (start == end) {
 			minmax.max = arr[start];

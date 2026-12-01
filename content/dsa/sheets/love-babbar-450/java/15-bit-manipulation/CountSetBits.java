@@ -1,6 +1,6 @@
 import java.util.*;
 import java.io.*;
-public class CountSetBitsInInteger {
+public class CountSetBits {
 
 	static int countSetBits(int n) { 
 		int setBits = 0, bitMask = 1;

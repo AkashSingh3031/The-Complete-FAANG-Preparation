@@ -1,8 +1,11 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <vector>
 using namespace std;
 int minCoins(int coins[], int M, int V) 
 	{ 
-	    int dp[V+1]={0};
+	    vector<int> dp(V+1);
         for(int i=1;i<=V;i++){
             dp[i]=INT_MAX;
             for(int j=0;j<M;j++){
@@ -19,11 +22,11 @@ int minCoins(int coins[], int M, int V)
 int main(){
     int types_of_coins;
     cin>>types_of_coins;
-    int coins[types_of_coins];
+    vector<int> coins(types_of_coins);
     for(int i=0;i<types_of_coins;i++){
         cin>>coins[i];
     }
     int V; //amount
     cin>>V;
-    cout<<minCoins(coins,types_of_coins,V);
+    cout<<minCoins(coins.data(),types_of_coins,V);
 }

@@ -1,4 +1,7 @@
-#include <bits/stdc++.h> 
+#include <utility>
+#include <vector>
+
+using namespace std;
 
 pair<int,int> missingAndRepeating(vector<int> &arr, int n)
 {
@@ -33,3 +36,7 @@ pair<int,int> missingAndRepeating(vector<int> &arr, int n)
             return {missing_no, repeating_no};
     }
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

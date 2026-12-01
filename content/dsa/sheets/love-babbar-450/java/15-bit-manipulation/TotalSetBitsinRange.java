@@ -1,6 +1,6 @@
 import java.util.Arrays;
 
-public class TotalSetBits1toN {
+public class TotalSetBitsinRange {
 	
 	static int[] setBitsinRange(int n) { 
 		int ans[] = new int[n+1];

@@ -1,4 +1,8 @@
-#include<bits/stdc++.h>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
 int solve(string target, vector<string>& arr, unordered_map<string, int>& dp){
     int n = target.size();
     if(n==0) return 1;
@@ -23,3 +27,7 @@ bool wordBreak(vector < string > & arr, int n, string & target) {
     if(x==1) return 1;
     return 0;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

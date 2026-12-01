@@ -1,10 +1,11 @@
+#include <vector>
 #include<iostream>
 using namespace std;
 
 int getWater(int arr[], int n)
 {
     int res=0;
-    int lmax[n], rmax[n];
+    vector<int> lmax(n); vector<int> rmax(n);
 
     lmax[0] = arr[0];
     for(int i=1; i<n; i++)

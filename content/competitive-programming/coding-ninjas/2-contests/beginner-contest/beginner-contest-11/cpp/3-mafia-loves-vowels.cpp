@@ -1,3 +1,17 @@
+#include <vector>
+#include <iterator>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+struct Node {
+    int val;
+    Node *next;
+    Node() : val(), next(nullptr) {}
+    Node(int x) : val(x), next(nullptr) {}
+    Node(int x, Node *a) : val(x), next(a) {}
+};
+
 /*
     Time complexity: O(N)
     Space complexity: O(1)
@@ -61,3 +75,7 @@ Node* vowelConsonant(Node* head) {
 	}
 	return consonant;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

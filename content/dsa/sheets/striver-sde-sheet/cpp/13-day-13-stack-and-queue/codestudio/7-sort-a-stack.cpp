@@ -1,3 +1,7 @@
+#include <stack>
+
+using namespace std;
+
 void sortedInsert(stack<int> &s, int num) {
     if(s.empty() || (!s.empty() && s.top() <num )) {
         s.push(num);
@@ -22,3 +26,7 @@ void sortStack(stack<int> &s)
     sortStack(s);
     sortedInsert(s,num);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

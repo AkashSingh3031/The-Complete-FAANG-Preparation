@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+#include <iostream>
 using namespace std;
 
 int Solution(int arr[], int n)
@@ -29,7 +32,7 @@ int main() {
 		int i = sizeof(arr1) / sizeof(arr1[0]);
 		int j = sizeof(arr2) / sizeof(arr2[0]);
 
-		int arr3[i+j];
+		vector<int> arr3(i+j);
 		int l = i+j;
 		for(int k=0;k<i;k++)
 		    arr3[k]=arr1[k];
@@ -38,8 +41,8 @@ int main() {
 		for(int k=i;k<l;k++)
     		arr3[k]=arr2[a++];
 
-		sort(arr3,arr3+l);
+		sort(arr3.begin(),arr3.begin() + l);
 
-		cout<<"Median = " << Solution(arr3, l);
+		cout<<"Median = " << Solution(arr3.data(), l);
 }
 

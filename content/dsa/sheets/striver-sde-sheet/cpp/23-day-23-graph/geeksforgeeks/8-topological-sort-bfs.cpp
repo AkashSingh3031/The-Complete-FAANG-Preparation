@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends
@@ -67,7 +70,7 @@ int main() {
         cin >> E >> N;
         int u, v;
 
-        vector<int> adj[N];
+        vector<vector<int>> adj(N);
 
         for (int i = 0; i < E; i++) {
             cin >> u >> v;
@@ -75,9 +78,9 @@ int main() {
         }
         
         Solution obj;
-        vector <int> res = obj.topoSort(N, adj);
+        vector <int> res = obj.topoSort(N, adj.data());
 
-        cout << check(N, res, adj) << endl;
+        cout << check(N, res, adj.data()) << endl;
     }
     
     return 0;

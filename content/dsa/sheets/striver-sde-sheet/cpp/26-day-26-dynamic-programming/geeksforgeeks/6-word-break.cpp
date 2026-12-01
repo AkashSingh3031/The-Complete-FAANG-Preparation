@@ -1,7 +1,9 @@
 //{ Driver Code Starts
 //Initial template for C++
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <string>
+#include <vector>
 using namespace std;
 
 
@@ -18,7 +20,7 @@ public:
         //code here
         int n=A.length();
         
-        int dp[n+1]={0};
+        vector<int> dp(n+1);
         dp[n]=1;
         
         for(int i=n-1;i>=0;i--){

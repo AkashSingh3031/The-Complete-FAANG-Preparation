@@ -1,4 +1,5 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 const int MOD = 1000000007;
@@ -7,7 +8,7 @@ void solve() {
     int n, m;
     cin >> n >> m;
     vector<long long> arr(n);
-    vector<int> eq[n + 1];
+    vector<vector<int>> eq(n + 1);
     for(int i = 0; i < n; i++) {
         cin >> arr[i];
     }

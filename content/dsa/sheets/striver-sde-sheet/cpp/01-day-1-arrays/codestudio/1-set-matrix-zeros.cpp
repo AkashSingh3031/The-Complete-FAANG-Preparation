@@ -1,4 +1,6 @@
-#include <bits/stdc++.h> 
+#include <vector>
+
+using namespace std;
 void setZeros(vector<vector<int>> &matrix)
 {
 	// Write your code here.
@@ -26,3 +28,7 @@ void setZeros(vector<vector<int>> &matrix)
             matrix[i][0] = 0;
     }
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

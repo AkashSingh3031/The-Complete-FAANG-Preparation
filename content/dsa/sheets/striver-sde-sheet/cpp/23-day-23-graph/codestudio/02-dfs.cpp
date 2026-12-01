@@ -1,4 +1,9 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iterator>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
 
 void adder(vector<int>& t,int v,int e,int x,unordered_map<int,vector<int>> con,vector<int>& c){
     c[x] = 1;
@@ -36,3 +41,7 @@ vector<vector<int>> depthFirstSearch(int v, int e, vector<vector<int>> &edges)
     }
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

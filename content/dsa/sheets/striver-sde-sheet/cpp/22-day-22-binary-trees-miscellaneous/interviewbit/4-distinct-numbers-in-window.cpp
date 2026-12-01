@@ -1,3 +1,14 @@
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
+
+// Class declaration normally supplied by the online judge.
+class Solution {
+  public:
+    vector<int> dNums(vector<int> &A, int B);
+};
+
 vector<int> Solution::dNums(vector<int> &A, int B) {
     unordered_map<int,int> m;
     vector<int> v;
@@ -21,3 +32,7 @@ vector<int> Solution::dNums(vector<int> &A, int B) {
    
     return v;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

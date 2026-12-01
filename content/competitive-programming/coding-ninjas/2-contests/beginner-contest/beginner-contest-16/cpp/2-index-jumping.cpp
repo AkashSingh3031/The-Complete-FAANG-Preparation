@@ -6,6 +6,7 @@
 */
 
 #include <vector>
+#include <algorithm>
 using namespace std;
 
 int minimumVisitingCost(vector<int> &a) {
@@ -31,3 +32,7 @@ int minimumVisitingCost(vector<int> &a) {
     int ans = aMax - aMin + min(aMax - a[0], a[0] - aMin);
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

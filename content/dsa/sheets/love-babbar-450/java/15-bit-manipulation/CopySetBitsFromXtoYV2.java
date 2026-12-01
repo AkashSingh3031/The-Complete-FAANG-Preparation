@@ -1,6 +1,6 @@
 import java.util.*;
 import java.io.*;
-public class CopySetBitsFromXtoY {
+public class CopySetBitsFromXtoYV2 {
 	
 	// At once
 	static void CopySetBits(int x, int y, int left, int right) {

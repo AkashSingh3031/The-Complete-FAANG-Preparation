@@ -1,3 +1,8 @@
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 bool subsetSumToK(int n, int k, vector<int> &arr) {
     // Write your code here.
     vector<bool>prev(k+1);
@@ -18,3 +23,7 @@ bool subsetSumToK(int n, int k, vector<int> &arr) {
     }
     return prev[k];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

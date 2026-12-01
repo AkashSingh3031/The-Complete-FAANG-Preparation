@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 void rvereseArray(int arr[], int n) {
@@ -12,10 +14,10 @@ int main() {
 	// your code goes here
 	int n;
 	cin >> n;
-	int arr[n];
+	vector<int> arr(n);
 	for(int i=0; i<n; i++)
 		cin >> arr[i];
-	rvereseArray(arr, n);
+	rvereseArray(arr.data(), n);
 	for(int i=0; i<n; i++)
 		cout << arr[i] << " ";
 	return 0;

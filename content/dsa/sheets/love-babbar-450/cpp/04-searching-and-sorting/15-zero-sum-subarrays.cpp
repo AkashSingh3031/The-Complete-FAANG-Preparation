@@ -14,7 +14,11 @@ Explanation: The 6 subarrays are
 [0], [0], [0], [0], [0,0], and [0,0].*/
 //Initial function template for C++
 
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <unordered_map>
+#include <vector>
 using namespace std;
 #define ll long long
 

@@ -1,4 +1,8 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
 struct meeting{
     int startTime;
     int endTime;
@@ -17,13 +21,13 @@ bool comparator(struct meeting m1,meeting m2){
 vector<int> maximumMeetings(vector<int> &start, vector<int> &end) {
     // Write your code here.
     int n=start.size();
-    struct meeting meet[n];
+    vector<struct meeting> meet(n);
     for(int i=0;i<n;i++){
         meet[i].startTime = start[i];
         meet[i].endTime = end[i];
         meet[i].pos = i+1;
     }
-    sort(meet, meet+n, comparator);
+    sort(meet.begin(), meet.begin() + n, comparator);
     vector<int> ans;
     int ending = meet[0].endTime;
     ans.push_back(meet[0].pos);
@@ -35,3 +39,7 @@ vector<int> maximumMeetings(vector<int> &start, vector<int> &end) {
     }
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

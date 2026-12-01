@@ -27,7 +27,12 @@ For each query, output the number of tuples possible as mentioned in the problem
 
 
 
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

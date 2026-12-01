@@ -13,7 +13,8 @@ Arr[][] = {{0, 1, 1, 1},
 Output: 2
 Explanation: Row 2 contains 4 1's (0-based
 indexing).*/
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
   

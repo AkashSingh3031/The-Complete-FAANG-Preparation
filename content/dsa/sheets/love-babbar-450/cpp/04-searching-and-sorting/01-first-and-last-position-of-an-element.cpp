@@ -1,3 +1,8 @@
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
 // First and last occurrences of x 
 // Link : https://practice.geeksforgeeks.org/problems/first-and-last-occurrences-of-x3116/1
 
@@ -44,3 +49,7 @@ vector<int> find(int arr[], int n , int x )
     v.push_back(locr);
     return v;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

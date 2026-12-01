@@ -1,6 +1,9 @@
 //Initial template for C++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <iostream>
+#include <vector>
 #include <unordered_map>
 using namespace std;
 

@@ -1,5 +1,8 @@
 //{ Driver Code Starts
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends
@@ -41,7 +44,7 @@ int main()
         int n;
         cin >> n;
 
-        int a[n];
+        vector<int> a(n);
 
         for(int i = 0; i < n; i++)
         	cin >> a[i];
@@ -49,7 +52,7 @@ int main()
       
 
 	    Solution ob;
-	    cout << ob.maxSumIS(a, n) << "\n";
+	    cout << ob.maxSumIS(a.data(), n) << "\n";
 	     
     }
     return 0;

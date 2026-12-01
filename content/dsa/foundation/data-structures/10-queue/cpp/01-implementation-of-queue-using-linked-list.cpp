@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <cstdlib>
+#include <iostream>
+#include <iterator>
 using namespace std;
 
 class node

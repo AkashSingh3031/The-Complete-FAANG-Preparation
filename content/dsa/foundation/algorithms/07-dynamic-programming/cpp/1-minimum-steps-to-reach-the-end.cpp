@@ -1,4 +1,7 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <vector>
 using namespace std;
 int min_steps(int *a,int n,vector<int>dp,int i){
 	if(i==n-1)
@@ -19,7 +22,7 @@ int min_steps(int *a,int n,vector<int>dp,int i){
 int main(){
     int n;
     cin>>n;
-    int a[n];
+    vector<int> a_storage(n); int *a = a_storage.data();
 	for(int i=0;i<n;i++)
 		cin>>a[i];
 		vector<int>dp(n+1,0);

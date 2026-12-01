@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(N)
     Space Complexity: O(N)
@@ -66,3 +70,7 @@ int countPairs(int n, vector<vector<int>> &edges) {
     // Return the answer as discussed in the editorial.
     return x * (x - 1) / 2 + y * (y - 1) / 2;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

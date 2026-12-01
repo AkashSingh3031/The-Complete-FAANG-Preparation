@@ -1,0 +1,33 @@
+{
+  "io": "Line 1: `nums` (may be empty). Output: the length of the longest strictly increasing subsequence.",
+  "tests": [
+    {
+      "input": "10 9 2 5 3 7 101 18\n",
+      "expected": "4\n"
+    },
+    {
+      "input": "0 1 0 3 2 3\n",
+      "expected": "4\n"
+    },
+    {
+      "input": "7 7 7 7\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "5\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "1 2 3 4 5\n",
+      "expected": "5\n"
+    },
+    {
+      "input": "5 4 3 2 1\n",
+      "expected": "1\n"
+    }
+  ]
+}

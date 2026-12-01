@@ -127,6 +127,8 @@ def main() -> None:
     ]
     for rel, reason in sorted(remaining_stubs):
         lines.append(f"| `{rel}` | {reason} |")
+    if not remaining_stubs:
+        lines.append("| _none: every stub listed after Phase 2 was completed in Phase 3_ | - |")
 
     lines.extend([
         "",

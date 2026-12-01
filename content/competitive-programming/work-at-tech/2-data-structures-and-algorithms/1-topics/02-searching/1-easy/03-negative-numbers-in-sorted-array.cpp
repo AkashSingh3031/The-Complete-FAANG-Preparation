@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
 Example-1:
     Array: [-5, -3, -2, 3, 4, 6, 7, 8]
@@ -10,7 +14,7 @@ Example-2:
 
 int binarySearch (vector<int> arr, int low, int high) {
    	if (high > low) {
-       	int mid = (high + low) / 2;
+       	int mid = (low + (high - low) / 2);
 		
        	if (arr[mid] < 0 && arr[mid + 1] >= 0) {
            	return mid;
@@ -34,3 +38,7 @@ int getNegativeNumbersCount(vector<int> &arr) {
 	}
    	return binarySearch (arr, 0, arr.size() - 1) + 1; //index + 1
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

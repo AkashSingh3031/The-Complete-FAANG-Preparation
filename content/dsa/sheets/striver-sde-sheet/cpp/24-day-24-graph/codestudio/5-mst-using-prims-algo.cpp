@@ -1,4 +1,10 @@
-#include<bits/stdc++.h>
+#include <climits>
+#include <list>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+
+using namespace std;
 
 vector<pair<pair<int, int>, int>> calculatePrimsMST(int n, int m, vector<pair<pair<int, int>, int>> &g)
 {
@@ -49,3 +55,7 @@ vector<pair<pair<int, int>, int>> calculatePrimsMST(int n, int m, vector<pair<pa
     return answer;
     
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

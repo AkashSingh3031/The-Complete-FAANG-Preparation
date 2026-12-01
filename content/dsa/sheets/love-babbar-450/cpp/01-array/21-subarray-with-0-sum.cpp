@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <iostream>
+#include <map>
 using namespace std;
 
 
@@ -43,11 +45,11 @@ int main()
 	{
 	    int n;
 	    cin>>n;
-	    int arr[n];
+	    vector<int> arr(n);
 	    for(int i=0;i<n;i++)
 	    cin>>arr[i];
 	    Solution obj;
-	    	if (obj.subArrayExists(arr, n))
+	    	if (obj.subArrayExists(arr.data(), n))
 		cout << "Yes\n";
 	else
 		cout << "No\n";

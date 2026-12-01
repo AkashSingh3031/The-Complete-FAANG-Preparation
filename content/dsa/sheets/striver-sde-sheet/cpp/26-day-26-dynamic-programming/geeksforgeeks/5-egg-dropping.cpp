@@ -1,5 +1,9 @@
 //{ Driver Code Starts
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <climits>
+#include <cstring>
+#include <iostream>
 using namespace std;
 
 // } Driver Code Ends
@@ -11,8 +15,8 @@ class Solution
     int eggDrop(int n, int k) 
     {
         // your code here
-        int dp[n+1][k+1];
-        memset(dp,0,sizeof(dp));
+        vector<vector<int>> dp(n+1, vector<int>(k+1));
+        for (auto &row_ : dp) fill(row_.begin(), row_.end(), 0);
         for(int i=1;i<=n;i++){
             for(int j=1;j<=k;j++){
                 if(j==1) dp[i][j]=1;

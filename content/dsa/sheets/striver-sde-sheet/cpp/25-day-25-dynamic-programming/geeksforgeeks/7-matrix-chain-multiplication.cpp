@@ -1,7 +1,10 @@
 //{ Driver Code Starts
 // Initial Template for C++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends
@@ -36,7 +39,7 @@ int main(){
     while(t--){
         int N;
         cin>>N;
-        int arr[N];
+        vector<int> arr_storage(N); int *arr = arr_storage.data();
         for(int i = 0;i < N;i++)
             cin>>arr[i];
         

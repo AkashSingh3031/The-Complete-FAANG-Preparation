@@ -1,6 +1,8 @@
  
 #include <iostream>
-#include <bits/stdc++.h> 
+#include <algorithm>
+#include <iterator>
+#include <vector>
 using namespace std;
  
 int main()

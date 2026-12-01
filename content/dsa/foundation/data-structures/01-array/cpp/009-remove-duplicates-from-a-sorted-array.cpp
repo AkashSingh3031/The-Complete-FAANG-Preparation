@@ -1,9 +1,10 @@
+#include <vector>
 #include<iostream>
 using namespace std;
 
 int remDups(int arr[], int n)
 {
-    int temp[n];
+    vector<int> temp(n);
     temp[0] = arr[0];
     int res = 1;
     for(int i=0; i<n; i++)

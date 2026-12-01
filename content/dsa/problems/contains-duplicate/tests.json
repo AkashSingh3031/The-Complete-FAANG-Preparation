@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: `nums` (may be empty). Output: `true` or `false`.",
+  "tests": [
+    {
+      "input": "1 2 3 1\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "1 2 3 4\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "7\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "-1 -1\n",
+      "expected": "true\n"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // All power of two numbers has only a one-bit set. So count the no. of set bits and if you get 1 then the number is a power of 2.
 
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 int CountBits(int n)

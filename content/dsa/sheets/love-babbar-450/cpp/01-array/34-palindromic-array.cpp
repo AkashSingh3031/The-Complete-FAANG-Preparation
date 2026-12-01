@@ -1,3 +1,4 @@
+#include <vector>
 #include<iostream>
 #include<string.h>
 using namespace std;
@@ -10,10 +11,10 @@ int main()
 	{
 		int n;
 		cin>>n;
-		int a[n];
+		vector<int> a(n);
 		for(int i = 0; i < n; i++)
 			cin>>a[i];
-		cout<<PalinArray(a,n)<<endl;
+		cout<<PalinArray(a.data(),n)<<endl;
 	}
 }// } Driver Code Ends
 

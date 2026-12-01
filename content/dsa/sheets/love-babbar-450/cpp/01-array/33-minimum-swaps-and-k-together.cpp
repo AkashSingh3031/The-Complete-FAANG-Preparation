@@ -1,4 +1,5 @@
 // to k together
+#include <vector>
 #include <iostream>
 using namespace std;
 
@@ -13,11 +14,11 @@ int main() {
 	while(t--)
     {
         cin>>n;
-        int arr[n];
+        vector<int> arr(n);
         for(int i=0;i<n;i++)
             cin>>arr[i];
         cin>>k;
-        cout << minSwap(arr, n, k) << "\n";
+        cout << minSwap(arr.data(), n, k) << "\n";
     }
 	return 0;
 }

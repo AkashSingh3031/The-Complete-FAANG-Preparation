@@ -1,4 +1,8 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <queue>
+#include <vector>
+
+using namespace std;
 typedef struct Node
 {
     int height;
@@ -16,7 +20,7 @@ int heightOfTheTree(vector<int>& inorder, vector<int>& level, int N)
     it.right=N-1;
     
     q.push(it);
-    int pos[N+1];
+    vector<int> pos(N+1);
     for(int i=0;i<N;i++)
     {
         pos[inorder[i]]=i;
@@ -59,3 +63,7 @@ int heightOfTheTree(vector<int>& inorder, vector<int>& level, int N)
     }
    return mxheight;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

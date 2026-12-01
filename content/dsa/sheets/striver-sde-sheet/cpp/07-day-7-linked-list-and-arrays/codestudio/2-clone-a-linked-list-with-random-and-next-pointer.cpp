@@ -1,4 +1,19 @@
-#include <bits/stdc++.h> 
+#include <vector>
+#include <iterator>
+#include <map>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+template <typename T>
+struct LinkedListNode {
+    T data;
+    LinkedListNode<T> *next;
+    LinkedListNode<T> *random;
+    LinkedListNode() : data(), next(nullptr), random(nullptr) {}
+    LinkedListNode(T x) : data(x), next(nullptr), random(nullptr) {}
+    LinkedListNode(T x, LinkedListNode<T> *a, LinkedListNode<T> *b) : data(x), next(a), random(b) {}
+};
 /*************************************************************
 
     Following is the LinkedListNode class structure
@@ -38,3 +53,7 @@ LinkedListNode<int> *cloneRandomList(LinkedListNode<int> *head)
     }
     return m[head];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

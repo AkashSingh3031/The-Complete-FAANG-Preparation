@@ -1,3 +1,10 @@
+#include <algorithm>
+#include <cmath>
+#include <string>
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(N * M)
     Space Complexity: O(N * M)
@@ -47,3 +54,7 @@ int minimumStringDistance(string s, string t, int k) {
     // Return the answer 'dp[n][m]'.
     return dp[n][m];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

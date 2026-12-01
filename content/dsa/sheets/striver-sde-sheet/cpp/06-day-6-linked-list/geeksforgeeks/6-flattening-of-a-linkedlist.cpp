@@ -1,4 +1,8 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <cstdio>
+#include <iostream>
+#include <iterator>
 
 struct Node{
 	int data;
@@ -38,7 +42,7 @@ int main(void) {
     struct Node * tempB=NULL;
     struct Node * preB=NULL;
     cin>>n;
-    int work[n];
+    vector<int> work(n);
     for(int i=0;i<n;i++)
       cin>>work[i];
     for(int i=0;i<n;i++){

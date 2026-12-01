@@ -1,4 +1,6 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <string>
 using namespace std;
   
 bool areRotations(string str1, string str2)

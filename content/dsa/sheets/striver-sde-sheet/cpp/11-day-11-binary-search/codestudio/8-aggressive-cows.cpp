@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 bool canPlace(int dist,int c,vector<int> positions,int n){
     int ninjasplaced=1;
     int recentplacedat=0;
@@ -32,3 +38,7 @@ int chessTournament(vector<int> positions , int n ,  int c){
     
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

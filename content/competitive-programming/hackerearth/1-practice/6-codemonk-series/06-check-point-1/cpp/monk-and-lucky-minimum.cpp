@@ -25,7 +25,13 @@ otherwise print "Unlucky"(without quotes). Print a new line after each test case
 
 
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

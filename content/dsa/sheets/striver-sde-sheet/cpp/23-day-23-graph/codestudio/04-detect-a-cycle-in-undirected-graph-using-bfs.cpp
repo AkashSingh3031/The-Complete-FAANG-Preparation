@@ -1,4 +1,10 @@
-#include<bits/stdc++.h>
+#include <list>
+#include <queue>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
 
 bool isCycleBFS(int node, unordered_map<int, list<int>> &adj, unordered_map<int, bool> &visited){
     unordered_map<int, int> parent;
@@ -47,3 +53,7 @@ string cycleDetection (vector<vector<int>>& edges, int n, int m)
     }
     return "No";
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

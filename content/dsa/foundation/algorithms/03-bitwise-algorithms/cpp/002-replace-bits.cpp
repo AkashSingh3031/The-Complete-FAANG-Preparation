@@ -5,7 +5,7 @@
             Output: N = 10001010100
 */
 
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 int ClearRangeItoJ(int n, int i, int j)

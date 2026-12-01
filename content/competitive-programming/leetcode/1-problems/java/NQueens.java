@@ -1,5 +1,7 @@
 // Link to Problem : https://leetcode.com/problems/n-queens/
-class Solution {
+import java.util.*;
+
+class NQueens {
     public List<List<String>> solveNQueens(int n) {
         // create n x n Board
         int[][] board = new int[n][n];

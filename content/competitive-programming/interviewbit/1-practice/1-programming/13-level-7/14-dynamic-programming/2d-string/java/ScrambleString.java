@@ -1,3 +1,5 @@
+import java.util.*;
+
 class Solution {
     HashMap<String,Boolean>map=new HashMap<String,Boolean>();
     public int isScramble(String s1, String s2) {

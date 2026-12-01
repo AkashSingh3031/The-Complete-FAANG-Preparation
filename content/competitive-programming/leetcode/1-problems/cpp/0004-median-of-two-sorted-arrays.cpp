@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <climits>
+#include <vector>
+
+using namespace std;
+
 /*
 Example 1:
     Input: nums1 = [1,3], nums2 = [2]
@@ -26,7 +32,7 @@ public:
         
         while(s<=e)
         {
-            int mid1 = (s+e)/2;
+            int mid1 = (s + (e - s) / 2);
             int mid2 = (total+1)/2 - mid1;
             
             int l1 = (mid1 == 0 ? INT_MIN : nums1[mid1-1]);
@@ -50,3 +56,7 @@ public:
         return 0.0;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -16,7 +16,14 @@ First line contains a string S (1 <= S <= 25) and an integer k (1 <= k <= S).
     ***********************************************************
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

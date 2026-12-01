@@ -1,4 +1,4 @@
-public class Solution {
+public class KnapSack {
     public int solve(int[] v, int[] w, int s) {
                     long[][] dp=new long[1001][1001];
             for(int i=0;i<1001;i++)

@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 /*
 Example:
     Intervals: [[1, 2], [2, 3], [1, 4], [5, 6]]
@@ -31,3 +37,7 @@ vector<vector<int> > mergeIntervals(vector<vector<int> > &intervals) {
    	}
    	return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

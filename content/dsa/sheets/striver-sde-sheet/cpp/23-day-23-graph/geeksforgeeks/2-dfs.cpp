@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <memory>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends
@@ -19,7 +21,7 @@ class Solution {
     vector<int> dfsOfGraph(int V, vector<int> adj[]) {
         // Code here
         vector<int>ans;
-        bool visited[V];
+        unique_ptr<bool[]> visited_storage(new bool[V]()); bool *visited = visited_storage.get();
       
         for(int i=0;i<V;i++)
             visited[i]=false;
@@ -38,7 +40,7 @@ int main() {
         int V, E;
         cin >> V >> E;
 
-        vector<int> adj[V];
+        vector<vector<int>> adj_storage(V); vector<int> *adj = adj_storage.data();
 
         for (int i = 0; i < E; i++) {
             int u, v;

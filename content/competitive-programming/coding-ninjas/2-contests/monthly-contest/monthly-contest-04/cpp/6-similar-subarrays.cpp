@@ -6,6 +6,46 @@
 */
 
 #include<unordered_map>
+#include <algorithm>
+#include <array>
+#include <bitset>
+#include <cassert>
+#include <cctype>
+#include <chrono>
+#include <climits>
+#include <cmath>
+#include <complex>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <deque>
+#include <fstream>
+#include <functional>
+#include <iomanip>
+#include <iostream>
+#include <iterator>
+#include <limits>
+#include <list>
+#include <map>
+#include <memory>
+#include <numeric>
+#include <optional>
+#include <queue>
+#include <random>
+#include <set>
+#include <sstream>
+#include <stack>
+#include <stdexcept>
+#include <string>
+#include <string_view>
+#include <tuple>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+
+using namespace std;
 
   
 void updateRangeUtil(int si, int ss, int se, int us,
@@ -125,10 +165,10 @@ int similarSubarrays(vector<int> &arr){
     // Keep track of the positions of a number.
     unordered_map<int,vector<int>> pos;
 
-    int emp[n] = {0};
+    vector<int> emp(n);
 
     // Construct the segment tree.
-    constructST(emp, n, lazy, tree);
+    constructST(emp.data(), n, lazy, tree);
     
     unordered_map<int,int> mark;
     
@@ -171,3 +211,7 @@ int similarSubarrays(vector<int> &arr){
     return ans;
 
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

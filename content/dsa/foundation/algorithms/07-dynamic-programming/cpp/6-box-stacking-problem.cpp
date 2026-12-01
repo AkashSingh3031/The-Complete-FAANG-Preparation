@@ -1,4 +1,8 @@
-	#include<bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <iterator>
+#include <vector>
 using namespace std;
 bool canPlaceBoxes(vector<int>b1,vector<int>b2){
     if(b1[0]>b2[0]&&b1[1]>b2[1]&&b1[2]>b2[2])

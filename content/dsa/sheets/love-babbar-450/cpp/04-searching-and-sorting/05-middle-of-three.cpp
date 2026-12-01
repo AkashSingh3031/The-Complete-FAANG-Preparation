@@ -14,7 +14,7 @@ Since 518>300 and 518<978, so
 518 is the middle element.*/
 //Initial template for C++
 
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
   

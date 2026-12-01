@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <array>
+#include <vector>
+
+using namespace std;
+
 /*
 Example
     Array: 8, 4, 1, 2
@@ -45,7 +51,7 @@ int mergesort (vector<int> &arr, int low, int high) {
    	int inversions = 0;
    	
 	if (high > low) {
-       	int mid = (high + low) / 2;
+       	int mid = (low + (high - low) / 2);
        	inversions += mergesort (arr, low, mid);
        	inversions += mergesort (arr, mid + 1, high);
        	inversions += merge (arr, low, mid, high);
@@ -56,3 +62,7 @@ int mergesort (vector<int> &arr, int low, int high) {
 int getInversionCount(vector<int> array) {
    	return mergesort(array, 0, array.size() - 1);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

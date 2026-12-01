@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -70,7 +72,7 @@ int main()
 	{
 		int n,X;
 		cin>>n>>X;
-		int i,A[n];
+		int i; vector<int> A_storage(n); int *A = A_storage.data();
 		for(i=0;i<n;i++)
 			cin>>A[i];
 		Solution ob;

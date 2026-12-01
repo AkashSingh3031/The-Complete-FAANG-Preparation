@@ -1,5 +1,5 @@
 import java.util.*;
-public class Solution {
+public class WaveArray {
     public int[] wave(int[] a) {
         
         Arrays.sort(a);

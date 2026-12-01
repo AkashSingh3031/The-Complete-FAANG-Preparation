@@ -1,4 +1,8 @@
 #include<algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
 int findPar(int u,vector<int> &par){
     if(u == par[u]){
         return u;
@@ -38,3 +42,7 @@ int kruskalMST(int n, int m, vector<vector<int>> &graph) {
     return cost;
     
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

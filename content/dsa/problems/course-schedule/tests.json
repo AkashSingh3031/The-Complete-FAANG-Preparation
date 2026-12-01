@@ -1,0 +1,33 @@
+{
+  "io": "Line 1: `numCourses`. Line 2: the number of prerequisite pairs `p`. Next `p` lines: `a b`, meaning course `b` must be taken before course `a`. Output: `true` if all courses can be finished.",
+  "tests": [
+    {
+      "input": "2\n1\n1 0\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "2\n2\n1 0\n0 1\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "1\n0\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "4\n4\n1 0\n2 0\n3 1\n3 2\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "3\n3\n0 1\n1 2\n2 0\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "5\n0\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "3\n1\n1 1\n",
+      "expected": "false\n"
+    }
+  ]
+}

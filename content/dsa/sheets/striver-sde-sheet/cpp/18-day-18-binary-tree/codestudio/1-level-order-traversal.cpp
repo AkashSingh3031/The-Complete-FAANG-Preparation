@@ -1,3 +1,19 @@
+#include <queue>
+#include <vector>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+template <typename T>
+struct BinaryTreeNode {
+    T val;
+    BinaryTreeNode<T> *left;
+    BinaryTreeNode<T> *right;
+    BinaryTreeNode() : val(), left(nullptr), right(nullptr) {}
+    BinaryTreeNode(T x) : val(x), left(nullptr), right(nullptr) {}
+    BinaryTreeNode(T x, BinaryTreeNode<T> *a, BinaryTreeNode<T> *b) : val(x), left(a), right(b) {}
+};
+
 /************************************************************
 
     Following is the BinaryTreeNode class structure
@@ -33,3 +49,7 @@ vector<int> getLevelOrder(BinaryTreeNode<int> *root)
     }
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

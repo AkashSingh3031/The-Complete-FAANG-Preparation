@@ -22,7 +22,9 @@ Example 2:
     into ascending order.
 */
 
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 class Solution
@@ -62,13 +64,13 @@ int main() {
     while(t--){
         int n;
         cin >>n;
-        int a[n];
+        vector<int> a(n);
         for(int i=0;i<n;i++){
             cin >> a[i];
         }
 
         Solution ob;
-        ob.sort012(a, n);
+        ob.sort012(a.data(), n);
 
         for(int i=0;i<n;i++){
             cout << a[i]  << " ";

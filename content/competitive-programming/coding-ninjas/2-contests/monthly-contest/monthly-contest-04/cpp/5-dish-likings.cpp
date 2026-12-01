@@ -1,3 +1,8 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
 /*
     Time complexity: O(N * D + D * 2 ^ D + Q * D)
     Space complexity: O(2 ^ D)
@@ -61,3 +66,7 @@ vector<int> countComfortableMembers(vector<string> &a, vector<string> &b, int n,
     // Return the count of comfortable members.
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

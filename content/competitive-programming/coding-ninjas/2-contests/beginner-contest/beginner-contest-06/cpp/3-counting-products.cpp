@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <utility>
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(N)
     Space Complexity: O(1)
@@ -45,3 +51,7 @@ pair<int, int> countProducts(int n, vector<int> &arr) {
     // Return the answer.
     return {pos, neg};
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

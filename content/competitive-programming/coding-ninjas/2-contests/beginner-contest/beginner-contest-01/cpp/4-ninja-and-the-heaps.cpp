@@ -6,6 +6,10 @@
 */
 
 #include <queue>
+#include <utility>
+#include <vector>
+
+using namespace std;
 vector<pair<int, int>> satisfiedHeap(int n, vector<pair<int, int>> &operations) {
     // Initializing empty pair vector 'answer'.
     vector<pair<int, int>> answer;
@@ -45,3 +49,7 @@ vector<pair<int, int>> satisfiedHeap(int n, vector<pair<int, int>> &operations) 
     // Returning 'answer'.
     return answer;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

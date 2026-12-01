@@ -61,7 +61,14 @@ For each v = 2, print "YES" (without quotes) if Harry can use his special wand o
 
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <stack>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -87,7 +94,7 @@ stack<int> aa;
 int binarySearch(int i,int low,int high, int key) {
     int mid;
     while(low < high) {
-        mid = (low + high) >> 1;
+        mid = (low + (high - low) / 2);
         if(st[i][mid] > key)
             high = mid;
         else low = mid + 1;

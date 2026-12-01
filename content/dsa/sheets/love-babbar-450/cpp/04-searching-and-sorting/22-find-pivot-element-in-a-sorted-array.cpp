@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 // Find pivot element
 
 // Link : http://theoryofprogramming.com/2017/12/16/find-pivot-element-sorted-rotated-array/
@@ -47,3 +51,7 @@ int findPeakElement(vector<int>& nums) {
         return mid;
         
     }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

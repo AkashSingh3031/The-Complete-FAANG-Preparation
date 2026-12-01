@@ -1,6 +1,8 @@
 // Program to find the maximum profit job sequence from a given array 
 // of jobs with deadlines and profits 
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <vector>
 using namespace std; 
 
 // A structure to represent a job 
@@ -76,7 +78,7 @@ int main()
         
         //size of array
         cin >> n;
-        Job arr[n];
+        vector<Job> arr_storage(n); Job *arr = arr_storage.data();
         
         //adding id, deadline, profit
         for(int i = 0;i<n;i++){

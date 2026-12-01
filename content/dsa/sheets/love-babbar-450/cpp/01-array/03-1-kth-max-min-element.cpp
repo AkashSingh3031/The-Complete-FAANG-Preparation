@@ -22,7 +22,9 @@ Example 2:
     array is 15.
 */
 
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -37,7 +39,7 @@ class Solution{
         if(k>0 && k<=r-l+1)
         {
             int n = r-l+1;
-            int i, median[(n+4)/5];
+            int i; vector<int> median((n+4)/5);
             for(i=0; i<n/5; i++)
                 median[i] = findMedian(arr+l+i*5, 5);
             if(i*5 < n)
@@ -46,7 +48,7 @@ class Solution{
                 i++;
             }
             
-            int medOfMeds = (i==1) ? median[i-1] : kthSmallest(median, 0, i-1, i/2);
+            int medOfMeds = (i==1) ? median[i-1] : kthSmallest(median.data(), 0, i-1, i/2);
             
             int pos = partition(arr, l, r, medOfMeds);
             
@@ -102,7 +104,7 @@ int main()
     {
         int number_of_elements;
         cin>>number_of_elements;
-        int a[number_of_elements];
+        vector<int> a(number_of_elements);
         
         for(int i=0;i<number_of_elements;i++)
             cin>>a[i];
@@ -110,7 +112,7 @@ int main()
         int k;
         cin>>k;
         Solution ob;
-        cout<<ob.kthSmallest(a, 0, number_of_elements-1, k)<<endl;
+        cout<<ob.kthSmallest(a.data(), 0, number_of_elements-1, k)<<endl;
     }
     return 0;
 }

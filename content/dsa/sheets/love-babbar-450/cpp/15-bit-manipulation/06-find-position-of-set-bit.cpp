@@ -14,7 +14,7 @@ Explanation:
 As we see there's only one set bit
 and it's in Position 2 and thus the
 Output 2.*/
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
  
 

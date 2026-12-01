@@ -1,3 +1,8 @@
+#include <map>
+#include <vector>
+
+using namespace std;
+
 /*
     Time complexity: O(N*logN)
     Space complexity: O(N)
@@ -98,3 +103,7 @@ vector<int> paritySum(vector<int> A, int n, int m){
     // Return the final result.
     return res;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

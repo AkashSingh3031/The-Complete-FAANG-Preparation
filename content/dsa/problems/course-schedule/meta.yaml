@@ -1,0 +1,10 @@
+title: "Course Schedule"
+slug: course-schedule
+level: intermediate
+topics: [graph, topological-sort, bfs]
+sheets: [blind-75, neetcode-150]
+source: https://leetcode.com/problems/course-schedule/
+complexity:
+  time: "O(V + E)"
+  space: "O(V + E)"
+solutions: [solution.cpp, solution.py, Solution.java]

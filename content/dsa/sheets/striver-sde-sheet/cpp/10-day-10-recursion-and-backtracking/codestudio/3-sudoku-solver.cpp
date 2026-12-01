@@ -1,3 +1,5 @@
+using namespace std;
+
 bool isValid(int matrix[9][9],int x,int y,int val){
     for(int j=0;j<9;j++){
         if(matrix[x][j]==val){
@@ -54,3 +56,7 @@ bool isItSudoku(int matrix[9][9]) {
     // Write your code here.
     return solve(matrix,0,0);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

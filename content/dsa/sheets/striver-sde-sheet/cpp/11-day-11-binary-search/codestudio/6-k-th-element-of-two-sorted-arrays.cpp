@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 int numbersLessThan(vector<int> &row1, vector<int> &row2,int n)
 {
     int ans=0;
@@ -16,7 +22,7 @@ int ninjaAndLadoos(vector<int> &row1, vector<int> &row2, int m, int n, int k) {
     
     while(low<=high)
     {
-        int mid=(low+high)/2;
+        int mid=(low + (high - low) / 2);
         
         if(numbersLessThan(row1,row2,mid)<k)
             low=mid+1;
@@ -25,3 +31,7 @@ int ninjaAndLadoos(vector<int> &row1, vector<int> &row2, int m, int n, int k) {
     }
     return low;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

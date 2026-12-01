@@ -1,3 +1,7 @@
+#include <string>
+
+using namespace std;
+
 /*
     Time Complexity: O(N)
     Space Complexity: O(1)
@@ -28,3 +32,7 @@ int productOfCounts(int n, string &s) {
     // Return the final answer.
     return (int)ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

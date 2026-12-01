@@ -1,3 +1,8 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
 bool ispossible(vector<vector<int>> &mat,vector<int>&color,int node,int col,int n){
     for(int i=0;i<n;i++){
         if(node!=i && mat[node][i]==1 && color[i]==col)
@@ -29,3 +34,7 @@ string graphColoring(vector<vector<int>> &mat, int m) {
         return "YES";
     return "NO";
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

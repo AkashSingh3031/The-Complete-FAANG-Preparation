@@ -1,4 +1,8 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <vector>
 using namespace std;
 
 int main() {
@@ -14,7 +18,7 @@ int main() {
 		reverse(arr2.begin(), arr2.end());
 
 		int ans_size = arr1.size() + arr2.size();
-		int ans[ans_size]={0};
+		vector<int> ans(ans_size);
 
 		for(int i=0; i<arr1.size();i++)
 		{

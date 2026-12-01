@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 
 using namespace std;
 
@@ -33,12 +35,12 @@ int main() {
     while (t--) {
         int n, i;
         cin >> n;
-        int arr[n];
+        vector<int> arr(n);
         for (i = 0; i < n; i++) {
             cin >> arr[i];
         }
         Solution ob;
-        auto ans = ob.maxProduct(arr, n);
+        auto ans = ob.maxProduct(arr.data(), n);
         cout << ans << "\n";
     }
     return 0;

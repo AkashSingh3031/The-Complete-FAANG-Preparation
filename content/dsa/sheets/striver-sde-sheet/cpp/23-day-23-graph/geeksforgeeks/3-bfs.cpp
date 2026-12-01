@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <queue>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends
@@ -7,7 +9,7 @@ class Solution {
     // Function to return Breadth First Traversal of given graph.
     vector<int> bfsOfGraph(int V, vector<int> adj[]) {
         // Code here
-        int visited[V+1]={0};
+        vector<int> visited(V+1);
         vector<int>bfs;
         for(int i=0;i<1;i++){   // since it is a single component graph
             if(!visited[i]){
@@ -41,7 +43,7 @@ int main() {
 
             E;
 
-        vector<int> adj[V];
+        vector<vector<int>> adj(V);
 
         for (int i = 0; i < E; i++) {
             int u, v;
@@ -52,7 +54,7 @@ int main() {
         // string s1;
         // cin>>s1;
         Solution obj;
-        vector<int> ans = obj.bfsOfGraph(V, adj);
+        vector<int> ans = obj.bfsOfGraph(V, adj.data());
         for (int i = 0; i < ans.size(); i++) {
             cout << ans[i] << " ";
         }

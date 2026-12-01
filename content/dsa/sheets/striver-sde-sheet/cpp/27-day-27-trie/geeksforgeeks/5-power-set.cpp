@@ -1,5 +1,10 @@
 //{ Driver Code Starts
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends

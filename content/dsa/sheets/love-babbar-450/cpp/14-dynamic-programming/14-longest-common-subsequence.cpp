@@ -12,13 +12,16 @@
         3
 */
 
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <string>
 const int mod=1e9+7;
 using namespace std;
 
 int lcs(int x, int y, string &s1, string &s2){
     // your code here
-    int i,j, dp[x+1][y+1];
+    int i, j; vector<vector<int>> dp(x+1, vector<int>(y+1));
     for(i=0;i<=x;i++) dp[i][0]=0;
     for(j=0;j<=y;j++) dp[0][j]=0;
     

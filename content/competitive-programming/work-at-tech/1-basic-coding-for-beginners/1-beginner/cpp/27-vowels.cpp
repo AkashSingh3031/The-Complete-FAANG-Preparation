@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <string>
 using namespace std;
 
 bool isVowel(char ch)

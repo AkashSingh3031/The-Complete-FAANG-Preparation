@@ -5,6 +5,9 @@
     Where 'N' is the size of the arrays 'X' and 'Y'.
 */
 #include <vector>
+#include <algorithm>
+#include <functional>
+#include <iterator>
 using namespace std;
 int MaximumGreatness(int n, vector<int> x, vector<int> y) {
 
@@ -38,3 +41,7 @@ int MaximumGreatness(int n, vector<int> x, vector<int> y) {
     // Return 'result' as the final output.
     return result;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

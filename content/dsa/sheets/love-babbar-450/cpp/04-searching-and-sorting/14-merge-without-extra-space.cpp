@@ -16,7 +16,9 @@ extra space, modify the given arrays
 to form 
 arr1[] = {0, 1, 2, 3}
 arr2[] = {5, 6, 7, 8, 9}*/
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
   
@@ -49,7 +51,7 @@ int main() {
     while (t--) {
         int n, m, i;
         cin >> n >> m;
-        int arr1[n], arr2[m];
+        vector<int> arr1_storage(n); int *arr1 = arr1_storage.data(); vector<int> arr2_storage(m); int *arr2 = arr2_storage.data();
         for (i = 0; i < n; i++) {
             cin >> arr1[i];
         }

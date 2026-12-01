@@ -1,11 +1,12 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <iostream>
 using namespace std;
 
 int main() {
 	// your code goes here
 	int m,n,i,j,high,low;
 	cin>>m>>n;
-	int a[m][n];
+	vector<vector<int>> a(m, vector<int>(n));
 	
 	for(i=0;i<m;++i)
 		for(j=0;j<n;++j)

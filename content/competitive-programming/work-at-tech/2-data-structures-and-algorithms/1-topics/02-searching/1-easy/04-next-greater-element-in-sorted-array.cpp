@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
 Example-1:
     Array: [1, 2, 3, 3, 4, 4, 8, 10]
@@ -17,7 +21,7 @@ Example-3:
 
 int binarySearch (vector<int> &arr, int low, int high, int key) {
 	if(low < high) {
-		int mid = (high + low) / 2;
+		int mid = (low + (high - low) / 2);
 		
 		if (arr[mid] <= key) {
 			return binarySearch (arr, mid + 1, high, key);
@@ -38,3 +42,7 @@ int getNextGreaterElement(vector<int> &arr, int key) {
 	}
 	return binarySearch (arr, 0, n - 1, key);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -61,7 +61,7 @@ class Union_intersection{
 	public static boolean search(int[] arr, int no) {
 		int lo = 0, hi = arr.length - 1;
 		while (lo <= hi) {
-			int mid = (lo + hi) / 2;
+			int mid = lo + (hi - lo) / 2;
 			if (arr[mid] > no) {
 				hi = mid - 1;
 			} else if (arr[mid] < no) {

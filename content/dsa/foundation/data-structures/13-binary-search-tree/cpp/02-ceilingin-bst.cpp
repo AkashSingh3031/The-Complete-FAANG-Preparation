@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <set>
 using namespace std;
 
 void printCeiling(int arr[], int n){

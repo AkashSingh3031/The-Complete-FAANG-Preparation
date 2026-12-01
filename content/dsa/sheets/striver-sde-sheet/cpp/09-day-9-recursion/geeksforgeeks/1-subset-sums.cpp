@@ -1,4 +1,7 @@
-#include<bits/stdc++.h> 
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <vector>
 using namespace std; 
 
  // } Driver Code Ends

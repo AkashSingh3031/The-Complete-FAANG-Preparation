@@ -27,7 +27,13 @@ For each query print the required answer in new line.
 */
 
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long int
 #define vl          vector<ll>
 #define vi          vector<int>

@@ -1,8 +1,14 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iterator>
+#include <queue>
+#include <utility>
+#include <vector>
+
+using namespace std;
 vector<int> BFS(int vertex, vector<pair<int, int>> edges){
     vector<int> ans;
     vector<int> vis(vertex,0);
-    vector<int>adj[vertex];
+    vector<vector<int>> adj(vertex);
     for(int i=0;i<edges.size();i++){
         adj[edges[i].second].push_back(edges[i].first);
         adj[edges[i].first].push_back(edges[i].second);
@@ -28,3 +34,7 @@ vector<int> BFS(int vertex, vector<pair<int, int>> edges){
     }
     return ans;    
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -7,7 +7,10 @@ Example 1:
 Input: S = "abba"
 Output: 1
 Explanation: S is a palindrome*/
-#include <bits/stdc++.h>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <tuple>
 using namespace std;
  
 class Solution{

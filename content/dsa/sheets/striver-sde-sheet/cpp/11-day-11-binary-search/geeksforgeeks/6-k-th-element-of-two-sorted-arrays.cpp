@@ -1,4 +1,5 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <iostream>
 using namespace std;
 
 
@@ -41,14 +42,14 @@ int main()
 	while(t--){
 		int n,m,k;
 		cin>>n>>m>>k;
-		int arr1[n],arr2[m];
+		vector<int> arr1(n); vector<int> arr2(m);
 		for(int i=0;i<n;i++)
 			cin>>arr1[i];
 		for(int i=0;i<m;i++)
 			cin>>arr2[i];
 		
 		Solution ob;
-        cout << ob.kthElement(arr1, arr2, n, m, k)<<endl;
+        cout << ob.kthElement(arr1.data(), arr2.data(), n, m, k)<<endl;
 	}
     return 0;
 }

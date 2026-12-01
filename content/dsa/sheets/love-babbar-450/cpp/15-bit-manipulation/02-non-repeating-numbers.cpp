@@ -12,7 +12,10 @@ Output:
 3 4 
 Explanation:
 3 and 4 occur exactly once.*/
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <vector>
 using namespace std;
  
 

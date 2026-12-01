@@ -1,6 +1,12 @@
 // Initial Template for C++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstdio>
+#include <iostream>
+#include <queue>
+#include <sstream>
+#include <string>
+#include <vector>
 using namespace std;
 
 /* A binary tree node has data, pointer to left child

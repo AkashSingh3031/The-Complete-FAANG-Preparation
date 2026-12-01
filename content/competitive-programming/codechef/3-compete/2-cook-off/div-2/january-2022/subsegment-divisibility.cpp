@@ -1,5 +1,13 @@
 //Problem Link :- https://www.codechef.com/COOK137B/problems/SEGDIV
-#include <bits/stdc++.h>
+#include <cstdio>
+#include <iostream>
+#include <iterator>
+#include <numeric>
+#include <set>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
 using namespace std;
 
 #define mp make_pair
@@ -29,7 +37,7 @@ typedef vector<vector<string>> vss;
 void fastscan( ll &number)
 {
     bool negative = false;
-    register int c;
+    int c;
 
     number = 0;
 

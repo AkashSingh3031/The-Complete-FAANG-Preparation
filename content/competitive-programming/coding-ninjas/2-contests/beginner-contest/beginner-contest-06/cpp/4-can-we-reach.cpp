@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <utility>
+#include <vector>
+
+using namespace std;
+
 /*
     Time complexity: O(N)
     Space complexity: O(N)
@@ -42,3 +48,7 @@ bool canWeReach(vector<int> &a, vector<int> &b, vector<int> &c, int n, int k) {
     // Return true if minimum time to reach 'n' - 1 is at most 'k', else return false.
     return min_time[n - 1] <= k;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <deque>
+#include <vector>
+
+using namespace std;
+
 /*
     Time complexity: O(N) 
     Space complexity: O(N)
@@ -70,3 +76,7 @@ int LongestEquivalence(int n, int x,vector<int>& a){
     // Return 'maxLength' as the final output.
     return maxLength;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,4 +1,8 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <unordered_map>
+#include <vector>
 using namespace std;
 
 class Solution{

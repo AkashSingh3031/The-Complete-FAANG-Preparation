@@ -1,4 +1,4 @@
-Link : https://practice.geeksforgeeks.org/problems/count-triplets-with-sum-smaller-than-x5549/1
+// Link : https://practice.geeksforgeeks.org/problems/count-triplets-with-sum-smaller-than-x5549/1
 
 /*
 Given an array arr[] of distinct integers of size N and a sum value X, the task is to find count of triplets with the sum smaller than the given sum value X.
@@ -12,7 +12,9 @@ arr[] = {-2, 0, 1, 3}
 Output:  2
 Explanation: Below are triplets with 
 sum less than 2 (-2, 0, 1) and (-2, 0, 3). */
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
  
@@ -56,7 +58,7 @@ int main()
     	int n;
     	long long sum;
         cin>>n>>sum;
-        long long arr[n];
+        vector<long long> arr_storage(n); long long *arr = arr_storage.data();
         for(int i=0;i<n;i++){
             cin>>arr[i];
         }

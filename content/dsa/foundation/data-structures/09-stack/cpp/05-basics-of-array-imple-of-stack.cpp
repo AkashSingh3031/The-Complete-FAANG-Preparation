@@ -5,15 +5,47 @@
 #include <string>
 #include <string.h>
 #include <ctype.h>
+#include <array>
+#include <bitset>
+#include <cassert>
+#include <chrono>
+#include <climits>
+#include <complex>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <ctime>
+#include <deque>
+#include <fstream>
+#include <functional>
+#include <iomanip>
+#include <iterator>
+#include <limits>
+#include <list>
+#include <map>
+#include <memory>
+#include <numeric>
+#include <optional>
+#include <queue>
+#include <random>
+#include <set>
+#include <sstream>
+#include <stack>
+#include <stdexcept>
+#include <string_view>
+#include <tuple>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
 
 using namespace std;
 
-class stack{
+class Stack{
     int* arr;
     int top;
 
     public:
-    stack(int n)
+    Stack(int n)
         {
             arr = new int[n];
             top= -1;
@@ -62,7 +94,7 @@ int main()
     {
         int n,x;
         cin>>n;
-        stack st(n);
+        Stack st(n);
         
 
         for(int i=0;i<n;i++)
@@ -71,7 +103,7 @@ int main()
                 st.push(x,n);
             }
         
-        for(int i=n;i>=0;i--)
+        for(int i=n;i>0;i--)
             {
                 cout<<st.peek()<<" ";
                 st.pop();

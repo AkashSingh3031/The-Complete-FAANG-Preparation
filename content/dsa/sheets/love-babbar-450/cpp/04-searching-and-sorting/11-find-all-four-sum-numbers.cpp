@@ -11,7 +11,11 @@ A[] = {0,0,2,1,1}
 Output: 0 0 1 2 $
 Explanation: Sum of 0, 0, 1, 2 is equal
 to K.*/
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <vector>
 using namespace std;
 
 

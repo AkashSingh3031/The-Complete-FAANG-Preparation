@@ -1,7 +1,10 @@
 // A C++ program to print elements with count more than n/k
 
+#include <vector>
 #include <iostream>
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iterator>
+#include <map>
 using namespace std;
 
  // } Driver Code Ends
@@ -54,12 +57,12 @@ int main() {
         int n, i;
         cin >> n;
 
-        int arr[n];
+        vector<int> arr(n);
 
         for (i = 0; i < n; i++) cin >> arr[i];
         cin >> k;
         Solution obj;
-        cout << obj.countOccurence(arr, n, k) << endl;
+        cout << obj.countOccurence(arr.data(), n, k) << endl;
     }
     return 0;
 }

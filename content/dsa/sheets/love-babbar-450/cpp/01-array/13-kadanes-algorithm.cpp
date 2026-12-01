@@ -1,6 +1,8 @@
 // { Driver Code Starts
 
-#include<bits/stdc++.h>
+#include <vector>
+#include <climits>
+#include <iostream>
 using namespace std;
 
 
@@ -40,14 +42,14 @@ int main()
         
         cin>>n; //input size of array
         
-        int a[n];
+        vector<int> a(n);
         
         for(int i=0;i<n;i++)
             cin>>a[i]; //inputting elements of array
             
         Solution ob;
         
-        cout << ob.maxSubarraySum(a, n) << endl;
+        cout << ob.maxSubarraySum(a.data(), n) << endl;
     }
 }
   // } Driver Code Ends

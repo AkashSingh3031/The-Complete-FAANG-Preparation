@@ -1,4 +1,6 @@
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 int max_profit(int n,int prices[],int i,int j,int y,int dp[100][100]){
     //base case
@@ -18,7 +20,7 @@ int max_profit(int n,int prices[],int i,int j,int y,int dp[100][100]){
 int main(){
     int n;
     cin>>n;
-    int prices[n];
+    vector<int> prices_storage(n); int *prices = prices_storage.data();
     for(int i=0;i<n;i++){
         cin>>prices[i];
     }

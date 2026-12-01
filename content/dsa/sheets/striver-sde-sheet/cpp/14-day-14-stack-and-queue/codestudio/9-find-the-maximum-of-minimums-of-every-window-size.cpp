@@ -1,4 +1,9 @@
 #include<stack>
+#include <climits>
+#include <utility>
+#include <vector>
+
+using namespace std;
 vector<int> nextSmaller(vector<int> &a)
 {
     int n=a.size();
@@ -53,3 +58,7 @@ vector<int> maxMinWindow(vector<int> a, int n) {
             ans[i]=ans[i+1];
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,4 +1,7 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <map>
+#include <string>
 using namespace std;
 
 void printDups(string str)

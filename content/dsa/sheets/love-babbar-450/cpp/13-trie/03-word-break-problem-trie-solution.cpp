@@ -22,7 +22,11 @@
         True
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <vector>
 #define ALPHABET_SIZE 26
 using namespace std;
 

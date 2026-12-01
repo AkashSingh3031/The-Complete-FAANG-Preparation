@@ -1,3 +1,21 @@
+#include <iterator>
+#include <map>
+#include <set>
+#include <vector>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+struct TreeNode {
+    int val;
+    TreeNode *left;
+    TreeNode *right;
+    TreeNode *back;
+    TreeNode() : val(), left(nullptr), right(nullptr), back(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr), back(nullptr) {}
+    TreeNode(int x, TreeNode *a, TreeNode *b) : val(x), left(a), right(b), back(nullptr) {}
+};
+
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -31,3 +49,7 @@ public:
         return res;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,4 +1,6 @@
-public class Solution {
+import java.util.*;
+
+public class ZigzagTraversal {
     public ArrayList<ArrayList<Integer>> zigzagLevelOrder(TreeNode root) {
         ArrayList<ArrayList<Integer>> alist=new ArrayList<ArrayList<Integer>>();
         
@@ -32,5 +34,22 @@ public class Solution {
         }
         return alist;
         
+    }
+}
+
+// Node type normally supplied by the online judge.
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+
+    TreeNode() {}
+
+    TreeNode(int val) { this.val = val; }
+
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
     }
 }

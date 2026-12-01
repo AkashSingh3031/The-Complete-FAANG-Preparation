@@ -1,6 +1,7 @@
 
 #include <iostream>
-#include <bits/stdc++.h> 
+#include <cctype>
+#include <string>
 using namespace std;
 
 int main()

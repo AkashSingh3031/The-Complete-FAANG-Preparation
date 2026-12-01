@@ -1,0 +1,29 @@
+{
+  "io": "Line 1: `prices` (space-separated). Output: the maximum profit.",
+  "tests": [
+    {
+      "input": "7 1 5 3 6 4\n",
+      "expected": "5\n"
+    },
+    {
+      "input": "7 6 4 3 1\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "1 2\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "5\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "2 4 1\n",
+      "expected": "2\n"
+    },
+    {
+      "input": "3 3 3\n",
+      "expected": "0\n"
+    }
+  ]
+}

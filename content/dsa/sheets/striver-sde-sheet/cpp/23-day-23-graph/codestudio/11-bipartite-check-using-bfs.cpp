@@ -1,4 +1,7 @@
-#include<bits/stdc++.h>
+#include <queue>
+#include <vector>
+
+using namespace std;
 
 bool bfs(int node,vector<int>adj[],vector<int>&color){
     queue<int>q;
@@ -19,7 +22,7 @@ bool bfs(int node,vector<int>adj[],vector<int>&color){
 bool isGraphBirpatite(vector<vector<int>> &edges) {
 	// Write your code here.
     int n = edges.size();
-    vector<int>adj[n];
+    vector<vector<int>> adj(n);
     for(int i=0;i<n;i++){
         for(int j =0;j<n;j++){
             if(edges[i][j]==1){
@@ -32,8 +35,12 @@ bool isGraphBirpatite(vector<vector<int>> &edges) {
     for(int i =0;i<n;i++){
         if(color[i]==-1){
             color[i] = 1;
-            if(!bfs(i,adj,color))return false;
+            if(!bfs(i,adj.data(),color))return false;
         }
     }
     return true;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

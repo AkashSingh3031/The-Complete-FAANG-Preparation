@@ -1,6 +1,6 @@
 // Clear ith bit of a number
 
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 void ClearBit(int &n, int i) // value of n is passed by refrence so we dont have to return its value

@@ -1,0 +1,33 @@
+{
+  "io": "Line 1: `s`. Line 2: the dictionary words (space-separated). Output: `true` or `false`.",
+  "tests": [
+    {
+      "input": "leetcode\nleet code\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "applepenapple\napple pen\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "catsandog\ncats dog sand and cat\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "a\na\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "aaaaaaa\naaaa aaa\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "aaaaaaab\na aa aaa\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "cars\ncar ca rs\n",
+      "expected": "true\n"
+    }
+  ]
+}

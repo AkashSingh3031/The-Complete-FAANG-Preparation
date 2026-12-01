@@ -33,7 +33,14 @@ You may print each character of the string in uppercase or lowercase (for exampl
 */
 
 
-#include <bits/stdc++.h>
+#include <cctype>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

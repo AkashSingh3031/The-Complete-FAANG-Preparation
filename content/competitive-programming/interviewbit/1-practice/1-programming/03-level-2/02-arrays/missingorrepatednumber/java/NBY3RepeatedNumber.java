@@ -1,4 +1,6 @@
-public class Solution {
+import java.util.*;
+
+public class NBY3RepeatedNumber {
     // DO NOT MODIFY THE LIST
     public int repeatedNumber(final List<Integer> a) {
         int res=-1;

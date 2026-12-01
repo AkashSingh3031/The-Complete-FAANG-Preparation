@@ -1,3 +1,13 @@
+#include <vector>
+
+using namespace std;
+
+// Class declaration normally supplied by the online judge.
+class Solution {
+  public:
+    int books(vector<int> &A, int B);
+};
+
 bool good(vector<int> A, int m, int mid){
     if(A[0]>mid){
         return false;
@@ -43,3 +53,7 @@ int Solution::books(vector<int> &A, int B) {
     }
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

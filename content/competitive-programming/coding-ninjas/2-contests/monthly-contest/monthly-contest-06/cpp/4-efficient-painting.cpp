@@ -1,3 +1,8 @@
+#include <climits>
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(N * log(M))
     Space Complexity: O(1)
@@ -92,3 +97,7 @@ long long minTimeRequired(int n, int m, int k, vector<int> &a) {
     }
     return r;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

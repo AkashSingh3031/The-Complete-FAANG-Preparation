@@ -1,5 +1,10 @@
 //{ Driver Code Starts
-#include<bits/stdc++.h>
+#include <climits>
+#include <functional>
+#include <iostream>
+#include <queue>
+#include <utility>
+#include <vector>
 using namespace std;
 
 // } Driver Code Ends
@@ -51,7 +56,7 @@ int main()
     while (t--) {
         int V, E;
         cin >> V >> E;
-        vector<vector<int>> adj[V];
+        vector<vector<vector<int>>> adj(V);
         int i=0;
         while (i++<E) {
             int u, v, w;
@@ -66,7 +71,7 @@ int main()
         }
         
         Solution obj;
-    	cout << obj.spanningTree(V, adj) << "\n";
+    	cout << obj.spanningTree(V, adj.data()) << "\n";
     }
 
     return 0;

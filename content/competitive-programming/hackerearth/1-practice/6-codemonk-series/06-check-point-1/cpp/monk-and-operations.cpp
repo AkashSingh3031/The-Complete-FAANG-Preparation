@@ -48,7 +48,15 @@ The only line of output should consist of the maximum value of F(x)
 
 
 
-#include <bits/stdc++.h>
+#include <array>
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -73,10 +81,8 @@ int main()
 	fast_io;
     int n,m;
     cin >> n >> m;
-    ll ar[n][m];
-    ll col[m][2],row[n][2];
-    mem(col,0);
-    mem(row,0);
+    vector<vector<ll>> ar(n, vector<ll>(m));
+    vector<array<ll, 2>> col(m), row(n);  // value-initialised to 0
     FOR(i,n) FOR(j,m) cin >> ar[i][j];
     ll v1,v2,v3,v4;
     cin >> v1 >> v2 >> v3 >> v4;

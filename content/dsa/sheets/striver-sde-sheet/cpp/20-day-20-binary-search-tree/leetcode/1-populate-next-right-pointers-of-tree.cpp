@@ -1,3 +1,20 @@
+#include <vector>
+#include <iterator>
+#include <queue>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+struct Node {
+    int data;
+    Node *next;
+    Node *left;
+    Node *right;
+    Node() : data(), next(nullptr), left(nullptr), right(nullptr) {}
+    Node(int x) : data(x), next(nullptr), left(nullptr), right(nullptr) {}
+    Node(int x, Node *a, Node *b) : data(x), next(a), left(b), right(nullptr) {}
+};
+
 /*
 // Definition for a Node.
 class Node {
@@ -36,3 +53,7 @@ public:
         return root;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

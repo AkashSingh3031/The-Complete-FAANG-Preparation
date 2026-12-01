@@ -6,13 +6,7 @@ These genuine structural/code stubs were intentionally preserved during Phase 2 
 
 | Path | Status |
 |---|---|
-| `content/competitive-programming/atcoder/README.md` | whitespace-only file |
-| `content/competitive-programming/codechef/3-compete/4-starters/26-starters-26/div-1/stngame.cpp` | 0-byte file |
-| `content/dsa/foundation/data-structures/01-array/rust/001-search-element.rs` | whitespace-only file |
-| `content/dsa/sheets/striver-sde-sheet/cpp/01-day-1-arrays/interviewbit/6-stock-buy-and-sell.cpp` | 0-byte file |
-| `content/projects/legacy-archive/01-google-clone/src/App.css` | 0-byte file |
-| `content/projects/web/javascript-projects/04-editor-based-project/07-javascript-textogram/css/utilities.css` | 0-byte file |
-| `content/system-design/README.md` | 0-byte file |
+| _none: every stub listed after Phase 2 was completed in Phase 3_ | - |
 
 ## Purged in Phase 2
 - Placeholder `Add Contents.txt` / `Add Context.txt` / `Add_context.txt` + empty `.txt`: **2883**

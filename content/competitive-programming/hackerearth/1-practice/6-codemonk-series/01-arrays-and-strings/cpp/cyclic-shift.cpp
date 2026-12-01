@@ -27,7 +27,14 @@ Second line: A denoting the string
 
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          unsigned long long int
 #define vl          vector<ll>
 #define vi          vector<int>

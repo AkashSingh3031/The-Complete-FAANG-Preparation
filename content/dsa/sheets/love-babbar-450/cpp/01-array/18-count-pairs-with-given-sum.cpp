@@ -15,7 +15,10 @@ arr[0] + arr[1] = 1 + 5 = 6
 and arr[1] + arr[3] = 5 + 1 = 6.*/
 
 
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <unordered_map>
 using namespace std;
 
 class Solution{   
@@ -56,12 +59,12 @@ int main() {
     while (t--) {
         int n, k;
         cin >> n >> k;
-        int arr[n];
+        vector<int> arr(n);
         for (int i = 0; i < n; i++) {
             cin >> arr[i];
         }
         Solution ob;
-        auto ans = ob.getPairsCount(arr, n, k);
+        auto ans = ob.getPairsCount(arr.data(), n, k);
         cout << ans << "\n";
     }
     

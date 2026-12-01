@@ -1,3 +1,11 @@
+#include <algorithm>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <unordered_map>
+
+using namespace std;
+
 /*
 Example 1:
   Input: input = "dir\n\tsubdir1\n\tsubdir2\n\t\tfile.ext"
@@ -40,3 +48,7 @@ public:
         return max_len;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

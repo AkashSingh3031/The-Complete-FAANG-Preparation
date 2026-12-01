@@ -1,52 +1,44 @@
 import java.util.Scanner;
 
-public class BinarSearch {
-    // The Max variable is to store maximum value of array..
-    static int MAX = 10;
+public class BinarySearch {
 
-    // The variable arr[] is the collection of same element where our elements are
-    // to be added.
-
-    // The variable first is the index of the array which starts with 0.
-
-    // The variable last is the index of the last element which is n-1.
-
-    // The variable key is thesearch elementwhich isto be searched...
-
-    // The variable mid will come from the first index + last index of array which
-    // is divided by 2.
-
-    public static void binarySearch(int arr[], int first, int last, int key) {
-        int mid = (first + last) / 2;
+    /**
+     * Iterative binary search on arr[first..last] (inclusive), which must be sorted ascending.
+     *
+     * @return index of key, or -1 if it is not present
+     */
+    public static int binarySearch(int[] arr, int first, int last, int key) {
         while (first <= last) {
-            if (arr[mid] < key) {
+            // first + (last - first) / 2 cannot overflow, unlike (first + last) / 2
+            int mid = first + (last - first) / 2;
+            if (arr[mid] == key) {
+                return mid;
+            } else if (arr[mid] < key) {
                 first = mid + 1;
-            } else if (arr[mid] == key) {
-                System.out.println("Element is found at index: " + mid);
-                break;
             } else {
                 last = mid - 1;
             }
-            mid = (first + last) / 2;
         }
-        if (first > last) {
-            System.out.println("Element is not found!");
-        }
+        return -1;
     }
 
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        System.out.print("How Many Elements To Be Add ?:");
+        System.out.print("How many elements to add?: ");
         int n = input.nextInt();
-        System.out.println("Enter The Elements.: ");
-        int arr[] = new int[MAX];
+        System.out.println("Enter the elements in ascending order: ");
+        int[] arr = new int[n]; // sized to the input, not a fixed maximum
         for (int i = 0; i < n; i++) {
             arr[i] = input.nextInt();
         }
-        System.out.println("Enter The Elements  Which Is To Be Searched..: ");
+        System.out.println("Enter the element to search for: ");
         int key = input.nextInt();
-        int last = arr.length - 1;
-        binarySearch(arr, 0, last, key);
+        int index = binarySearch(arr, 0, n - 1, key); // search only the n elements that were read
+        if (index >= 0) {
+            System.out.println("Element is found at index: " + index);
+        } else {
+            System.out.println("Element is not found!");
+        }
         input.close();
     }
 }

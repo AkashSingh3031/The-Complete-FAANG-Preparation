@@ -11,7 +11,10 @@
         1
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <string>
 using namespace std;
 
 int dp[102][102];

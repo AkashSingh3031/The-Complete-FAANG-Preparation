@@ -1,4 +1,6 @@
-#include<bits/stdc++.h>
+#include <stack>
+
+using namespace std;
 class Queue {
     stack<int> s1;
     stack<int> s2;
@@ -46,3 +48,7 @@ public:
         return s1.empty();
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
 Examples:
     1 1 1        1 0 1
@@ -65,3 +69,7 @@ void setRowColumnZeroes(vector<vector<int> > &matrix) {
     for (int x = 0; x < W; x++)
         matrix[last_0_row][x] = 0;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

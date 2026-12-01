@@ -1,5 +1,5 @@
 
-public class Solution {
+public class LongestIncreasingSubsequence {
     // DO NOT MODIFY THE ARGUMENTS WITH "final" PREFIX. IT IS READ ONLY
     public int lis(final int[] A) {
         int n=A.length;

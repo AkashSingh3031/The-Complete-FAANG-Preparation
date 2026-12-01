@@ -7,6 +7,7 @@
 #include <vector>
 #include<iostream>    
 #include<algorithm>
+#include <iterator>
 using namespace std;
 vector<int> swaps(int n, vector<int>& a) {
 
@@ -35,3 +36,7 @@ vector<int> swaps(int n, vector<int>& a) {
     return a;
     
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

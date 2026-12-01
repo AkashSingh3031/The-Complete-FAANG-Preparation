@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 int main() {
@@ -9,7 +11,7 @@ int main() {
 	while(t--) {
 		int n;
 		cin >> n;
-		int arr[n];
+		vector<int> arr_storage(n); int *arr = arr_storage.data();
 		
 		for(int i=0; i<n; i++)
 			cin >> arr[i];

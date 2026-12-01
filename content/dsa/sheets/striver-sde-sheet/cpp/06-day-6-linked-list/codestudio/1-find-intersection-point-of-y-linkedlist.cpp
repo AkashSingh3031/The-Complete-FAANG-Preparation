@@ -1,4 +1,17 @@
-#include <bits/stdc++.h> 
+#include <vector>
+#include <iterator>
+#include <map>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+struct Node {
+    int data;
+    Node *next;
+    Node() : data(), next(nullptr) {}
+    Node(int x) : data(x), next(nullptr) {}
+    Node(int x, Node *a) : data(x), next(a) {}
+};
 /****************************************************************
  
     Following is the class structure of the Node class:
@@ -38,3 +51,7 @@ int findIntersection(Node *firstHead, Node *secondHead)
     }
     return -1;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

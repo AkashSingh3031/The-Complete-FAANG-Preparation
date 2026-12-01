@@ -16,7 +16,9 @@ Sample Output
 2
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <vector>
 using namespace std;
 typedef unsigned long long int ll;
 

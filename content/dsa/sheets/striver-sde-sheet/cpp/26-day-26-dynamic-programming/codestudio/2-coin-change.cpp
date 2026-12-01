@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+#include <vector>
 using namespace std;
 
 long util(int* denominations,int n,int value,vector<vector<long>>& dp)
@@ -27,3 +27,7 @@ long countWaysToMakeChange(int *denominations, int n, int value)
     vector<vector<long>> dp(n,vector<long> (value+1,-1));  
     return util(denominations,n-1,value,dp);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -7,6 +7,8 @@
 
 #include <string>
 #include <queue>
+#include <algorithm>
+#include <deque>
 using namespace std;
 
 int longestZSubstring(int k, string s) {
@@ -52,3 +54,7 @@ int longestZSubstring(int k, string s) {
     // Returning the final answer stored in 'ans'.
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

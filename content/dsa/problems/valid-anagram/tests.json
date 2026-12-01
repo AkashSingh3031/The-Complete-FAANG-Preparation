@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: `s`. Line 2: `t`. Lowercase English letters. Output: `true` or `false`.",
+  "tests": [
+    {
+      "input": "anagram\nnagaram\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "rat\ncar\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "a\na\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "ab\na\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "aacc\nccac\n",
+      "expected": "false\n"
+    }
+  ]
+}

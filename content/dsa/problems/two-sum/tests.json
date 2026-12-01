@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: the array `nums` (space-separated). Line 2: `target`. Output: the two indices (0-based), smaller first.",
+  "tests": [
+    {
+      "input": "2 7 11 15\n9\n",
+      "expected": "0 1\n"
+    },
+    {
+      "input": "3 2 4\n6\n",
+      "expected": "1 2\n"
+    },
+    {
+      "input": "3 3\n6\n",
+      "expected": "0 1\n"
+    },
+    {
+      "input": "-1 -2 -3 -4 -5\n-8\n",
+      "expected": "2 4\n"
+    },
+    {
+      "input": "0 4 3 0\n0\n",
+      "expected": "0 3\n"
+    }
+  ]
+}

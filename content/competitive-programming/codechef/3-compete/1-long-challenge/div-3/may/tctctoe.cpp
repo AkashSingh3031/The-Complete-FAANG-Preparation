@@ -28,7 +28,7 @@ Sample Output
 1
 */
 
-#include<bits/stdc++.h>
+#include <iostream>
 using namespace std;
 #define ll long long
 int main(){

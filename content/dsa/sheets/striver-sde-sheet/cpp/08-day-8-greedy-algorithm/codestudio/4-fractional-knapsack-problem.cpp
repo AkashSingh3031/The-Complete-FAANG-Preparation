@@ -1,4 +1,9 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iterator>
+#include <utility>
+#include <vector>
+
+using namespace std;
 
 bool comparator(pair<int,int>a,pair<int,int>b){
     double r1=(double)a.second/(double)a.first;
@@ -27,3 +32,7 @@ double maximumValue (vector<pair<int, int>>& items, int n, int w)
     }
     return finalValue;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

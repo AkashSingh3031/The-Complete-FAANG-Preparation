@@ -18,7 +18,10 @@ return an array of all the integers in the range [1, n] that do not appear in nu
 
 
 
-#include <bits/stdc++.h>
+#include <cmath>
+#include <vector>
+
+using namespace std;
 class Solution {
 public:
     vector<int> findDisappearedNumbers(vector<int>& nums) {
@@ -32,3 +35,7 @@ public:
         return ans;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

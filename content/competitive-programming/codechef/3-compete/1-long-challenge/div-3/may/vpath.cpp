@@ -24,7 +24,12 @@ Sample Output
 13
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <vector>
 using namespace std;
 const long unsigned int mod  = 1000000007;
 typedef long long int ll;

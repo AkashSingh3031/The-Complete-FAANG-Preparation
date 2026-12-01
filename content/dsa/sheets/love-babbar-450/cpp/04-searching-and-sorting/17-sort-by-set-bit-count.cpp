@@ -26,7 +26,9 @@ representation are:
 hence the non-increasing sorted order is:
 {15}, {7}, {5, 3, 9, 6}, {2, 4, 32}*/
 
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -55,7 +57,7 @@ int main()
     while(t--){
         int n;
         cin>>n;
-        int arr[n];
+        vector<int> arr_storage(n); int *arr = arr_storage.data();
         for(int i=0;i<n;i++){
             cin>>arr[i];
         }

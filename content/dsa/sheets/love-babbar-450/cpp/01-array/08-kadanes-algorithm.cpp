@@ -15,7 +15,9 @@ Explanation:
 Max subarray sum is 9
 of elements (1, 2, 3, -2, 5) which 
 is a contiguous subarray.*/
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -54,12 +56,12 @@ int main()
         
         cin>>n; //input size of array
         
-        int a[n];
+        vector<int> a(n);
         
         for(int i=0;i<n;i++)
             cin>>a[i]; //inputting elements of array
         
-        cout << maxSubarraySum(a, n) << endl;
+        cout << maxSubarraySum(a.data(), n) << endl;
     }
 }
   // } Driver Code Ends

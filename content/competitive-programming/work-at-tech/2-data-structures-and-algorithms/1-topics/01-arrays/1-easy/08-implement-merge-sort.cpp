@@ -1,3 +1,8 @@
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
 /*
 Sample Input:
     2              // Test Case Number
@@ -46,7 +51,7 @@ void merge (vector<int> &arr, int low, int mid, int high) {
 
 void mergesort (vector<int> &arr, int low, int high) {
    if (high > low) {
-       int mid = (high + low) / 2;
+       int mid = (low + (high - low) / 2);
        mergesort (arr, low, mid);
        mergesort (arr, mid + 1, high);
        merge (arr, low, mid, high);
@@ -57,3 +62,7 @@ void mergeSort(vector<int> &arr) {
    int n = arr.size();
    mergesort (arr, 0, n - 1);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

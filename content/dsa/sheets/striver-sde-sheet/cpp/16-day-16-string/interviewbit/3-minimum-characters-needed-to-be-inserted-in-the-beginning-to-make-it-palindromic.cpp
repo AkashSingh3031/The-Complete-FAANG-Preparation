@@ -1,3 +1,16 @@
+#include <algorithm>
+#include <iterator>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+// Class declaration normally supplied by the online judge.
+class Solution {
+  public:
+    int solve(string A);
+};
+
 int Solution::solve(string A) {
     string input = A + "@";
     reverse(A.begin(),A.end());
@@ -18,3 +31,7 @@ int Solution::solve(string A) {
     }
     return A.size() - lps[n-1];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

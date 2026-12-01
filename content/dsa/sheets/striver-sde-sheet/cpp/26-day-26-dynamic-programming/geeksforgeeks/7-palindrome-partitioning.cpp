@@ -1,7 +1,11 @@
 //{ Driver Code Starts
 // Initial Template for c++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <string>
 using namespace std;
 
 // } Driver Code Ends

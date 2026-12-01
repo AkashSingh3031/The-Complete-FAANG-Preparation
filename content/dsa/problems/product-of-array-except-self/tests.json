@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: `nums`. Output: the result array.",
+  "tests": [
+    {
+      "input": "1 2 3 4\n",
+      "expected": "24 12 8 6\n"
+    },
+    {
+      "input": "-1 1 0 -3 3\n",
+      "expected": "0 0 9 0 0\n"
+    },
+    {
+      "input": "2 3\n",
+      "expected": "3 2\n"
+    },
+    {
+      "input": "0 0\n",
+      "expected": "0 0\n"
+    },
+    {
+      "input": "5 1 1\n",
+      "expected": "1 5 5\n"
+    }
+  ]
+}

@@ -2,7 +2,10 @@
 // N.If the frog is currently on Stone i,jump to Stone i+1 or Stone i+2. Here, a cost of |hi-hj| is incurred where j is the stone to land on.Find the minimum possible total cost incurred before the frog reaches Stone 
 // N.
 
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <vector>
 using namespace std;
 int min_cost(int n,int *heights, vector<int>dp){
 	//there wont be any cost for the first stone
@@ -23,12 +26,12 @@ int min_cost(int n,int *heights, vector<int>dp){
 int main(){
 	int n;
 	cin>>n;
-	int heights[n];
+	vector<int> heights(n);
 	for(int i=0;i<n;i++){
 		cin>>heights[i];
 	}
 	vector<int>dp(n+1,0);
-	cout<<min_cost(n,heights,dp);
+	cout<<min_cost(n,heights.data(),dp);
 }
 //Test Cases
 

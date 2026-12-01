@@ -6,6 +6,7 @@
 
 #include <iostream>
 #include <algorithm>
+#include <vector>
 using namespace std;
 int solve(int n, int m, vector<vector<int>> &dp) {
     int mod = 1e9 + 7;
@@ -41,3 +42,7 @@ int noOfArrays(int n, int m) {
     //Call the solve function with arguments 'N' and 'M'.
     return solve(n, m, dp);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

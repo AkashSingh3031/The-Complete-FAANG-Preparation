@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -35,11 +37,11 @@ int main() {
 	{
 		int n,x;
 		cin>>n>>x;
-		int a[n];
+		vector<int> a(n);
 		for(int i=0;i<n;i++)
 		cin>>a[i];
 		Solution obj;
-		cout<<obj.sb(a,n,x)<<endl;
+		cout<<obj.sb(a.data(),n,x)<<endl;
 	}
 	return 0;
 }  // } Driver Code Ends

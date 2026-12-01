@@ -14,7 +14,9 @@ Example 2:
 		min = 1, max = 56789
 */
 
-#include <bits/stdc++.h>
+#include <vector>
+#include <iostream>
+#include <utility>
 using namespace std;
 #define ll long long
 
@@ -35,10 +37,10 @@ int main() {
     while (t--) {
         int n;
         cin >> n;
-        ll a[n];
+        vector<ll> a(n);
         for (int i = 0; i < n; i++) cin >> a[i];
 
-        pair<ll, ll> pp = getMinMax(a, n);
+        pair<ll, ll> pp = getMinMax(a.data(), n);
 
         cout << pp.first << " " << pp.second << endl;
     }

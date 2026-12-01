@@ -24,7 +24,13 @@ Second line contains N space separated integers, where ith integer denotes the h
     ***********************************************************
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -55,11 +61,11 @@ int main()
         int n;
         cin >> n;
         
-        int ar[n];
+        vector<int> ar(n);
         
         FOR(j,n) cin >> ar[j];
         
-        sort(ar,ar+n);
+        sort(ar.begin(),ar.begin() + n);
         
         int cdiff = -1;
         vector<int> ans;

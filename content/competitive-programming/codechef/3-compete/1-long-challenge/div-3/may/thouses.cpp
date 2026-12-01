@@ -33,7 +33,17 @@ Sample Output
 */
 
 #pragma GCC optimize("Ofast", "unroll-loops")
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <functional>
+#include <iostream>
+#include <iterator>
+#include <queue>
+#include <random>
+#include <tuple>
+#include <utility>
+#include <vector>
 using namespace std;
 
 #define int long long

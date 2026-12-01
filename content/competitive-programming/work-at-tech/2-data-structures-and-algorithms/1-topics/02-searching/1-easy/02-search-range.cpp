@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
 Example-1:
     Array: [1, 2, 3, 3, 3, 4, 4, 5]
@@ -17,7 +21,7 @@ Example-3:
 
 int findStart(vector<int> arr, int low, int high, int key) {
    	if (high >= low) {
-       	int mid = (high + low) / 2;
+       	int mid = (low + (high - low) / 2);
 		
        	if ((mid == 0 || key > arr[mid - 1]) && arr[mid] == key) {
            	return mid;
@@ -34,7 +38,7 @@ int findStart(vector<int> arr, int low, int high, int key) {
 
 int findEnd(vector<int> arr, int low, int high, int key, int n) {
    	if (high >= low) {
-       	int mid = (high + low) / 2;
+       	int mid = (low + (high - low) / 2);
 		
        	if ((mid == n - 1 || key < arr[mid + 1]) && arr[mid] == key) {
            	return mid;
@@ -54,3 +58,7 @@ vector<int> searchRange(vector<int> &arr, int key) {
    	vector<int> indexes = {findStart (arr, 0, n - 1, key), findEnd (arr, 0, n - 1, key, n)};
    	return indexes;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

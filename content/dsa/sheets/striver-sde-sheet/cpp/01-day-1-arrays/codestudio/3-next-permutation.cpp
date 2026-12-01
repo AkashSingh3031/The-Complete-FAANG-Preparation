@@ -1,4 +1,8 @@
-#include <bits/stdc++.h> 
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
 vector<int> nextPermutation(vector<int> &permutation, int n)
 {
     //  Write your code here.
@@ -22,3 +26,7 @@ vector<int> nextPermutation(vector<int> &permutation, int n)
     }
     return permutation;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

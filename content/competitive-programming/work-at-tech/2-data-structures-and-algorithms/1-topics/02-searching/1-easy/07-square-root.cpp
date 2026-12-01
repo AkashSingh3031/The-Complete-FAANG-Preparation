@@ -1,3 +1,5 @@
+using namespace std;
+
 /*
 Exampl-1:
     n: 16
@@ -20,7 +22,7 @@ int searchRoot(int num) {
        
    	int low = 1, high = num, mid, ans = 1;
    	while (low <= high) {
-       	mid = (high + low) / 2;
+       	mid = (low + (high - low) / 2);
        	if (mid <= num / mid) {
            	low = mid + 1;
            	ans = mid;
@@ -31,3 +33,7 @@ int searchRoot(int num) {
    	}
    	return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

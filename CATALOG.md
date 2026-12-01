@@ -1,13 +1,13 @@
 # Repository Catalog
 
-**Total files indexed:** 2188  
-**Files with solutions:** 2181  
+**Total files indexed:** 2407  
+**Files with solutions:** 2404  
 
 | Topic | Total Files | With Solutions | Languages |
 |-------|-------------|----------------|-----------|
-| `competitive-programming` | 744 | 742 | c, cpp, css, html, java, javascript, markdown, other, python, shell, sql, text |
-| `cs-fundamentals` | 16 | 16 | markdown |
-| `dsa` | 828 | 826 | c, cpp, java, javascript, markdown, other, python, typescript |
-| `other` | 7 | 6 | markdown |
-| `projects` | 590 | 588 | css, html, java, javascript, markdown, notebook, other, python, text |
+| `competitive-programming` | 743 | 743 | c, cpp, css, html, java, javascript, markdown, other, python, shell, sql, text |
+| `cs-fundamentals` | 47 | 45 | markdown, sql, text |
+| `dsa` | 1015 | 1015 | c, cpp, java, javascript, markdown, other, python, typescript |
+| `other` | 9 | 8 | markdown, other |
+| `projects` | 590 | 590 | css, html, java, javascript, markdown, notebook, other, python, text |
 | `system-design` | 3 | 3 | markdown |

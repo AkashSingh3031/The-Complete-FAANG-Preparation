@@ -25,7 +25,13 @@ For each testcase, output in a single line string representing the answer to the
 */
 
 
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>

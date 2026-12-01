@@ -7,6 +7,7 @@
 */
 
 #include <vector>
+#include <algorithm>
 using namespace std;
 
 long long minimumPrice(vector<int> &p, vector<int> &x, vector<int> &y) {
@@ -39,3 +40,7 @@ long long minimumPrice(vector<int> &p, vector<int> &x, vector<int> &y) {
     // Returning the final answer 'priceSum - dp[N]' as the maximum possible discount will be stored in 'dp[N]'.
     return (priceSum - dp[n]);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

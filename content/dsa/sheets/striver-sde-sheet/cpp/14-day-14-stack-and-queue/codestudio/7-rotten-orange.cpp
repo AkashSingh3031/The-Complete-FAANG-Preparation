@@ -1,4 +1,8 @@
-#include<bits/stdc++.h>
+#include <queue>
+#include <utility>
+#include <vector>
+
+using namespace std;
 
 int minTimeToRot(vector<vector<int>>& grid, int m, int n)
 {
@@ -40,3 +44,7 @@ int minTimeToRot(vector<vector<int>>& grid, int m, int n)
     if(ans==-1) return 0; 
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

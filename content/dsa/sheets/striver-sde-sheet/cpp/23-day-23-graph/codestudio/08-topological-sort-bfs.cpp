@@ -1,4 +1,8 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
 void solve(int i,vector<vector<int>>&adj,vector<int>&vis,vector<int>&ans){
     vis[i]=1;
     
@@ -29,3 +33,7 @@ vector<int> topologicalSort(vector<vector<int>> &edges, int v, int e)  {
     reverse(ans.begin(),ans.end());
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

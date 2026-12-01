@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <cmath>
+#include <vector>
+
+using namespace std;
+
 /*
 	Time complexity: O(log(N))
 	Space complexity: O(1)
@@ -8,7 +14,7 @@
 int lowerBound(vector<int> &arr, int n, int x) {
 	int l = -1, r = n;
 	while (l + 1 < r) {
-		int m = (l + r) >> 1;
+		int m = (l + (r - l) / 2);
 		if (arr[m] >= x) {
 			r = m;
 		}
@@ -42,3 +48,7 @@ int maxFXI(int n, vector<int> &arr, int k){
 	m = max(m, (2 * k) / (1 + 2 * abs(x - k)));
 	return m;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

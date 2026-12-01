@@ -428,3 +428,113 @@ Not covered by the gate: the 3,402 external links were not fetched; `#anchor` fr
 - First-pass authored READMEs (`roadmaps/*`, `content/dsa/patterns`, `content/system-design/*`, `blind-75-neetcode-150`, `apna-college`) are 226–1,062 bytes each and need real content.
 - `catalog.json` (760 KB) and `scripts/_migration_map.json` (1.7 MB) are generated artifacts; decide whether to commit or gitignore them.
 - All Phase 1 code defects (merge-conflict markers, compile failures) are untouched by Phase 2.
+
+---
+
+# Phase 3: Bug Fixes, Completion & Verification
+
+**Branch:** `feat/v2-modernization` (on top of Phase 2 commit `533dc146`) · **Date:** 2026-12-01 · **Status:** complete, uncommitted
+
+## P3.0 What "verified" means in this phase (read this first)
+
+`scripts/verify_all.py` exits 0 with **0 failures**. The strength of that statement differs by file type:
+
+| Scope | Files | Check performed |
+|---|---:|---|
+| Flagship problems (`content/dsa/problems/`) | 93 solutions (31 problems x C++/Python/Java) | **Built and executed against test cases** (190 cases in total); output must match |
+| SQL practice set | 16 `.sql` | **Executed** with `sqlite3`; 14 query outputs compared with expected files |
+| All other C++ / C | 980 | Compiles with `g++ -std=c++17 -fsyntax-only -Werror=vla`; separately, all 1,000 `.cpp` files were **built and linked** (0 link failures) |
+| All other Python | 316 | `compile()` + ruff `E9,F63,F7,F82` (syntax errors, undefined names) |
+| All other Java | 142 | `javac` |
+| JavaScript / TypeScript | 193 / 2 | `node --check` / Node type-stripping + syntax check |
+
+So: **every file compiles or parses; only the flagship problems, the SQL set and the individually listed fixes below were run.** 586 C++ online-judge snippets now build as standalone programs but carry a compile-check `main()` that runs **no test cases** (see P3.4). 23 files are skipped with a recorded reason (P3.8).
+
+Compiler: Apple Clang 21 only. GCC on Linux was **not** available here, so "also builds with GCC" is unverified; the changes (standard headers only, no VLAs, no `register`, no `ext/pb_ds`) remove the known Clang/GCC differences.
+
+## P3.1 Baseline -> result (`scripts/verify_all.py`)
+
+| Language | Baseline failures | After Phase 3 |
+|---|---:|---:|
+| C / C++ | 835 of 980 | 0 of 1,011 |
+| Python | 40 of 318 | 0 of 347 |
+| Java | 65 of 153 | 0 of 142 checked (11 skipped) |
+| TypeScript | 2 of 2 (checker could not parse TS; fixed in the verifier) | 0 of 2 |
+| JavaScript | 0 of 193 | 0 of 193 |
+| **Total** | **942** | **0** |
+
+## P3.2 Merge conflicts (12 files) — `scripts/resolve_conflicts.py`
+
+- 11 files (`SelectionSort.java` + 10 HackerRank Java files): both sides were identical apart from whitespace; HEAD side kept. All 11 compile; `SelectionSort`, `JavaAnagrams`, `JavaStringReverse` were run with sample input and printed the expected output.
+- `0011-container-with-most-water.py`: sides differed. Kept the HEAD side (standard two-pointer); added the missing `typing` import and assertions for the two LeetCode examples (pass).
+
+## P3.3 Documented teaching / algorithm bugs (Phase 1 section 4)
+
+| File | Fix | Verified by |
+|---|---|---|
+| `searching-algorithms-explanations.md` | Heading (said "Sorting"), `while l <= r`, `mid <- l + (r - l) / 2`, typos; added a "two details that are easy to get wrong" section and a worked trace | Review |
+| `sorting-algorithms-explanations.md` | MergeSort right half `A[m...n-1]` with `n - m` elements; trace now 8 elements; `if i = p` moved out of the loop; QuickSort `i <- l`, bounded left scan, pivot description consistent; SelectionSort single swap; BubbleSort early exit; **Insertion Sort section written** (algorithm, trace, stability); complexity table added | Review |
+| `heap.ts` | `Math.floor(i / 2)`; `compare > 0` | Executed with Node: extracts `99 93 54 45 24 4` |
+| `BinarySearch.java` (class was `BinarSearch`) | Array sized to `n`, search bound `n - 1`, overflow-safe midpoint, returns the index | Executed: found at index 0 (1 element) and 4 |
+| `MergeSort.java`, `QuickSort.java` | Removed `MAX = 10`; temp buffer sized to the range; overflow-safe midpoint | Executed with 13 elements (previously crashed above 10): sorted correctly |
+| `02-recursive-binary-search.py` | Index-bound recursion (`O(log n)`, returns the index); name typo fixed | 6 assertions pass |
+| Midpoint overflow `(l + r) / 2`, `>> 1` | 35 sites in 33 C++ files + 2 Java files -> `l + (r - l) / 2` | Compile; see note below |
+| `0035-search-insert-position.cpp` | Rewritten as a half-open lower bound | 7 assertions pass |
+| `5-ladders-...dp.cpp`, `7-friends-pairing...cpp`, `040-print-n-bonacci-numbers.cpp` | Out-of-bounds writes when `n == 0` / `m <= n` | Executed under ASan + UBSan, including `n = 0` |
+| `26-star-pattern-2.cpp` | `int i, j, int n;` and missing loop braces | Compile |
+
+Midpoint note: 13 of the rewrites were first generated as `high + (low - high) / 2`, which rounds the other way; this was caught in review and corrected to `low + (high - low) / 2` before anything was kept. For ranges with a negative `l + r` the new form floors where the old one truncated toward zero.
+
+## P3.4 C++ (`fix_cpp.py`, `fix_cpp_pass2.py`, `fix_cpp_manual.py`)
+
+| Change | Count |
+|---|---:|
+| `#include <bits/stdc++.h>` replaced by the standard headers each file uses | 404 files (Phase 1 estimated 310) |
+| Snippets given headers + `using namespace std;` | 588 files |
+| Judge-provided types defined (`TreeNode`, `ListNode`, `Node`, `BinaryTreeNode<T>`, ...) from the members each snippet uses | 121 files |
+| `class Solution` declaration generated for InterviewBit `Solution::method` files | 14 files |
+| Compile-check `main()` added (**no test cases**) | 586 files |
+| Variable-length arrays converted to `std::vector` | 135 declarations (132 by script, 3 by hand; Phase 1 estimated 102). 22 files use the fallback form `vector<T> a_storage(n); T *a = a_storage.data();` because the array is passed to pointer-taking helpers |
+| `register` removed | 5 files |
+| GCC-only `ext/pb_ds` includes (unused) removed | 4 Codeforces files |
+| CRLF line endings normalised to LF as a side effect of rewriting | 148 files |
+
+Individual fixes: undeclared `n` in `01-cumulative-sum.cpp` (plus empty-array guard); `__gcd` -> `std::gcd`; user class `stack` renamed (clashed with `std::stack`) and its print loop off-by-one fixed; global `size` renamed (clashed with `std::size`); un-commented URL line; C++20 `auto` parameter rewritten as a template; `List` node defined; the celebrity problem given a matrix-backed `knows()` and 3 assertions (pass).
+
+Known limits: a vector is zero-initialised where the raw array was not (code that read uninitialised elements had undefined behaviour before and now reads 0). The 586 snippet files and the VLA conversions other than the four programs in P3.3 were compiled and linked but **not executed**.
+
+## P3.5 Java (`fix_java.py`) and Python (`fix_python.py`)
+
+- Java: 41 files fixed by script — public class renamed to match the file name (the Phase 2 rename had left e.g. `ReverseString.java` declaring `ReverseArray`), `import java.util.*` added, `ListNode` / `TreeNode` defined. By hand: stray `.` in `PostorderTraversal.java`; `NQueens.java` class name (its own `main` referenced `NQueens`), executed for `n = 4` (2 solutions, correct).
+- Python: `day-14.py` `TabError` fixed and executed; 33 files given `typing` imports / node classes / stdlib imports from a fixed table. By hand: `18-tree-inorder-traversal.py` called `postOrder` (executed: `1 2 3`); both notepad `TextEditor.py` files read an undefined `replace_text` and passed an invalid `widget=30` option (now `replace_input.get()` / `width=30`; compiled, GUI not run); `10-curve-fitting.../main.py` missing `wave` / `Thread` imports. Removed `tempCodeRunnerFile.py` (a one-word editor temp file).
+
+## P3.6 Stubs completed (all 7 from `REMAINING_STUBS.md`) and wrong-content files
+
+| File | Result |
+|---|---|
+| `stngame.cpp` (CodeChef START26) | Statement fetched from the CodeChef API; greedy solution; sample output matches; **agrees with a brute-force minimax on 385 random games** |
+| `6-stock-buy-and-sell.cpp` (InterviewBit) | Implemented; 6 assertions pass |
+| `001-search-element.rs` | Implemented; **not compiled — no Rust toolchain on this machine** |
+| `system-design/README.md`, `atcoder/README.md` | Written (interview framework and track guide; platform guide). No solutions exist for AtCoder yet and the README says so |
+| `App.css`, `utilities.css` | Legitimately empty stylesheets that are imported by the apps; now carry a comment saying so |
+
+Phase 2 flagged pairs of *different* problems with identical files. Resolved: `05-division.py` was a copy of the loops solution (removed; `06-loops.py` -> `05-loops.py`); the two "undirected graph cycle" files contained Course Schedule (directed) code and were rewritten (6 assertions each pass); `4-morris-inorder-traversal.cpp` was a stack traversal and is now a real Morris traversal (assertions pass, including that the tree is restored). Left as is: n-meetings / activity-selection and the two find-median files (same problem under two names).
+
+## P3.7 Flagship problems and SQL
+
+- `content/dsa/problems/`: **31 problems**, each `<slug>/` with `meta.yaml` (level: 13 beginner, 16 intermediate, 2 experienced), layered `problem.md`, `tests.json`, `solution.cpp`, `solution.py`, `Solution.java`. Generated from `scripts/problem_defs.py` by `scripts/gen_problems.py`. All 93 solutions pass all tests; a deliberately wrong expected value makes all three fail (checked).
+- **Coverage is partial:** 27 of Blind 75, 31 of NeetCode 150, 17 of the Striver SDE sheet, 16 of Love Babbar 450. The existing sheet folders were not restructured into slug folders.
+- `content/cs-fundamentals/dbms-and-sql/sql/practice/`: `schema.sql`, `seed.sql`, 14 queries (beginner to recursive CTE / window functions) with expected outputs that were checked by hand before being frozen.
+
+## P3.8 Skipped by the verifier (`scripts/verify_skips.json`)
+
+- 11 Android app Java files: need the Android SDK and Gradle. Documented in the app's new `README.md`.
+- 12 HackerRank SQL files: MySQL dialect, several unterminated statements per file, HackerRank's tables not included.
+
+## P3.9 Not done / carried forward
+
+- Real test cases for the 586 compile-only C++ snippets and for the Java/Python judge snippets.
+- The remaining Blind 75 / NeetCode 150 / Striver / Babbar problems in the standardized layout.
+- A GCC/Linux run of `verify_all.py` (for example in CI).
+- Non-critical ruff findings (unused imports, import order, bare `except`) in content were not touched.
+- Roadmap and system-design track READMEs are still short overviews.

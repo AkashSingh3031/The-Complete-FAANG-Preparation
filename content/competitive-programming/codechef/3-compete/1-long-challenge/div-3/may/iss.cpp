@@ -16,7 +16,9 @@ Sample output
 6
 */
 
-#include <bits/stdc++.h>
+#include <vector>
+#include <iostream>
+#include <tuple>
 using namespace std;
 typedef unsigned long long ll;
 
@@ -24,7 +26,7 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(0);
     int N = 4e6+5;
-    int phi[N] , ans[N];
+    vector<int> phi(N); vector<int> ans(N);
     for(int  i = 0 ; i < N ; i++){
         phi[i] = i;
         ans[i] = 0;

@@ -12,7 +12,8 @@ n3 = 8; C = {3, 4, 15, 20, 30, 70, 80, 120}
 Output: 20 80
 Explanation: 20 and 80 are the only
 common elements in A, B and C.*/
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 
@@ -56,9 +57,9 @@ int main ()
     {
         int n1, n2, n3; 
         cin >> n1 >> n2 >> n3;
-        int A[n1];
-        int B[n2];
-        int C[n3];
+        vector<int> A(n1);
+        vector<int> B(n2);
+        vector<int> C(n3);
         
         for (int i = 0; i < n1; i++) cin >> A[i];
         for (int i = 0; i < n2; i++) cin >> B[i];
@@ -66,7 +67,7 @@ int main ()
         
         Solution ob;
         
-        vector <int> res = ob.commonElements (A, B, C, n1, n2, n3);
+        vector <int> res = ob.commonElements (A.data(), B.data(), C.data(), n1, n2, n3);
         if (res.size () == 0) 
             cout << -1;
         for (int i = 0; i < res.size (); i++) 

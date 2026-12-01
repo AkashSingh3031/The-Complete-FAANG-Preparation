@@ -39,9 +39,12 @@ Explanation:
     Since 4193 is in the range [-231, 231 - 1], the final result is 4193.
 */
 
-#include <bits/stdc++.h>  
+#include <cctype>
+#include <cstdint>
 #include <string>
 #include <algorithm>
+
+using namespace std;
 class Solution {
 public:
     string trim(string s)
@@ -115,3 +118,7 @@ public:
     
     
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

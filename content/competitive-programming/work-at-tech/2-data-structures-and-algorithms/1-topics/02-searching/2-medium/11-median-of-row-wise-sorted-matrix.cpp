@@ -1,3 +1,10 @@
+#include <algorithm>
+#include <climits>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 /*
 Exampl:
     1 2 3
@@ -8,7 +15,7 @@ Exampl:
 
 int binarySearch(vector<vector<int>> &matrix, int r, int low,  int high, int requiredIndx) {
    	if(high > low) {
-       	int mid =(high + low) / 2, currentIndx = 0;
+       	int mid =(low + (high - low) / 2), currentIndx = 0;
            
        	for(int i = 0; i < r; i++) {
            	currentIndx += upper_bound(matrix[i].begin(), matrix[i].end(), mid) - matrix[i].begin();
@@ -33,3 +40,7 @@ int calculateMedianOfMatrix(vector<vector<int>> &matrix) {
    	int requiredIndx =(rowSize * columnSize + 1) / 2;
    	return binarySearch(matrix, rowSize, low, high,  requiredIndx);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

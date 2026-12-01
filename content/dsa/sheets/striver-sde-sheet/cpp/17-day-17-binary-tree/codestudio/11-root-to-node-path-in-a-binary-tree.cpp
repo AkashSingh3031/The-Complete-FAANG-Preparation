@@ -1,3 +1,19 @@
+#include <vector>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+template <typename T>
+struct TreeNode {
+    T data;
+    int size;
+    TreeNode<T> *left;
+    TreeNode<T> *right;
+    TreeNode() : data(), size(0), left(nullptr), right(nullptr) {}
+    TreeNode(T x) : data(x), size(0), left(nullptr), right(nullptr) {}
+    TreeNode(T x, TreeNode<T> *a, TreeNode<T> *b) : data(x), size(0), left(a), right(b) {}
+};
+
 /*   
     template <typename T = int>
 	class TreeNode
@@ -49,3 +65,7 @@ vector<int> pathInATree(TreeNode<int> *root, int x)
     traverse(root, x, order);
     return order;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

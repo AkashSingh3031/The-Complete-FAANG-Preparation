@@ -1,15 +1,13 @@
 import java.util.Scanner;
 
 public class MergeSort {
-    static int MAX = 10;
-
     public static void main(String[] args) {
-        int A[] = new int[MAX];
         int high, low;
         Scanner input = new Scanner(System.in);
         System.out.println("\t\t\tSorting Using Merge Sort");
         System.out.println("How Many Elements Wanna Add? : ");
         int n = input.nextInt();
+        int A[] = new int[n];
         System.out.println("Enter " + n + " Elements: ");
         for (int i = 0; i < n; i++) {
             A[i] = input.nextInt();
@@ -26,7 +24,7 @@ public class MergeSort {
         int mid;
         // void Combine
         if (low < high) {
-            mid = (low + high) / 2;
+            mid = low + (high - low) / 2;
             Merge(A, low, mid);
             Merge(A, mid + 1, high);
             Combine(A, low, mid, high);
@@ -36,8 +34,8 @@ public class MergeSort {
     /* Combining Method */
     public static void Combine(int A[], int low, int mid, int high) {
         int i, j, k;
-        int[] temp = new int[MAX];
-        k = low;
+        int[] temp = new int[high - low + 1];
+        k = 0;
         i = low;
         j = mid + 1;
         while (i <= mid && j <= high) {
@@ -62,7 +60,7 @@ public class MergeSort {
             k++;
         }
         for (k = low; k <= high; k++) {
-            A[k] = temp[k];
+            A[k] = temp[k - low];
         }
     }
 

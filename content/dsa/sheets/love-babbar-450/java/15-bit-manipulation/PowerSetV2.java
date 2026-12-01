@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class PowerSet {
+public class PowerSetV2 {
 
 	static List< List<Integer> > Subset (int a[]){
 		List< List<Integer> > output = new ArrayList<>();

@@ -1,4 +1,6 @@
-#include<bits/stdc++.h>
+#include <iostream>
+#include <stack>
+#include <string>
 using namespace std;
 int prec(char);
 string infixtopostfix(string);

@@ -1,3 +1,9 @@
+#include <functional>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
+
 /*
 Example 1:
   Input: rectangles = [[1,1,3,3],[3,1,4,2],[3,2,4,4],[1,3,2,4],[2,3,3,4]]
@@ -52,3 +58,7 @@ public:
         return corners.size() == 4;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

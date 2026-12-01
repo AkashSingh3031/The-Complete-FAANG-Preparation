@@ -1,4 +1,8 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <iterator>
+#include <string>
 using namespace std;
 
 int main() {

@@ -16,7 +16,10 @@
         9
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 long long maxSubarraySum(vector<int> &arr, int n){

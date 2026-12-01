@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
 using namespace std;
 
 struct Item{
@@ -60,7 +63,7 @@ int main()
 		int n, W;
 		cin>>n>>W;
 		
-		Item arr[n];
+		vector<Item> arr_storage(n); Item *arr = arr_storage.data();
 		//value and weight of each item
 		for(int i=0;i<n;i++){
 			cin>>arr[i].value>>arr[i].weight;

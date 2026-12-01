@@ -1,3 +1,7 @@
+#include <string>
+
+using namespace std;
+
 /*
     Time Complexity: O(N)
     Space Complexity: O(1)
@@ -52,3 +56,7 @@ int minimumCommas(string s, int k) {
     // Return the number of commas which is one less than numbers formed.
     return ans - 1;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,4 +1,4 @@
-public class Solution {
+public class LongestCommonSubsequence {
     
     int[][] dp=new int[1001][1001];
     public int solve(String s1, String s2) {

@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(Nlog(N))
     Space Complexity: O(1)
@@ -17,7 +21,7 @@ int kLevel(vector<int> &v, int k){
 
     while (left <= right){
 
-        int mid = (left + right) / 2;
+        int mid = (left + (right - left) / 2);
 
         // Now checking, can we clear atleast k levels if we have initailly mid coins.
 
@@ -44,3 +48,7 @@ int kLevel(vector<int> &v, int k){
 
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

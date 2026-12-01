@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class N_ary<E> {
+public class Nary<E> {
 
     public class Node<T extends E> {
 
@@ -39,13 +39,13 @@ public class N_ary<E> {
     }
 
     public static void main(String[] args) {
-        N_ary<Integer> tree = new N_ary<>();
-        N_ary.Node node4 = tree.new Node<Integer>(5, new ArrayList<>());
-        N_ary.Node node5 = tree.new Node<Integer>(6, new ArrayList<>());
-        N_ary.Node node1 = tree.new Node<Integer>(3, new ArrayList<>(Arrays.asList(node4, node5)));
-        N_ary.Node node2 = tree.new Node<Integer>(2, new ArrayList<>());
-        N_ary.Node node3 = tree.new Node<Integer>(4, new ArrayList<>());
-        N_ary.Node root = tree.new Node<Integer>(1, new ArrayList<>(Arrays.asList(node1, node2, node3)));
+        Nary<Integer> tree = new Nary<>();
+        Nary.Node node4 = tree.new Node<Integer>(5, new ArrayList<>());
+        Nary.Node node5 = tree.new Node<Integer>(6, new ArrayList<>());
+        Nary.Node node1 = tree.new Node<Integer>(3, new ArrayList<>(Arrays.asList(node4, node5)));
+        Nary.Node node2 = tree.new Node<Integer>(2, new ArrayList<>());
+        Nary.Node node3 = tree.new Node<Integer>(4, new ArrayList<>());
+        Nary.Node root = tree.new Node<Integer>(1, new ArrayList<>(Arrays.asList(node1, node2, node3)));
         System.out.println(tree.preOrder(root));
         System.out.println(tree.postOrder(root));
 

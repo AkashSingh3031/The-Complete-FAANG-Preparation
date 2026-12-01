@@ -1,3 +1,5 @@
+import itertools
+
 class Solution:
     def countAndSay(self, n: int) -> str:
         s = '1'

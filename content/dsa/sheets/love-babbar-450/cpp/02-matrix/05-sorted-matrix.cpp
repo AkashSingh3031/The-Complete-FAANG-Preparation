@@ -20,7 +20,10 @@ Sorting the matrix gives this result.*/
 
 // Initial Template for C++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <vector>
 using namespace std;
 
   

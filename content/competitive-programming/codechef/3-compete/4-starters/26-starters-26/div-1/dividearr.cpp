@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 int help(vector<int>& arr, vector<vector<int>>& dp, int n, int idx, int i, int j) {

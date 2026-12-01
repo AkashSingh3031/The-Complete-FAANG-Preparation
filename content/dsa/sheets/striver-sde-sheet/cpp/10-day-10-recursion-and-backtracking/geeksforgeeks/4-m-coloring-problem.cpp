@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 
@@ -33,8 +35,8 @@ public:
     
     bool graphColoring(bool graph[101][101], int m, int n) {
         // your code here
-        int color[n] = {0};
-        if (graphColoringUtil(graph, color, m, n, 0) == false)
+        vector<int> color(n);
+        if (graphColoringUtil(graph, color.data(), m, n, 0) == false)
             return false;
         return true;
     }

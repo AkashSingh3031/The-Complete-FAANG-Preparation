@@ -1,4 +1,4 @@
-public class Solution {
+public class SumRootToLeaf {
     public int sumNumbers(TreeNode A) {
         return (int)findsum(A,(long)0);
     }
@@ -11,5 +11,22 @@ public class Solution {
             return sum; 
         
         return findsum(root.left,sum)+findsum(root.right,sum);
+    }
+}
+
+// Node type normally supplied by the online judge.
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+
+    TreeNode() {}
+
+    TreeNode(int val) { this.val = val; }
+
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
     }
 }

@@ -8,6 +8,7 @@
 
 #include <vector>
 #include <queue>
+#include <algorithm>
 using namespace std;
 
 long long minimumAttacks(vector<int> &h, vector<int> &l, vector<int> &r, vector<int> &c) {
@@ -17,7 +18,7 @@ long long minimumAttacks(vector<int> &h, vector<int> &l, vector<int> &r, vector<
 
     /* Declaring array 'attacks' for storing all such that 'attacks[i]' is an array which 
     stores 'r[j]' and 'c[j]' for all the types of attacks that have 'l[j] = i'. */
-    vector<vector<int>> attacks[m];
+    vector<vector<vector<int>>> attacks(m);
 
     // Iterating over all types of attacks to insert them into 'attacks'.
     for (int i = 0; i < n; ++i) {
@@ -97,3 +98,7 @@ long long minimumAttacks(vector<int> &h, vector<int> &l, vector<int> &r, vector<
     // Returning the final answer 'ans'.
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

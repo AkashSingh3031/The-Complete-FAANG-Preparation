@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: the words (space-separated, lowercase). Output: one group per line. Words inside a group are sorted, and groups are sorted by their first word, so the output is unique.",
+  "tests": [
+    {
+      "input": "eat tea tan ate nat bat\n",
+      "expected": "ate eat tea\nbat\nnat tan\n"
+    },
+    {
+      "input": "a\n",
+      "expected": "a\n"
+    },
+    {
+      "input": "ab ba abc\n",
+      "expected": "ab ba\nabc\n"
+    },
+    {
+      "input": "x y x\n",
+      "expected": "x x\ny\n"
+    },
+    {
+      "input": "listen silent enlist google\n",
+      "expected": "enlist listen silent\ngoogle\n"
+    }
+  ]
+}

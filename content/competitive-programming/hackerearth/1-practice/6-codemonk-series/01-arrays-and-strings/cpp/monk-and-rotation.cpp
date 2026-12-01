@@ -1,4 +1,5 @@
-#include<bits/stdc++.h>
+#include <vector>
+#include <iostream>
 using namespace std;
  
 int main()
@@ -11,7 +12,7 @@ int main()
 		long long int n,k;
 		cin>>n>>k;
 		k=k%n;
-		long long int a[n];
+		vector<long long int> a(n);
 		for(long long int i=0;i<n;i++)
 		{
 			long long int data;

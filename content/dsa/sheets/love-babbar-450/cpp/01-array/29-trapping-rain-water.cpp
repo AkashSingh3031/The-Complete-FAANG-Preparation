@@ -1,4 +1,6 @@
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 
 using namespace std;
 
@@ -11,9 +13,9 @@ class Solution{
     public:
     int trappingWater(int arr[], int n){
         // Code here
-        int left[n];
+        vector<int> left(n);
 
-        int right[n];
+        vector<int> right(n);
     
         int water = 0;
     
@@ -46,7 +48,7 @@ int main(){
         //size of array
         cin >> n;
         
-        int a[n];
+        vector<int> a(n);
         
         //adding elements to the array
         for(int i =0;i<n;i++){
@@ -54,7 +56,7 @@ int main(){
         }
         Solution obj;
         //calling trappingWater() function
-        cout << obj.trappingWater(a, n) << endl;
+        cout << obj.trappingWater(a.data(), n) << endl;
         
     }
     

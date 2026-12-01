@@ -1,0 +1,10 @@
+title: "Word Break"
+slug: word-break
+level: intermediate
+topics: [dynamic-programming, string, hash-set]
+sheets: [blind-75, neetcode-150, striver-sde, babbar-450]
+source: https://leetcode.com/problems/word-break/
+complexity:
+  time: "O(n^2) substring checks"
+  space: "O(n + dictionary)"
+solutions: [solution.cpp, solution.py, Solution.java]

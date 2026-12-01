@@ -19,7 +19,11 @@ Sorting matrix elements gives us
 
 //Initial template for C++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <iterator>
+#include <vector>
 using namespace std;
 
 

@@ -1,3 +1,8 @@
+#include <array>
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(N)
     Space Complexity: O(N)
@@ -9,7 +14,7 @@ vector<int> zeroPermutation(vector<int> &array) {
 
     int n = array.size();
 
-    int position[n + 1];
+    vector<int> position(n + 1);
 
     // Map each element with its position in the array.
     for (int i = 0; i < n; i++) {
@@ -45,3 +50,7 @@ vector<int> zeroPermutation(vector<int> &array) {
     // Return array after all operations here.
     return array;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

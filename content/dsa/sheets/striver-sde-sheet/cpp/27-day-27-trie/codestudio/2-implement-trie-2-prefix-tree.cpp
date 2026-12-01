@@ -1,3 +1,8 @@
+#include <algorithm>
+#include <string>
+
+using namespace std;
+
 struct Node{
     Node* link[26];
     int count = 0;
@@ -55,3 +60,7 @@ public:
         if(curr->wordEnd == 0) curr->isEnd = false;        
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

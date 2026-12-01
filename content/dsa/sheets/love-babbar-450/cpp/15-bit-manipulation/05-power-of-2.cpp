@@ -11,7 +11,7 @@ Explanation:
 1 is equal to 2 raised to 0 (20 = 1).*/
 //Initial Template for C++
 
-#include<bits/stdc++.h>
+#include <iostream>
 using namespace std;
  
 // Function to check power of two

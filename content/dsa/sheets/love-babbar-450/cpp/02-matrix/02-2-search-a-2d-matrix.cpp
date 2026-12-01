@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 // Search a 2D Matrix
 // Link : https://leetcode.com/problems/search-a-2d-matrix/
 
@@ -17,3 +23,7 @@ bool searchMatrix(vector<vector<int>>& matrix, int target) {
                return true;
             return false;
     }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

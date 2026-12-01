@@ -1,0 +1,10 @@
+title: "Valid Anagram"
+slug: valid-anagram
+level: beginner
+topics: [string, hash-map]
+sheets: [blind-75, neetcode-150]
+source: https://leetcode.com/problems/valid-anagram/
+complexity:
+  time: "O(n)"
+  space: "O(1)"
+solutions: [solution.cpp, solution.py, Solution.java]

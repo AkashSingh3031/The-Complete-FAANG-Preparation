@@ -24,7 +24,12 @@ Print the maximum possible value of special integer.
 */
 
 
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -62,7 +67,7 @@ int main()
     ll int n,x;
     cin >> n >>x;
     
-    ll int ar[n];
+    vector<ll int> ar(n);
     FOR(i,n) { cin >> ar[i];}
     int ans = 0;
     ll int s = 0, m, e = n, i;

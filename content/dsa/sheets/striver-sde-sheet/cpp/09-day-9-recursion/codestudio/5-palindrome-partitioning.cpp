@@ -1,4 +1,9 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iterator>
+#include <string>
+#include <vector>
+
+using namespace std;
 bool isPalindrome(string &s,int start,int end){
     while(start<=end){
         if(s[start]!=s[end]){
@@ -33,3 +38,7 @@ vector<vector<string>> partition(string &s)
     func(0,s,ans,path);
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

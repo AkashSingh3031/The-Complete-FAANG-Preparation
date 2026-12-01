@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <map>
 #include <vector>
+#include <string>
 using namespace std;
 
 // Checking if the string is palindrome.
@@ -92,3 +93,7 @@ int specialCount(int n, int x, int k, string &s) {
     return count;
 
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

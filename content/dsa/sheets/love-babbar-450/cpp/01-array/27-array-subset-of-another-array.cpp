@@ -1,4 +1,9 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <string>
+#include <unordered_set>
 using namespace std;
 
 string isSubset(int a1[], int a2[], int n, int m) ;
@@ -10,7 +15,7 @@ int main() {
     while (t--) {
         int n, m;
         cin >> n >> m;
-        int a1[n], a2[m];
+        vector<int> a1(n); vector<int> a2(m);
 
         for (int i = 0; i < n; i++) {
             cin >> a1[i];
@@ -19,7 +24,7 @@ int main() {
             cin >> a2[i];
         }
 
-        cout << isSubset(a1, a2, n, m) << endl;
+        cout << isSubset(a1.data(), a2.data(), n, m) << endl;
     }
     return 0;
 }

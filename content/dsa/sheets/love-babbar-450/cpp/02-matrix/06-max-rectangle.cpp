@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <stack>
 using namespace std;
 #define MAX 1000
 

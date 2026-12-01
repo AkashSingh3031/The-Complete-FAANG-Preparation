@@ -1,3 +1,8 @@
+#include <ctime>
+#include <vector>
+
+using namespace std;
+
 bool isPossible(int n, int m, vector<int> time,long long int mid){
    int dayCount = 1;
    long long int timeSum = 0;
@@ -36,3 +41,7 @@ long long ayushGivesNinjatest(int n, int m, vector<int> time) {
    }
    return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

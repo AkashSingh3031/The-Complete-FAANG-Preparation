@@ -1,9 +1,14 @@
-#include<bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-#include <ext/pb_ds/tree_policy.hpp>
-#include <ext/pb_ds/detail/standard_policies.hpp>
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <sstream>
+#include <string>
+#include <tuple>
+#include <utility>
 using namespace std;
-using namespace __gnu_pbds;
 
 #define          samnoon                ios_base::sync_with_stdio(0); cin.tie(0); cout.tie(0)
 #define          ll                     long long int
@@ -30,8 +35,6 @@ using namespace __gnu_pbds;
 #define          max4(a,b,c,d)          max(d,max(a,max(b,c)))
 #define          ms(a,b)                memset(a,b,sizeof(a))
 #define          mp                     make_pair
-#define          gcd(a, b)              __gcd(a,b)
-#define          lcm(a, b)              ((a)*(b)/gcd(a,b))
 #define          input                  freopen("input.txt","rt", stdin)
 #define          output                 freopen("output.txt","wt", stdout)
 #define          PI                     acos(-1.0)
@@ -57,8 +60,6 @@ const int fx[] = {+1,-1,+0,+0}; const int fy[] = {+0,+0,+1,-1};
 ///---------------------------------------------------------------
 
 
-typedef tree< int, null_type, less<int>, rb_tree_tag,tree_order_statistics_node_update> ordered_set;
-typedef tree<pair<int, int>,null_type,less<pair<int, int>>,rb_tree_tag,tree_order_statistics_node_update> ordered_multiset;
 
 /// Modular arithmetic
 inline void normal(ll &a) { a %= MOD; (a < 0) && (a += MOD); }

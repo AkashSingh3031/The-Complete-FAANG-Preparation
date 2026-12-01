@@ -36,7 +36,13 @@ The next line contains N single space separated integers denoting the array elem
 
 */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -91,7 +97,7 @@ void merge(int start, int mid, int end){
 
 void mergesort(int l,int r){
     if(l<r) {
-        int mid = (l + r) >> 1;
+        int mid = (l + (r - l) / 2);
         mergesort(l, mid);
         mergesort(mid + 1, r);
         merge(l, mid + 1, r);

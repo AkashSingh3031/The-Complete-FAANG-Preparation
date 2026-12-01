@@ -1,3 +1,10 @@
+#include <algorithm>
+#include <iterator>
+#include <string>
+#include <vector>
+
+using namespace std;
+
 /*
 Example
     A: [“abc”, “abef”, “abccc”, “abftg”]
@@ -38,3 +45,7 @@ string longestCommonPrefix(vector<string> &str) {
 	}
 	return res;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

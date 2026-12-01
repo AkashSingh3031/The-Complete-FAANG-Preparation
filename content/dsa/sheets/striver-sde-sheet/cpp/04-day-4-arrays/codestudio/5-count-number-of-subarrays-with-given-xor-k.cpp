@@ -1,4 +1,9 @@
-#include <bits/stdc++.h> 
+#include <algorithm>
+#include <iterator>
+#include <map>
+#include <vector>
+
+using namespace std;
 int subarraysXor(vector<int> &arr, int x)
 {
     // Write your code here.
@@ -14,3 +19,7 @@ int subarraysXor(vector<int> &arr, int x)
     }
     return count;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

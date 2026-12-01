@@ -1,4 +1,4 @@
-public class Solution {
+public class SubsetProblem {
     boolean[][] dp;
     public int solve(int[] a, int sum) {
 

@@ -11,7 +11,11 @@ Output:
 1
 Explaination:
 swap 8 with 4. */
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <utility>
+#include <vector>
 using namespace std;
 
   

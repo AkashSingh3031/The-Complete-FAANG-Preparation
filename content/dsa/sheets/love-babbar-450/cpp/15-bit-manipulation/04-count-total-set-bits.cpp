@@ -15,7 +15,7 @@ For 3: 0 1 1 = 2 set bits
 For 4: 1 0 0 = 1 set bits
 Therefore, the total set bits is 5.*/
 
-#include<bits/stdc++.h>
+#include <iostream>
 using namespace std;
  
 // Function to count set bits in the given number x

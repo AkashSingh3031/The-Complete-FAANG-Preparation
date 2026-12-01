@@ -7,7 +7,9 @@ Example 2:
 	Output: rof
 */
 
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <string>
 using namespace std;
 
 string reverseWord(string str){

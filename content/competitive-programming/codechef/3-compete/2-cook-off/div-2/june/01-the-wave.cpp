@@ -1,4 +1,9 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <map>
+#include <tuple>
+#include <vector>
 using namespace std;
 #define ll long long
 ll MOD = 1e9+7;

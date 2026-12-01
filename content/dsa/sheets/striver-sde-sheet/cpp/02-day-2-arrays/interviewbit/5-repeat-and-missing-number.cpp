@@ -1,3 +1,13 @@
+#include <vector>
+
+using namespace std;
+
+// Class declaration normally supplied by the online judge.
+class Solution {
+  public:
+    vector<int> repeatedNumber(const vector<int> &arr);
+};
+
 vector<int> Solution::repeatedNumber(const vector<int> &arr) {
     int missing_no=0, repeating_no=0;
     int n = arr.size();
@@ -35,3 +45,7 @@ vector<int> Solution::repeatedNumber(const vector<int> &arr) {
         return {repeating_no, missing_no};
     return {missing_no, repeating_no};
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -13,7 +15,7 @@ class Solution{
         long long int mid, inv_count = 0;
         if (left < right)
         {
-            mid = (left + right) / 2;
+            mid = (left + (right - left) / 2);
 
             inv_count += mergeSort(arr, temp, left, mid);
             inv_count += mergeSort(arr, temp, mid + 1, right);
@@ -65,7 +67,7 @@ class Solution{
     long long int inversionCount(long long arr[], long long N)
     {
         // Your Code Here
-        long long int temp[N];
+        vector<long long int> temp_storage(N); long long int *temp = temp_storage.data();
         return mergeSort(arr, temp, 0, N - 1);
     }
 
@@ -82,12 +84,12 @@ int main() {
         long long N;
         cin >> N;
         
-        long long A[N];
+        vector<long long> A(N);
         for(long long i = 0;i<N;i++){
             cin >> A[i];
         }
         Solution obj;
-        cout << obj.inversionCount(A,N) << endl;
+        cout << obj.inversionCount(A.data(),N) << endl;
     }
     
     return 0;

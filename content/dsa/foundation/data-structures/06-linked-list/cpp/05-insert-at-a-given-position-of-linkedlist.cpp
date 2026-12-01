@@ -1,4 +1,5 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <iterator>
 using namespace std;
  
 // A linked list Node
@@ -8,7 +9,7 @@ struct Node {
 };
  
 // Size of linked list
-int size = 0;
+int listSize = 0;
  
 // function to create and return a Node
 Node* getNode(int data)
@@ -27,7 +28,7 @@ void insertPos(Node** current, int pos, int data)
 {
     // This condition to check whether the
     // position given is valid or not.
-    if (pos < 1 || pos > size + 1)
+    if (pos < 1 || pos > listSize + 1)
         cout << "Invalid position!" << endl;
     else {
  
@@ -52,7 +53,7 @@ void insertPos(Node** current, int pos, int data)
               // pointer pointing to the address of next Node
               current = &(*current)->next;
         }
-        size++;
+        listSize++;
     }
 }
  
@@ -76,7 +77,7 @@ int main()
     head->next->next = getNode(8);
     head->next->next->next = getNode(10);
  
-    size = 4;
+    listSize = 4;
  
     cout << "Linked list before insertion: ";
     printList(head);

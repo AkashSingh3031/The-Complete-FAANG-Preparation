@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <vector>
 using namespace std;
 
  // } Driver Code Ends
@@ -35,13 +37,13 @@ int main()
         int v, m;
         cin >> v >> m;
 
-        int coins[m];
+        vector<int> coins(m);
         for(int i = 0; i < m; i++)
         	cin >> coins[i];
 
       
 	    Solution ob;
-	    cout << ob.minCoins(coins, m, v) << "\n";
+	    cout << ob.minCoins(coins.data(), m, v) << "\n";
 	     
     }
     return 0;

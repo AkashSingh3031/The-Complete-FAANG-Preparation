@@ -1,4 +1,5 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <iterator>
 using namespace std;
 
 struct Node

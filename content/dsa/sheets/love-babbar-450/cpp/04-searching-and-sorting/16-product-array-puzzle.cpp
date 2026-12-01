@@ -20,7 +20,8 @@ For i=3, P[i] = 10*3*5*2 = 300.
 For i=4, P[i] = 10*3*5*6 = 900.*/
 //Initial template for C++
 
-#include<bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 

@@ -1,4 +1,8 @@
-#include<bits/stdc++.h>
+#include <climits>
+#include <iostream>
+#include <iterator>
+#include <queue>
+#include <vector>
 using namespace std;
 
  // } Driver Code Ends
@@ -55,7 +59,7 @@ int main()
     while (t--) {
         int V, E;
         cin >> V >> E;
-        vector<vector<int>> adj[V];
+        vector<vector<vector<int>>> adj(V);
         int i=0;
         while (i++<E) {
             int u, v, w;
@@ -72,7 +76,7 @@ int main()
         cin>>S;
         
         Solution obj;
-    	vector<int> res = obj.dijkstra(V, adj, S);
+    	vector<int> res = obj.dijkstra(V, adj.data(), S);
     	
     	for(int i=0; i<V; i++)
     	    cout<<res[i]<<" ";

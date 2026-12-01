@@ -1,3 +1,5 @@
+from typing import List
+
 class Solution:
     def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
         def get_kth_smallest(num1_start, num2_start, k):

@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(K + N*N)
     Space Complexity: O(K+N).
@@ -49,3 +53,7 @@ int waysToTransform(int n, int k, vector<int> &a, vector<int>&b) {
 	// return 'dp[1][k]'.
 	return dp[1][k];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

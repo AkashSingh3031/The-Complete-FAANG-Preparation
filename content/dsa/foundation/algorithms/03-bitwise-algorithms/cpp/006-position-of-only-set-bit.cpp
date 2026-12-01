@@ -6,7 +6,7 @@
 
 */
 
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 int power_of_two(int n)

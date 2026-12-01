@@ -1,0 +1,5 @@
+{
+  "_comment": "Paths (file or folder prefix) that verify_all.py cannot check standalone, with the reason. Keep this list short and specific.",
+  "content/projects/mobile/android-application-java/weather-application/app/src": "Android app sources: need the Android SDK + Gradle (android.*, androidx.*, JUnit are not on a plain javac classpath)",
+  "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/05-sql": "HackerRank SQL answers: MySQL dialect, several unterminated statements per file, HackerRank's tables not included"
+}

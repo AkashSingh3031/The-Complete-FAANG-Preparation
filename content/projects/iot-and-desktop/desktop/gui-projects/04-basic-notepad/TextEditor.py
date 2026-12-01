@@ -359,7 +359,7 @@ def find_func(event=None):
 
     def replace():
         word = find_input.get()
-        replace_text = replace_text.get()
+        replace_text = replace_input.get()
         content = text_editor.get(1.0, tk.END)
         new_content = content.replace(word, replace_text)
         text_editor.delete(1.0, tk.END)
@@ -380,7 +380,7 @@ def find_func(event=None):
 
     # ENTRY
     find_input = ttk.Entry(find_frame, width=30)
-    replace_input = ttk.Entry(find_frame, widget=30)
+    replace_input = ttk.Entry(find_frame, width=30)
 
     # BUTTON
     find_button = ttk.Button(find_frame, text='Find', command=find)

@@ -1,4 +1,8 @@
-#include <bits/stdc++.h>  
+#include <algorithm>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
 using namespace std;
 #define rep(i,a,b) for(int i=a;i<b;i++)
 typedef long double lld;
@@ -82,3 +86,7 @@ public:
         
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -23,7 +23,13 @@ Print N space separated integers, denoting x + y for each i (1 <= i <= N)
 
 */
 
-#include <bits/stdc++.h>
+#include <cstring>
+#include <iostream>
+#include <iterator>
+#include <stack>
+#include <tuple>
+#include <utility>
+#include <vector>
 #define ll          long long
 #define vl          vector<ll>
 #define vi          vector<int>
@@ -48,7 +54,7 @@ int main()
 	fast_io;
     int n;
     cin >> n;
-    ll ar[n], x[n], y[n];
+    vector<ll> ar(n); vector<ll> x(n); vector<ll> y(n);
     stack<ll> st;
     FOR(i,n) cin >> ar[i];
     FOR(i,n) { 

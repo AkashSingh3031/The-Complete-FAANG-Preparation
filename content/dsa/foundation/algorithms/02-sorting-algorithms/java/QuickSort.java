@@ -1,8 +1,6 @@
 import java.util.Scanner;
 
 public class QuickSort {
-    static int MAX = 10;
-
     // Method to swap two elements
     static void swap(int[] arr, int i, int j) {
         int temp = arr[i];
@@ -73,7 +71,7 @@ public class QuickSort {
         System.out.print("How Many Elements To Be Add ?:");
         int n = input.nextInt();
         System.out.println("Enter The Elements.: ");
-        int arr[] = new int[MAX];
+        int arr[] = new int[n];
         for (int i = 0; i < n; i++) {
             arr[i] = input.nextInt();
         }

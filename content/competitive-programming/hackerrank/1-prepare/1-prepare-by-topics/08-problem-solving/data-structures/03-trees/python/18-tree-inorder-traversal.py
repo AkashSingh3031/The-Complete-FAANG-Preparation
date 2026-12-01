@@ -60,4 +60,4 @@ arr = list(map(int, input().split()))
 for i in range(t):
     tree.create(arr[i])
 
-postOrder(tree.root)
+inOrder(tree.root)

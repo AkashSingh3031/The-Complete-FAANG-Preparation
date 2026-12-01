@@ -1,6 +1,11 @@
 // Initial template for C++
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <map>
+#include <string>
+#include <vector>
 using namespace std;
 
 

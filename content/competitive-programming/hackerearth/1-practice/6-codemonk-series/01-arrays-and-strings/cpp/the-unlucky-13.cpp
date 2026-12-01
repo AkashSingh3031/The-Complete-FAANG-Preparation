@@ -1,4 +1,7 @@
-#include<bits/stdc++.h>
+#include <cstdint>
+#include <cstdio>
+#include <iostream>
+#include <tuple>
 using namespace std;
 #define int  long long
 #define endl "\n"

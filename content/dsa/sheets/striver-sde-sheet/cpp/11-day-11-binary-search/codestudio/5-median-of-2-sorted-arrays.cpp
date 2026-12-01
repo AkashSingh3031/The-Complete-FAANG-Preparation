@@ -1,4 +1,8 @@
-#include<bits/stdc++.h>
+#include <algorithm>
+#include <climits>
+#include <vector>
+
+using namespace std;
 double median(vector<int> a, vector<int> b)
 {
     // Write your code here.
@@ -9,7 +13,7 @@ double median(vector<int> a, vector<int> b)
    int low = 0;
    int high = n1;
    while(low<=high){
-       int count1 = (low+ high)/2;
+       int count1 = (low + (high - low) / 2);
        int count2 = ((n1+n2 +1)/2) - count1;
        
        int l1 = count1==0 ? INT_MIN : a[count1-1];
@@ -38,3 +42,7 @@ double median(vector<int> a, vector<int> b)
    
    return 0.0;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

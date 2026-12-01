@@ -1,4 +1,4 @@
-#include<bits/stdc++.h>
+#include <iostream>
 using namespace std;
 bool find_paths(char maze[10][10],int sol[][10],int row,int col, int n,int m){
     //Base Case

@@ -1,4 +1,9 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <tuple>
 using namespace std;
 #define int long long
 #define MOD 1000000007
@@ -7,8 +12,8 @@ void solve()
 int i;
 int n, m;
 cin >> n >> m;
-int a[n];
-int b[m];
+vector<int> a(n);
+vector<int> b(m);
 for (i = 0; i < n; i++)
 {
 cin >> a[i];

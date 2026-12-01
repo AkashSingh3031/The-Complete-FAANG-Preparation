@@ -15,7 +15,7 @@ to be flipped are 01010. If we flip
 these bits, we get 10100, which is B.*/
 //Initial Template for C++
 
-#include<bits/stdc++.h>
+#include <iostream>
 using namespace std;
  
 // Function to find number of bits to be flip

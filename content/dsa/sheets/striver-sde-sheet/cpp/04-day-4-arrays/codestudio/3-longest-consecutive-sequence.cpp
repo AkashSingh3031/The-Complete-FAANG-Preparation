@@ -1,4 +1,8 @@
-#include <bits/stdc++.h> 
+#include <algorithm>
+#include <unordered_set>
+#include <vector>
+
+using namespace std;
 int lengthOfLongestConsecutiveSequence(vector<int> &arr, int n) {
     // Write your code here.
     unordered_set<int> num;
@@ -19,3 +23,7 @@ int lengthOfLongestConsecutiveSequence(vector<int> &arr, int n) {
     }
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

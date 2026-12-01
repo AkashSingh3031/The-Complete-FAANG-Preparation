@@ -1,0 +1,10 @@
+title: "Find Minimum in Rotated Sorted Array"
+slug: find-minimum-in-rotated-sorted-array
+level: intermediate
+topics: [array, binary-search]
+sheets: [blind-75, neetcode-150]
+source: https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
+complexity:
+  time: "O(log n)"
+  space: "O(1)"
+solutions: [solution.cpp, solution.py, Solution.java]

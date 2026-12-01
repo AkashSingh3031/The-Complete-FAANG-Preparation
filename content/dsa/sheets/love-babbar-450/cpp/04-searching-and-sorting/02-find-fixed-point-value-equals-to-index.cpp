@@ -1,4 +1,5 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 class Solution
 {
@@ -26,13 +27,13 @@ int main()
   {
     int n, i;
     cin >> n;
-    int ar[n];
+    vector<int> ar(n);
     for (int i = 0; i < n; i++)
     {
       cin >> ar[i];
     }
     Solution obj;
-    auto ans=obj.valueEqualToIndex(ar,n);
+    auto ans=obj.valueEqualToIndex(ar.data(),n);
     if(ans.empty())
     {
       cout<<"Not Found"<<endl;

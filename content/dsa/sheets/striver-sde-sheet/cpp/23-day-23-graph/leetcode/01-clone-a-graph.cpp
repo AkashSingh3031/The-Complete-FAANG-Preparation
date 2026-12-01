@@ -1,3 +1,21 @@
+#include <vector>
+#include <algorithm>
+#include <unordered_map>
+
+using namespace std;
+
+// Node type normally supplied by the online judge.
+struct Node {
+    int val;
+    int count;
+    Node *next;
+    std::vector<Node *> neighbors;
+    Node() : val(), count(0), next(nullptr) {}
+    Node(int x) : val(x), count(0), next(nullptr) {}
+    Node(int x, Node *a) : val(x), count(0), next(a) {}
+    Node(int x, std::vector<Node *> c) : val(x), count(0), next(nullptr), neighbors(c) {}
+};
+
 /*
 // Definition for a Node.
 class Node {
@@ -36,3 +54,7 @@ public:
         return foo;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -8,6 +8,7 @@
 */
 
 #include <vector>
+#include <algorithm>
 using namespace std;
 
 long long minimumTime(int m, vector<int> &a) {
@@ -29,7 +30,7 @@ long long minimumTime(int m, vector<int> &a) {
     while (l <= r) {
 
         // Declaring a variable 'mid' denoting the time elapsed.
-        long long mid = (l + r) / 2;
+        long long mid = (l + (r - l) / 2);
 
         /* Declaring a variable 'dishes' and storing 
         the number of dishes made when 'mid' time has elapsed. */
@@ -52,3 +53,7 @@ long long minimumTime(int m, vector<int> &a) {
     // Returning 'ans'.
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

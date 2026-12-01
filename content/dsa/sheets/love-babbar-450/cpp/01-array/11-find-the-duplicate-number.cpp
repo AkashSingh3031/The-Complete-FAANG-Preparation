@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 // Link : https://leetcode.com/problems/find-the-duplicate-number/
 /*
 Given an array of integers nums containing n + 1 integers where each integer is in the range [1, n] inclusive.
@@ -26,3 +32,7 @@ public:
         return mid;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

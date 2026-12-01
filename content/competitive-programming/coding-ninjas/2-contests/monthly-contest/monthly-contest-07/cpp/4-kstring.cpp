@@ -1,3 +1,9 @@
+#include <vector>
+#include <algorithm>
+#include <string>
+
+using namespace std;
+
 /*
     Time Complexity: O(N)
     Space Complexity: O(K)
@@ -9,7 +15,7 @@ int kString(int k, string s){
     int n = s.size();
 
     // Creating a 2-D array 'occ[k][2]'.
-    int occ[k][2];
+    vector<vector<int>> occ(k, vector<int>(2));
     for (int i = 0; i < k; i++){
         for (int j = 0; j < 2; j++){
             occ[i][j] = 0;
@@ -41,3 +47,7 @@ int kString(int k, string s){
     // We are returning the answer here.
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

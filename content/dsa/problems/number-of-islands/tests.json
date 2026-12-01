@@ -1,0 +1,29 @@
+{
+  "io": "Line 1: the number of rows `r`. Next `r` lines: strings of `1` (land) and `0` (water). Output: the number of islands.",
+  "tests": [
+    {
+      "input": "4\n11110\n11010\n11000\n00000\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "4\n11000\n11000\n00100\n00011\n",
+      "expected": "3\n"
+    },
+    {
+      "input": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "1\n0\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "1\n1\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "3\n101\n010\n101\n",
+      "expected": "5\n"
+    }
+  ]
+}

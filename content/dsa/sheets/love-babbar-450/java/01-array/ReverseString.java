@@ -1,5 +1,5 @@
 /* Write a program to reverse an array or string*/
-public class ReverseArray {
+public class ReverseString {
 	static void reverseArray(int arr[], int start, int end){
         int temp;
         if (start >= end)

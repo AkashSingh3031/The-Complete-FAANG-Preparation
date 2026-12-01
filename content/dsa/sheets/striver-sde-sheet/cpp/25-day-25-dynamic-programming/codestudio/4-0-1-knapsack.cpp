@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 int maxProfit(vector<int> &values, vector<int> &weights, int n, int w)
 {
     // Write your code here
@@ -20,3 +24,7 @@ int maxProfit(vector<int> &values, vector<int> &weights, int n, int w)
     }
     return dp[n][w];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

@@ -6,6 +6,11 @@
 */
 
 #include <set>
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
 int minimumMoves(int n, int k, vector<int> &arr) {
     // Initializing an empty set 'elements'.
     set<int> elements;
@@ -26,3 +31,7 @@ int minimumMoves(int n, int k, vector<int> &arr) {
     // Returning the answer: size of the set 'elements'.
     return (int)elements.size();
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

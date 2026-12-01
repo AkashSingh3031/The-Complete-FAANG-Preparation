@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
 Sample Input
     3            // Test Case Number
@@ -11,7 +15,7 @@ Expected Output
 */
 
 vector<int> primesUptoN(int n) {
-    bool isPrime[n + 1];
+    vector<bool> isPrime(n + 1);
    	for(int i = 2; i <= n; i++) {
        	isPrime[i] = true;
    	}
@@ -33,3 +37,7 @@ vector<int> primesUptoN(int n) {
    	}
    	return answer;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

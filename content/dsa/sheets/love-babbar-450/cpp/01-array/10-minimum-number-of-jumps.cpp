@@ -15,7 +15,9 @@ element with value 3. Now, from here
 we jump to 5th element with value 9, 
 and from here we will jump to last. */
 
-#include<bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 
@@ -89,11 +91,11 @@ int main()
     {
         int n,i,j;
         cin>>n;
-        int arr[n];
+        vector<int> arr(n);
         for(int i=0; i<n; i++)
             cin>>arr[i];
             
-        cout<<minJumps(arr, n)<<endl;
+        cout<<minJumps(arr.data(), n)<<endl;
     }
     return 0;
 }

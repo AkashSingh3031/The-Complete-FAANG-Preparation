@@ -10,7 +10,9 @@ n = 6
 a[] = {5,5,10,100,10,5}
 Output: 110
 Explanation: 5+100+5=110*/
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 typedef long long int ll;
 
@@ -25,7 +27,7 @@ class Solution
     int FindMaxSum(int arr[], int n)
     {
         // Your code here
-        int dp[n+1];
+        vector<int> dp(n+1);
         
         dp[0]=0;
         dp[1]=arr[0];
@@ -49,14 +51,14 @@ int main()
 	    //taking number of houses
 		int n;
 		cin>>n;
-		int a[n];
+		vector<int> a(n);
 		
 		//inserting money of each house in the array
 		for(int i=0;i<n;++i)
 			cin>>a[i];
 		Solution ob;
 		//calling function FindMaxSum()
-		cout<<ob.FindMaxSum(a,n)<<endl;
+		cout<<ob.FindMaxSum(a.data(),n)<<endl;
 	}
 	return 0;
 }

@@ -7,6 +7,11 @@
 */
 
 #include<climits>
+#include <algorithm>
+#include <string>
+#include <vector>
+
+using namespace std;
 
 /*
  It will take the input array arr, the segment tree array seg_tree, the count
@@ -147,3 +152,7 @@ vector<string> minimumGame(int n, int q, vector<int> &arr, vector<vector<int>> &
     return ans;
 
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

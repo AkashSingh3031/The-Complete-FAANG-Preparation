@@ -1,3 +1,8 @@
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
 /*
 Example 1:
     Input: height = [1,8,6,2,5,4,8,3,7]
@@ -27,3 +32,7 @@ class Solution
         return max_area;
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

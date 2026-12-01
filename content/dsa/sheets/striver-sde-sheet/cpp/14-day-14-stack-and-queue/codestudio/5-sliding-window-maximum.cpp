@@ -1,4 +1,7 @@
-#include<bits/stdc++.h>
+#include <deque>
+#include <vector>
+
+using namespace std;
 vector<int> slidingWindowMaximum(vector<int> &nums, int &k)
 {
     //    Write your code here.
@@ -13,3 +16,7 @@ vector<int> slidingWindowMaximum(vector<int> &nums, int &k)
     }
     return ans;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

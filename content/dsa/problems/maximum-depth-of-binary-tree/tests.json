@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: the tree in level order with `null` for missing children (LeetCode format; empty line = empty tree). Output: the depth.",
+  "tests": [
+    {
+      "input": "3 9 20 null null 15 7\n",
+      "expected": "3\n"
+    },
+    {
+      "input": "1 null 2\n",
+      "expected": "2\n"
+    },
+    {
+      "input": "\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "0\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "1 2 3 4 null null null 5\n",
+      "expected": "4\n"
+    }
+  ]
+}

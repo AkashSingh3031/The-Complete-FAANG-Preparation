@@ -1,6 +1,6 @@
 import java.util.*;
 import java.io.*;
-public class NonRepeatingElement {
+public class NonRepeatingElementsV2 {
 	
 	static int[] twoNumbers(int a[]) {
 		int xor = 0;

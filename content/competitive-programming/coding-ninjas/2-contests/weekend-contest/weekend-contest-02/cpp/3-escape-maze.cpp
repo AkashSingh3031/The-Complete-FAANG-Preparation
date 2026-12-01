@@ -6,6 +6,10 @@
 */
 
 #include <deque>
+#include <algorithm>
+#include <vector>
+
+using namespace std;
 
 bool escape(int n, int m, vector<vector<char>> maze, int k)
 {
@@ -74,3 +78,7 @@ bool escape(int n, int m, vector<vector<char>> maze, int k)
     
     return false;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

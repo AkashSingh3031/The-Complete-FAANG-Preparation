@@ -1,3 +1,8 @@
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
 int minSumPath(vector<vector<int>> &grid) {
     int m = grid.size();
     int n = grid[0].size(); 
@@ -11,3 +16,7 @@ int minSumPath(vector<vector<int>> &grid) {
             sum[i][j]  = min(sum[i - 1][j], sum[i][j - 1]) + grid[i][j];
     return sum[m - 1][n - 1];
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

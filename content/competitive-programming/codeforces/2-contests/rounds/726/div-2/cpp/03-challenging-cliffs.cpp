@@ -1,4 +1,9 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <iterator>
+#include <tuple>
+#include <utility>
+#include <vector>
 
 using namespace std;
 
@@ -18,7 +23,8 @@ typedef pair<int, int> pii;
 const int inf = 0x3f3f3f3f;
 const ll INF = 2e18;
 
-auto prep(auto a, int p) {
+template <typename Container>
+auto prep(Container a, int p) {
 	auto ret = a;
 	ret.clear();
 	ret.push_back(a[p+1]);

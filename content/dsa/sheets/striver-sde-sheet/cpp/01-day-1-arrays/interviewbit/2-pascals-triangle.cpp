@@ -1,3 +1,13 @@
+#include <vector>
+
+using namespace std;
+
+// Class declaration normally supplied by the online judge.
+class Solution {
+  public:
+    vector<vector<int>> solve(int A);
+};
+
 vector<vector<int>> Solution::solve(int A) {
     vector<vector<int>> mat(A);
     for(int i=0; i<A; i++) {
@@ -9,3 +19,7 @@ vector<vector<int>> Solution::solve(int A) {
     }
     return mat;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

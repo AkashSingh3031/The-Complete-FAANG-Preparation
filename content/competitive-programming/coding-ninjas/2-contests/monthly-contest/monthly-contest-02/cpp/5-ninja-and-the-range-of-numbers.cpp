@@ -1,3 +1,10 @@
+#include <algorithm>
+#include <iterator>
+#include <tuple>
+#include <vector>
+
+using namespace std;
+
 /*
     Time complexity: O(M * log(N))
     Space complexity: O(M)
@@ -36,3 +43,7 @@ long long countMagicNumbers(long long l, long long r) {
     long long answer = (long long)(upper_bound(numbers.begin(), numbers.end(), r) - lower_bound(numbers.begin(), numbers.end(), l));
     return answer;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

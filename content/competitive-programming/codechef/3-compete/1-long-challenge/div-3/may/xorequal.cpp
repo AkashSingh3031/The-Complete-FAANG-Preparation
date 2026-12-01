@@ -10,7 +10,7 @@ Sample Output
 2
 */
 
-#include<bits/stdc++.h>
+#include <iostream>
 using namespace std;
 #define mod 1000000007
 long long sol(long long x,long long y,long long p)

@@ -1,3 +1,9 @@
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+using namespace std;
+
 /*
 Examples-1:
     Array: [9, 13, 5, 15, 7, 11]
@@ -26,3 +32,7 @@ bool isArithmeticSequence(vector<int> &arr) {
    	}
    	return true;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

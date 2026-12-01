@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 class Solution {
 public:
     int Merge(vector<int> &num, int low, int mid, int high) {
@@ -31,7 +35,7 @@ public:
     int MergeSort(vector<int> &nums, int low, int high) {
         if(low >= high) 
             return 0;
-        int mid = (low+high)/2;
+        int mid = (low + (high - low) / 2);
         int inv = MergeSort(nums, low, mid);
         inv += MergeSort(nums, mid+1, high);
         inv += Merge(nums, low, mid, high);
@@ -42,3 +46,7 @@ public:
         return MergeSort(nums, 0, nums.size()-1);
     }
 };
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

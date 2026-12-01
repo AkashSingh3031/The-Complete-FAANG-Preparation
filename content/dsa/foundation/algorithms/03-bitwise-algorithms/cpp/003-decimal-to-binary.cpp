@@ -1,6 +1,6 @@
 // Convert a decimal number to its binary form
 
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 int DecimalToBinary(int n)

@@ -1,4 +1,7 @@
-#include <bits/stdc++.h> 
+#include <vector>
+#include <algorithm>
+
+using namespace std;
 
 long long merge(long long *arr, long long *temp, long long left, long long mid, long long right){
     int inv_count = 0;
@@ -23,7 +26,7 @@ long long merge(long long *arr, long long *temp, long long left, long long mid, 
 long long merge_sort(long long *arr, long long *temp, long long left, long long right){
     long long mid, inv_count = 0;
     if(left < right) {
-        mid = (left+right)/2;
+        mid = (left + (right - left) / 2);
         
         inv_count += merge_sort(arr, temp, left, mid);
         inv_count += merge_sort(arr, temp, mid+1, right);
@@ -35,6 +38,10 @@ long long merge_sort(long long *arr, long long *temp, long long left, long long 
 
 long long getInversions(long long *arr, int n){
     // Write your code here.
-    long long temp[n];
+    vector<long long> temp_storage(n); long long *temp = temp_storage.data();
     return merge_sort(arr, temp, 0, n-1);
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

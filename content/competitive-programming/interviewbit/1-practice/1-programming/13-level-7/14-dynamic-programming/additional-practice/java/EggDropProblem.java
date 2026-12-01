@@ -1,4 +1,4 @@
-public class Solution {
+public class EggDropProblem {
     int[][] dp;
    public int solve(int e, int f) {
        dp=new int[e+1][f+1];

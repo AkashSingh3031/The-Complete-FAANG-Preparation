@@ -1,3 +1,7 @@
+#include <vector>
+
+using namespace std;
+
 /*
     Time Complexity: O(N)
     Space Complexity: O(N)
@@ -17,7 +21,7 @@ void dfs(int curr, vector<int> &vis, vector<int> adj[]){
 int roadNotTaken(int n, vector<vector<int>> roads){
 
     // Creating adjacency list.
-    vector<int> adj[n + 1];
+    vector<vector<int>> adj_storage(n + 1); vector<int> *adj = adj_storage.data();
     for (int i = 0; i < n - 1; i++){
         int u = roads[i][0];
         int v = roads[i][1];
@@ -45,3 +49,7 @@ int roadNotTaken(int n, vector<vector<int>> roads){
     // 'c'- 1 is our answer.
     return c - 1;
 }
+
+// Compile-check entry point: this file is an online-judge solution with no driver.
+// It runs no test cases; it only makes the file a complete program that builds on its own.
+int main() { return 0; }

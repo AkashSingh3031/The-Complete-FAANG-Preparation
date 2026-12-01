@@ -1,4 +1,6 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <iostream>
 using namespace std;
 
 bool isPossible(int a[], int n, int cows, int minDist) {
@@ -22,15 +24,15 @@ int main() {
 	cin >> t;
 	while(t--){
 		cin >> n >> cows;
-		int a[n];
+		vector<int> a(n);
 		for(int i=0; i<n; i++)
 			cin >> a[i];
-		sort(a, a + n);
+		sort(a.begin(), a.begin() + n);
 		int low = 1, high = a[n - 1] - a[0];
 		while (low <= high) {
-			int mid = (low + high) >> 1;
+			int mid = (low + (high - low) / 2);
 			
-			if (isPossible(a, n, cows, mid)) {
+			if (isPossible(a.data(), n, cows, mid)) {
 				low = mid + 1;
 			} else {
 				high = mid - 1;

@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <vector>
+#include <algorithm>
+#include <array>
+#include <iostream>
 using namespace std;
 
 int main() {
@@ -6,7 +9,7 @@ int main() {
 	int total, i, temp;
 	cin >> total;
 
-	int array[total];
+	vector<int> array(total);
 	for (i = 0; i < total; i++)
 		cin >> array[i];
 

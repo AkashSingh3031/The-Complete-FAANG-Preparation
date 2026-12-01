@@ -1,3 +1,5 @@
+from typing import List
+
 class Solution:
     def isValidSudoku(self, board: List[List[str]]) -> bool:
         row = [[x for x in y if x != '.'] for y in board]
