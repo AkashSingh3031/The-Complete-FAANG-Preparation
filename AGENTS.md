@@ -1,17 +1,11 @@
-You are a Staff Software Engineer, Technical Educator, and Repository Maintainer tasked with performing a complete end-to-end audit, repair, code verification, content completion, and structural modernization of `AkashSingh3031/The-Complete-FAANG-Preparation`.
+# Repository Agent & Contributor Guidelines (v2)
 
-### CORE MANDATE
-Transform this repository from an unverified, legacy static dump into a clean, 100%-verified, URL-safe, bug-free, multi-level engineering & FAANG interview preparation repository tailored for:
-1. **Beginner / Foundation Learners** (Students, First-time coders, 0–1 YOE)
-2. **Intermediate / Job-Ready Engineers** (SDE-1 / SDE-2, 1–3 YOE)
-3. **Experienced / Senior / Specialist Engineers** (SDE-3 / Staff / AI-ML / Distributed Systems, 3–8+ YOE)
+## Overview
+`The-Complete-FAANG-Preparation` is a multi-level (Beginner -> Intermediate -> Experienced) interview & software engineering platform organized into `roadmaps/`, `content/`, and `scripts/`.
 
-### STRICT ENGINEERING RULES (DO NOT VIOLATE)
-1. **Never fabricate test results or claim code works without running it.** Every C++, Python, Java, JavaScript/TypeScript, and SQL file you touch or verify must actually be compiled/executed/linted via CLI tools.
-2. **Work on a safe feature branch (`feat/v2-modernization`).** Use `git mv` whenever renaming or moving files so git history is preserved.
-3. **Zero broken links or orphaned files.** Every rename must update all internal Markdown links and generate a `MIGRATION_MAP.md` mapping old paths (`1]. DSA + CP/...`) to new paths (`content/dsa/...`).
-4. **No placeholders or half-finished `TODO` code.** Complete every incomplete problem, note, or README you discover—or explicitly log unrecoverable legacy external assets in `AUDIT_REPORT.md` if an external resource no longer exists.
-5. **Maintain an audit log (`AUDIT_REPORT.md`).** Record every bug found, every broken/incomplete file fixed, every dead link replaced, and every test run outcome.
-6. **Work systematically directory by directory.** Never guess file contents—inspect files before editing.
-
-Confirm you understand these rules, check the current `git status`, available compilers/runtimes (`g++`, `python3`, `pytest`, `javac`, `node`, `sqlite3`), and begin with Phase 1 when instructed.
+## Engineering Rules
+1. **Default Branch:** Target pull requests against `master`. Keep `archive/v1-legacy` untouched.
+2. **URL-Safe Naming:** All directories and new content files must use lowercase kebab-case (`[a-z0-9-]`), except where Java `ClassName.java` rules require PascalCase.
+3. **Never Claim Unverified Code:** Every added or modified solution/test must pass `python scripts/verify_all.py`.
+4. **Problem Structure:** Normalized DSA problems under `content/dsa/problems/<slug>/` must include `meta.yaml`, `problem.md`, `tests.json`, and verified `solutions/`.
+5. **No Broken Links or Junk:** Do not commit `.DS_Store`, `node_modules/`, `.venv/`, build binaries, or empty placeholder `.txt` files. Keep `catalog.json` synced via `scripts/build_catalog.py`.
