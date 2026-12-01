@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as Client
+    participant A as API service
+    participant K as Cache
+    participant D as Database
+    C->>A: Request (with idempotency key)
+    A->>K: Lookup
+    alt Cache hit
+        K-->>A: Value
+    else Cache miss
+        A->>D: Query
+        D-->>A: Row
+        A->>K: Store with TTL
+    end
+    A-->>C: Response

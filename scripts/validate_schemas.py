@@ -11,6 +11,8 @@ Structural validation for the parts of the repository that follow a fixed schema
    known diagram type, balanced quotes and brackets on each line. This is a lint,
    not a render: it catches the common breakages, not every Mermaid syntax error.
 5. No leftover placeholder markers in authored Markdown.
+6. No live dependency manifests (package.json, requirements.txt, lockfiles) under
+   content/projects/legacy-archive/.
 
 Exit code 1 if any problem is found.
 
@@ -205,7 +207,27 @@ def check_markdown() -> tuple[int, int]:
     return files, blocks
 
 
+SCANNER_MANIFESTS = {
+    "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "requirements.txt", "Pipfile", "Pipfile.lock",
+    "pyproject.toml", "poetry.lock", "Gemfile", "Gemfile.lock", "go.mod", "pom.xml", "build.gradle", "composer.json",
+}
+
+
+def check_legacy_archive() -> int:
+    """The archived projects must not carry manifests that dependency scanners pick up."""
+    base = ROOT / "content" / "projects" / "legacy-archive"
+    n = 0
+    if base.is_dir():
+        for p in base.rglob("*"):
+            if p.is_file() and "node_modules" not in p.parts:
+                n += 1
+                if p.name in SCANNER_MANIFESTS:
+                    fail(f"{p.relative_to(ROOT)}: rename to a .legacy name (see content/projects/legacy-archive/README.md)")
+    return n
+
+
 def main() -> None:
+    check_legacy_archive()
     n_prob = check_problem_folders()
     n_skip = check_skips()
     n_dirs = check_folder_names()

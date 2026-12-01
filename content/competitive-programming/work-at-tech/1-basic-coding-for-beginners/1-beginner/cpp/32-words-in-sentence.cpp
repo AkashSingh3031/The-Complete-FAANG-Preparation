@@ -1,18 +1,15 @@
-#include <algorithm>
-#include <cstdio>
-#include <cstring>
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
-	// your code goes here
-	char str[100];
-	int i, len, count = 0;
-	gets(str);
-	len = strlen(str);
-	
-	for (i = 0; i < len; i++)
-		if (str[i] == ' ')
+	// std::getline replaces gets(), which is not part of C++14 and later
+	string str;
+	getline(cin, str);
+
+	int count = 0;
+	for (char c : str)
+		if (c == ' ')
 			count++;
 
 	cout << count + 1;

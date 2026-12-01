@@ -59,6 +59,7 @@ jobs:
         run: |
           ruff check content --select E9,F63,F7,F82
           ruff check scripts --select E,F,W,B,I --ignore E501,B023,B007,B905
+          ruff check skills --select E9,F63,F7,F82,F401,F841
 
       - name: Internal link checker
         run: python scripts/check_links.py

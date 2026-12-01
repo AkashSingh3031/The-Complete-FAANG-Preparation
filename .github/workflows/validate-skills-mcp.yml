@@ -1,0 +1,96 @@
+name: validate-skills-mcp
+
+# Validates the Agent Skills under skills/, the dist/api JSON exports, and the MCP server.
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'mcp-server/**'
+      - 'content/dsa/problems/**'
+      - 'content/projects/blueprints.yaml'
+      - 'content/cs-fundamentals/**'
+      - 'roadmaps/roadmap.yaml'
+      - 'scripts/export_prepverse_api.py'
+      - 'scripts/sync_skill_assets.py'
+      - 'scripts/validate_skills.py'
+      - '.github/workflows/validate-skills-mcp.yml'
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-skills-mcp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: skills + exports + mcp-server tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # node:sqlite (used by the MCP server) needs Node.js 22.13 or later
+          node-version: '>=22.13.0 <23'
+          cache: npm
+          cache-dependency-path: mcp-server/package-lock.json
+
+      - name: Install Python tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r scripts/requirements.txt
+
+      - name: Export dist/api (catalog, projects, roadmap, stats)
+        run: python scripts/export_prepverse_api.py
+
+      - name: Validate skills (frontmatter, structure, links, generated assets in sync)
+        run: python scripts/validate_skills.py --expect 7
+
+      - name: Skill helper scripts work end to end
+        run: |
+          python skills/dsa-pattern-coach/scripts/test_solution.py two-sum content/dsa/problems/two-sum/solution.py
+          python skills/dsa-pattern-coach/scripts/test_solution.py two-sum content/dsa/problems/two-sum/solution.cpp
+          python skills/sql-query-trainer/scripts/run_drill.py 05-second-highest-salary \
+            --sql "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees)"
+          python skills/study-plan-generator/scripts/generate_plan.py --level intermediate --duration 12-week --json > /dev/null
+          python skills/project-builder-coach/scripts/audit_readme.py mcp-server/README.md
+
+      - name: Install MCP server dependencies
+        working-directory: mcp-server
+        run: npm ci
+
+      - name: Build and test MCP server
+        working-directory: mcp-server
+        run: npm test
+
+      - name: Package contents (dry run)
+        working-directory: mcp-server
+        run: npm pack --dry-run
+
+      - name: Upload API bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepverse-api
+          path: dist/api/*.json
