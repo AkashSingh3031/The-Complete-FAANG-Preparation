@@ -1,0 +1,33 @@
+{
+  "io": "Line 1: `n` (0 <= n <= 90). Output: the number of ways.",
+  "tests": [
+    {
+      "input": "2\n",
+      "expected": "2\n"
+    },
+    {
+      "input": "3\n",
+      "expected": "3\n"
+    },
+    {
+      "input": "1\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "0\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "10\n",
+      "expected": "89\n"
+    },
+    {
+      "input": "45\n",
+      "expected": "1836311903\n"
+    },
+    {
+      "input": "50\n",
+      "expected": "20365011074\n"
+    }
+  ]
+}

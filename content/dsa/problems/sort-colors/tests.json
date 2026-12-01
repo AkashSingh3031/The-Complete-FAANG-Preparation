@@ -1,0 +1,29 @@
+{
+  "io": "Line 1: an array containing only `0`, `1` and `2`. Output: the sorted array.",
+  "tests": [
+    {
+      "input": "2 0 2 1 1 0\n",
+      "expected": "0 0 1 1 2 2\n"
+    },
+    {
+      "input": "2 0 1\n",
+      "expected": "0 1 2\n"
+    },
+    {
+      "input": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "1 1 1\n",
+      "expected": "1 1 1\n"
+    },
+    {
+      "input": "2 2 0 0\n",
+      "expected": "0 0 2 2\n"
+    },
+    {
+      "input": "1 2 0\n",
+      "expected": "0 1 2\n"
+    }
+  ]
+}

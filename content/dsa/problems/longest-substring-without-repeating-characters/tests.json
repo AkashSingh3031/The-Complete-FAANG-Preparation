@@ -1,0 +1,33 @@
+{
+  "io": "Line 1: `s` (may be empty; may contain spaces). Output: the length.",
+  "tests": [
+    {
+      "input": "abcabcbb\n",
+      "expected": "3\n"
+    },
+    {
+      "input": "bbbbb\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "pwwkew\n",
+      "expected": "3\n"
+    },
+    {
+      "input": "\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "abba\n",
+      "expected": "2\n"
+    },
+    {
+      "input": "a b a\n",
+      "expected": "3\n"
+    },
+    {
+      "input": "dvdf\n",
+      "expected": "3\n"
+    }
+  ]
+}

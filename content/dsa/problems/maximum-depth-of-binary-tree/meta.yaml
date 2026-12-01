@@ -1,0 +1,10 @@
+title: "Maximum Depth of Binary Tree"
+slug: maximum-depth-of-binary-tree
+level: beginner
+topics: [tree, dfs, bfs]
+sheets: [blind-75, neetcode-150, striver-sde, babbar-450]
+source: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+complexity:
+  time: "O(n)"
+  space: "O(h)"
+solutions: [solution.cpp, solution.py, Solution.java]

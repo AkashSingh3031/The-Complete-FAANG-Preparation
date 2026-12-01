@@ -1,0 +1,10 @@
+title: "3Sum"
+slug: three-sum
+level: intermediate
+topics: [array, two-pointers, sorting]
+sheets: [blind-75, neetcode-150, striver-sde, babbar-450]
+source: https://leetcode.com/problems/3sum/
+complexity:
+  time: "O(n^2)"
+  space: "O(1) extra"
+solutions: [solution.cpp, solution.py, Solution.java]

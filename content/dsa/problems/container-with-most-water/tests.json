@@ -1,0 +1,29 @@
+{
+  "io": "Line 1: `height`. Output: the maximum area.",
+  "tests": [
+    {
+      "input": "1 8 6 2 5 4 8 3 7\n",
+      "expected": "49\n"
+    },
+    {
+      "input": "1 1\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "4 3 2 1 4\n",
+      "expected": "16\n"
+    },
+    {
+      "input": "1 2 1\n",
+      "expected": "2\n"
+    },
+    {
+      "input": "0 0\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "2 3 4 5 18 17 6\n",
+      "expected": "17\n"
+    }
+  ]
+}

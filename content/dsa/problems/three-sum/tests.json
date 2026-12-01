@@ -1,0 +1,29 @@
+{
+  "io": "Line 1: `nums`. Output: one triplet per line, each in ascending order, triplets in lexicographic order. No output lines if there is none.",
+  "tests": [
+    {
+      "input": "-1 0 1 2 -1 -4\n",
+      "expected": "-1 -1 2\n-1 0 1\n"
+    },
+    {
+      "input": "0 1 1\n",
+      "expected": ""
+    },
+    {
+      "input": "0 0 0\n",
+      "expected": "0 0 0\n"
+    },
+    {
+      "input": "0 0 0 0\n",
+      "expected": "0 0 0\n"
+    },
+    {
+      "input": "-2 0 1 1 2\n",
+      "expected": "-2 0 2\n-2 1 1\n"
+    },
+    {
+      "input": "1 2\n",
+      "expected": ""
+    }
+  ]
+}

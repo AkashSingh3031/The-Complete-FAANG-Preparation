@@ -1,0 +1,9 @@
+Engineering|Asha|250000|1
+Engineering|Bilal|180000|2
+Engineering|Chitra|180000|2
+Engineering|Dev|120000|3
+Finance|Hari|140000|1
+Finance|Indu|85000|2
+Sales|Esha|150000|1
+Sales|Gita|95000|2
+Sales|Farhan|90000|3

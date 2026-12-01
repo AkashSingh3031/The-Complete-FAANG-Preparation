@@ -1,43 +1,35 @@
 ---
-name: 🐛 Bug Report
-about: Submit a report to help us improve
+name: Bug report
+about: A solution is wrong, an explanation is incorrect, a link is broken, or a script fails
 labels: 'bug'
 
 ---
 
+## What is wrong?
 
-## 🐛 Bug Report
+<!-- A clear, specific description. -->
 
-(A clear and concise description of what the bug is.)
+## Where?
 
-### Have you read the [Contributing Guidelines](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/CONTRIBUTING.md)?
+<!-- Path of the file(s), relative to the repository root, e.g.
+content/dsa/problems/two-sum/solution.cpp -->
 
-**Describe the bug**
-- A clear and concise description of what the bug is.
+## How to reproduce
 
-**To Reproduce**
-- Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See an error
+<!-- For code: the input, the output you got and the output you expected.
+For the verification scripts: the command and the last lines of its output. -->
 
-**Expected behavior**
-- A clear and concise description of what you expected to happen.
+```text
 
-**Screenshots**
-- If applicable, add screenshots to help explain your problem.
+```
 
-<!-- **Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+## Environment (for code or script problems)
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22] -->
+- OS:
+- Compiler / runtime versions (`g++ --version`, `python3 --version`, `javac -version`, `node --version`):
 
-**Additional context**
-- Add any other context about the problem here.
+## Anything else
+
+<!-- Optional: a proposed fix, references. -->
+
+- [ ] I have read the [Contributing Guidelines](../../CONTRIBUTING.md) and searched existing issues.

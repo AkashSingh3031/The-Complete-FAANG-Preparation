@@ -1,0 +1,9 @@
+Asha|Engineering
+Bilal|Engineering
+Chitra|Engineering
+Dev|Engineering
+Hari|Finance
+Indu|Finance
+Esha|Sales
+Farhan|Sales
+Gita|Sales

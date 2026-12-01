@@ -1,0 +1,10 @@
+title: "Coin Change"
+slug: coin-change
+level: intermediate
+topics: [dynamic-programming]
+sheets: [blind-75, neetcode-150, babbar-450]
+source: https://leetcode.com/problems/coin-change/
+complexity:
+  time: "O(amount * coins)"
+  space: "O(amount)"
+solutions: [solution.cpp, solution.py, Solution.java]

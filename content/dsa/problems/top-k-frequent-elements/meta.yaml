@@ -1,0 +1,10 @@
+title: "Top K Frequent Elements"
+slug: top-k-frequent-elements
+level: intermediate
+topics: [array, hash-map, bucket-sort, heap]
+sheets: [blind-75, neetcode-150]
+source: https://leetcode.com/problems/top-k-frequent-elements/
+complexity:
+  time: "O(n)"
+  space: "O(n)"
+solutions: [solution.cpp, solution.py, Solution.java]

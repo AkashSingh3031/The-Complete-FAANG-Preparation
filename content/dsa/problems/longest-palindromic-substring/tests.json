@@ -1,0 +1,33 @@
+{
+  "io": "Line 1: `s` (non-empty). Output: the longest palindromic substring; if several have the same length, the one that starts first.",
+  "tests": [
+    {
+      "input": "babad\n",
+      "expected": "bab\n"
+    },
+    {
+      "input": "cbbd\n",
+      "expected": "bb\n"
+    },
+    {
+      "input": "a\n",
+      "expected": "a\n"
+    },
+    {
+      "input": "ac\n",
+      "expected": "a\n"
+    },
+    {
+      "input": "racecar\n",
+      "expected": "racecar\n"
+    },
+    {
+      "input": "abacdfgdcaba\n",
+      "expected": "aba\n"
+    },
+    {
+      "input": "aaaa\n",
+      "expected": "aaaa\n"
+    }
+  ]
+}

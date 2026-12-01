@@ -1,0 +1,10 @@
+title: "Reverse Linked List"
+slug: reverse-linked-list
+level: beginner
+topics: [linked-list]
+sheets: [blind-75, neetcode-150, striver-sde, babbar-450]
+source: https://leetcode.com/problems/reverse-linked-list/
+complexity:
+  time: "O(n)"
+  space: "O(1)"
+solutions: [solution.cpp, solution.py, Solution.java]

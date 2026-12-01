@@ -1,0 +1,3 @@
+Engineering|Asha|250000
+Finance|Hari|140000
+Sales|Esha|150000

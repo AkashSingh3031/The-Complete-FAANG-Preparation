@@ -2,3 +2,6 @@
 .vscode/
 **/.DS_Store
 .DS_Store
+.venv/
+.ruff_cache/
+__pycache__/

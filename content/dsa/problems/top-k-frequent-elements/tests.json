@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: `nums`. Line 2: `k`. Output: the `k` most frequent values in ascending order (the tests have a unique answer).",
+  "tests": [
+    {
+      "input": "1 1 1 2 2 3\n2\n",
+      "expected": "1 2\n"
+    },
+    {
+      "input": "1\n1\n",
+      "expected": "1\n"
+    },
+    {
+      "input": "4 4 4 6 6 5 5 5 5\n1\n",
+      "expected": "5\n"
+    },
+    {
+      "input": "-1 -1 2 2 2 3\n2\n",
+      "expected": "-1 2\n"
+    },
+    {
+      "input": "7 7 8 8 8 9 9 9 9\n3\n",
+      "expected": "7 8 9\n"
+    }
+  ]
+}

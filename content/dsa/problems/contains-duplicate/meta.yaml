@@ -1,0 +1,10 @@
+title: "Contains Duplicate"
+slug: contains-duplicate
+level: beginner
+topics: [array, hash-set]
+sheets: [blind-75, neetcode-150]
+source: https://leetcode.com/problems/contains-duplicate/
+complexity:
+  time: "O(n)"
+  space: "O(n)"
+solutions: [solution.cpp, solution.py, Solution.java]

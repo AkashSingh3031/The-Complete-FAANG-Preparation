@@ -1,0 +1,10 @@
+title: "Binary Search"
+slug: binary-search
+level: beginner
+topics: [array, binary-search]
+sheets: [neetcode-150]
+source: https://leetcode.com/problems/binary-search/
+complexity:
+  time: "O(log n)"
+  space: "O(1)"
+solutions: [solution.cpp, solution.py, Solution.java]

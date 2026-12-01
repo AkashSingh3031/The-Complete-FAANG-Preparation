@@ -1,0 +1,10 @@
+title: "Container With Most Water"
+slug: container-with-most-water
+level: intermediate
+topics: [array, two-pointers, greedy]
+sheets: [blind-75, neetcode-150]
+source: https://leetcode.com/problems/container-with-most-water/
+complexity:
+  time: "O(n)"
+  space: "O(1)"
+solutions: [solution.cpp, solution.py, Solution.java]

@@ -1,0 +1,25 @@
+{
+  "io": "Line 1: first sorted list. Line 2: second sorted list (either may be empty). Output: the merged sorted list.",
+  "tests": [
+    {
+      "input": "1 2 4\n1 3 4\n",
+      "expected": "1 1 2 3 4 4\n"
+    },
+    {
+      "input": "\n\n",
+      "expected": "\n"
+    },
+    {
+      "input": "\n0\n",
+      "expected": "0\n"
+    },
+    {
+      "input": "5\n1 2 3\n",
+      "expected": "1 2 3 5\n"
+    },
+    {
+      "input": "1 1\n1\n",
+      "expected": "1 1 1\n"
+    }
+  ]
+}

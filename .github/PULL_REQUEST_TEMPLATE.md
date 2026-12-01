@@ -1,33 +1,36 @@
-# Have you read the [Contributing Guidelines](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/CONTRIBUTING.md)?
-- [ ] YES
-- [ ] NO
+<!-- Pull requests are opened against `master`. Read CONTRIBUTING.md first. -->
 
-## Project URL
-- []()
+## What does this change?
 
-## What is the current behavior?
-- Issue Number: #...
+<!-- One or two sentences. Link the issue if there is one: Fixes #123 -->
 
-## Category
-- [ ] 𝑴𝒊𝒔𝒄𝒆𝒍𝒍𝒂𝒏𝒆𝒐𝒖𝒔 𝑺𝒕𝒖𝒇𝒇.
-- [ ] 𝑫𝑺𝑨 + CP
-- [ ] 𝑻𝒆𝒄𝒉𝒏𝒊𝒄𝒂𝒍 𝑺𝒖𝒃𝒋𝒆𝒄𝒕
-- [ ] 𝑳𝒐𝒘 𝑳𝒆𝒗𝒆𝒍 𝑫𝒆𝒔𝒊𝒈𝒏
-- [ ] 𝑷𝒓𝒐𝒋𝒆𝒄𝒕𝒔
-- [ ] 𝑰𝒎𝒑𝒐𝒓𝒕𝒂𝒏𝒕 𝑩𝒐𝒐𝒌𝒔 𝒂𝒏𝒅 𝑹𝒆𝒔𝒐𝒖𝒓𝒄𝒆𝒔
-- [ ] 𝑩𝒆𝒉𝒂𝒗𝒊𝒐𝒖𝒓𝒂𝒍 𝑰𝒏𝒕𝒆𝒓𝒗𝒊𝒆𝒘 𝑸𝒖𝒆𝒔𝒕𝒊𝒐𝒏𝒔
+## Module
 
-## Changes
-- Description of changes
+- [ ] `content/dsa` (foundation, patterns, problems, sheets)
+- [ ] `content/competitive-programming`
+- [ ] `content/cs-fundamentals`
+- [ ] `content/system-design` (LLD, HLD, AI / LLM)
+- [ ] `content/projects`
+- [ ] `content/behavioral-and-career` or `content/resources`
+- [ ] `roadmaps`
+- [ ] `scripts` or `.github`
 
-## **Screenshots** 
-- (Add Running Work Demo Image)
+## Verification
 
-## Checklist ✅
-- [ ] I've read the instructions on the README file before submitting my application.
-- [ ] I've read the [Contributing Guidelines](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation/blob/master/CONTRIBUTING.md).
-- [ ] I've checked the issue list before deciding what to submit.
-- [ ] I've followed [Tree of Index](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation#tree-of-index).
-- [ ] I've added work in the proper folder
-- [ ] I've not deleted/modified previous codes.
+Paste the last lines of each command's output.
 
+- [ ] `python scripts/verify_all.py` reports `TOTAL FAILURES: 0`
+- [ ] `python scripts/check_links.py` reports `Broken internal links: 0`
+- [ ] `python scripts/validate_schemas.py` reports `0 problems`
+
+```text
+
+```
+
+## Checklist
+
+- [ ] I have read the [Contributing Guidelines](../CONTRIBUTING.md).
+- [ ] New folders use lowercase letters, digits and hyphens only; moved files were moved with `git mv`.
+- [ ] Links to files in this repository are relative.
+- [ ] No placeholders, `TODO` stubs, secrets, lockfiles for sample apps, or build output.
+- [ ] Explanations state time and space complexity; any scale or performance number is labelled as an assumption.

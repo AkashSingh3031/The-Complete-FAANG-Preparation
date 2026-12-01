@@ -1,0 +1,37 @@
+{
+  "io": "Line 1: a string of the characters `()[]{}` (may be empty). Output: `true` or `false`.",
+  "tests": [
+    {
+      "input": "()\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "()[]{}\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "(]\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "([)]\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "{[]}\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "\n",
+      "expected": "true\n"
+    },
+    {
+      "input": "((\n",
+      "expected": "false\n"
+    },
+    {
+      "input": "]\n",
+      "expected": "false\n"
+    }
+  ]
+}

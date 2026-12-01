@@ -1,0 +1,10 @@
+title: "Trapping Rain Water"
+slug: trapping-rain-water
+level: experienced
+topics: [array, two-pointers, stack]
+sheets: [neetcode-150, striver-sde, babbar-450]
+source: https://leetcode.com/problems/trapping-rain-water/
+complexity:
+  time: "O(n)"
+  space: "O(1)"
+solutions: [solution.cpp, solution.py, Solution.java]

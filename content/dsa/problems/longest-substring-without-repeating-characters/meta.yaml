@@ -1,0 +1,10 @@
+title: "Longest Substring Without Repeating Characters"
+slug: longest-substring-without-repeating-characters
+level: intermediate
+topics: [string, sliding-window, hash-map]
+sheets: [blind-75, neetcode-150, striver-sde]
+source: https://leetcode.com/problems/longest-substring-without-repeating-characters/
+complexity:
+  time: "O(n)"
+  space: "O(min(n, alphabet))"
+solutions: [solution.cpp, solution.py, Solution.java]
