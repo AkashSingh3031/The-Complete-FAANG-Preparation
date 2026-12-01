@@ -1,7 +1,9 @@
-matplotlib==3.2.2
-numpy==1.22.3
-opencv_python==4.8.1.78
-Pillow==12.2.0
-PyQt5==5.15.6
-scikit_image==0.14.2
-skimage==0.0
+# Minimum versions for the image-filter app (see main.py for what is imported).
+# Lower bounds, not pins: the app uses only long-stable APIs of each library, and
+# open-ended minimums avoid freezing the project on releases with known vulnerabilities.
+numpy>=1.26
+opencv-python>=4.8.1.78
+matplotlib>=3.8
+pillow>=13.0.0
+PyQt5>=5.15.6
+scikit-image>=0.22

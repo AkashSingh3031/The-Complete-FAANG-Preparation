@@ -221,7 +221,8 @@ def check_legacy_archive() -> int:
         for p in base.rglob("*"):
             if p.is_file() and "node_modules" not in p.parts:
                 n += 1
-                if p.name in SCANNER_MANIFESTS:
+                # GitHub's dependency graph treats any *requirements*.txt as a pip manifest
+                if p.name in SCANNER_MANIFESTS or re.fullmatch(r".*requirements.*\.txt", p.name, re.I):
                     fail(f"{p.relative_to(ROOT)}: rename to a .legacy name (see content/projects/legacy-archive/README.md)")
     return n
 

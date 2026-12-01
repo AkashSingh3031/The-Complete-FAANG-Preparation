@@ -688,3 +688,15 @@ Separately, the Python skill scripts and their TypeScript counterparts were comp
 | CI Node version | Workflow used `'22'` | Now `'>=22.13.0 <23'` with a comment (`node:sqlite`) | YAML parses |
 
 Not resolved by this change: Dependabot security pull requests for the sample projects **outside** `legacy-archive/` that keep real manifests (for example the open `pillow` branch targets `content/projects/iot-and-desktop/.../11-image-filter/src/requirements.txt`). Those need either the same rename or a repository setting. The Ubuntu/GCC result is still unconfirmed until `verify-code` runs on GitHub.
+
+## Dependabot alerts cleared (`fix/clear-dependabot-alerts`, 2026-12-02)
+
+88 open alerts, all on three manifests (queried from the GitHub API before the change).
+
+| Manifest | Alerts | Cause | Fix | Check |
+|---|---:|---|---|---|
+| `legacy-archive/008-real-time-face-mask-detection/requirements.legacy.txt` | 8 (keras) | The earlier rename still matched `*requirements*.txt`, which GitHub's dependency graph treats as a pip manifest | `git mv` to `legacy-deps.txt`; READMEs and `MIGRATION_MAP.md` updated; `validate_schemas.py` now rejects any `*requirements*.txt` under `legacy-archive/` | Validator: 0 problems, and it flags a file named `x-requirements-old.txt` when one is added |
+| `iot-and-desktop/.../11-image-filter/src/requirements.txt` | 56 (Pillow) | Exact pins from a 2021 freeze, plus `skimage==0.0` (a dummy PyPI package; the real one is `scikit-image`) | Replaced with six minimum constraints matching what `main.py` imports: `numpy>=1.26`, `opencv-python>=4.8.1.78`, `matplotlib>=3.8`, `pillow>=13.0.0`, `PyQt5>=5.15.6`, `scikit-image>=0.22` | Installed into a clean Python 3.11 environment (numpy 2.4.6, OpenCV 5.1.0, matplotlib 3.11.2, Pillow 13.0.0, scikit-image 0.26.0) and ran, headless, every OpenCV / scikit-image / Pillow / matplotlib call the app uses on `img/lenna.png`, and loaded `filter.ui` with PyQt5 (37 widgets). The GUI was not operated interactively |
+| `web/.../23-hms-react-php-golang/client/package.json` | 24 (axios 23, js-cookie 1) | `axios ^0.21.1`, `js-cookie ^2.2.1` | Kept the project active: `axios ^0.35.0` (same 0.x API), `js-cookie ^3.0.7`. Also added the missing `jwt-decode ^3.1.2`, which three source files import but the manifest never declared | The full manifest resolves (`npm install --package-lock-only`: axios 0.35.0, js-cookie 3.0.8, jwt-decode 3.1.2, react-scripts 4.0.3). A Node script exercised `axios.post` / `axios.get` with headers against a local server, `Cookies.get/set/remove`, and the default `jwt-decode` import, in the shapes the client uses. The React app itself was not built or run |
+
+Not verified until GitHub rescans after merge: that the open-alert count actually reaches 0. The HMS client still depends on `react-scripts 4.0.3`; its transitive dependencies would raise alerts if a lockfile were ever committed there.
