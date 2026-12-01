@@ -49,5 +49,10 @@ Use the same order every time. Interviewers follow it too.
 - Never mentioning failure: no retries, no idempotency, no monitoring.
 - Not stating trade-offs. There is no perfect design, only a justified one.
 
-The three track folders currently hold short overviews only; worked case studies with
-runnable code are planned for Phase 4 (see `AUDIT_REPORT.md`).
+## What is in each track
+
+- **LLD:** five designs (LRU cache, parking lot, rate limiter, Splitwise, elevator), each with Python code and unit tests that run in CI.
+- **HLD:** trade-off matrices and ten case studies with architecture and sequence diagrams. Scale numbers in them are stated assumptions, not real company figures.
+- **AI / LLM:** production RAG, hybrid search, LLM serving and inference, agentic sandboxes, evals and guardrails.
+
+Study plans that sequence this material: [intermediate roadmap](../../roadmaps/02-intermediate-sde/README.md) (LLD) and [experienced roadmap](../../roadmaps/03-experienced-senior-ai/README.md) (HLD and AI).

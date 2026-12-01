@@ -1280,8 +1280,7 @@
     "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/1]. Introduction/02-Python If-Else.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/1-introduction/02-python-if-else.py",
     "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/1]. Introduction/03-Arithmetic Operators.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/1-introduction/03-arithmetic-operators.py",
     "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/1]. Introduction/04-Division.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/1-introduction/04-division.py",
-    "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/1]. Introduction/05-Division.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/1-introduction/05-division.py",
-    "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/1]. Introduction/06-Loops.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/1-introduction/06-loops.py",
+    "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/1]. Introduction/06-Loops.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/1-introduction/05-loops.py",
     "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/2)Sets/Introduction_to_sets.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/2-sets/introduction-to-sets.py",
     "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/2)Sets/TheCaptains_room.py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/2-sets/thecaptains-room.py",
     "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/2)Sets/set.add().py": "content/competitive-programming/hackerrank/1-prepare/1-prepare-by-topics/03-python/2-sets/set-add.py",
@@ -5543,7 +5542,6 @@
     "4]. Projects/Desktop Development/Console Projects/01). Alexa Virtual Desktop Assistant/Alexa.py": "content/projects/iot-and-desktop/desktop/console-projects/01-alexa-virtual-desktop-assistant/Alexa.py",
     "4]. Projects/Desktop Development/Console Projects/01). Alexa Virtual Desktop Assistant/Readme.txt": "content/projects/iot-and-desktop/desktop/console-projects/01-alexa-virtual-desktop-assistant/Readme.txt",
     "4]. Projects/Desktop Development/Console Projects/01). Alexa Virtual Desktop Assistant/demo.mpeg": "content/projects/iot-and-desktop/desktop/console-projects/01-alexa-virtual-desktop-assistant/demo.mpeg",
-    "4]. Projects/Desktop Development/Console Projects/01). Alexa Virtual Desktop Assistant/tempCodeRunnerFile.py": "content/projects/iot-and-desktop/desktop/console-projects/01-alexa-virtual-desktop-assistant/tempCodeRunnerFile.py",
     "4]. Projects/Desktop Development/GUI Projects/01). AI Based Connect_Four_Dots  Game/ConnectFourDots.py": "content/projects/iot-and-desktop/desktop/gui-projects/01-ai-based-connect-four-dots-game/ConnectFourDots.py",
     "4]. Projects/Desktop Development/GUI Projects/02). Flappy-Bird_Game Game/flappyBird.py": "content/projects/iot-and-desktop/desktop/gui-projects/02-flappy-bird-game-game/flappyBird.py",
     "4]. Projects/Desktop Development/GUI Projects/02). Flappy-Bird_Game Game/gallery/audio/die.wav": "content/projects/iot-and-desktop/desktop/gui-projects/02-flappy-bird-game-game/gallery/audio/die.wav",
@@ -6375,13 +6373,10 @@
     "5]. Important Books and Resources/Cheat-Sheet-by-CodeWithHarry/MySQL Cheatsheet - by-CodeWithHarry.pdf": "content/resources/cheat-sheet-by-codewithharry/mysql-cheatsheet-by-codewithharry.pdf",
     "5]. Important Books and Resources/Cheat-Sheet-by-CodeWithHarry/Php Cheatsheet -by- CodeWithHarry.pdf": "content/resources/cheat-sheet-by-codewithharry/php-cheatsheet-by-codewithharry.pdf",
     "5]. Important Books and Resources/Cheat-Sheet-by-CodeWithHarry/Python CheatSheet - by-CodeWithHarry.pdf": "content/resources/cheat-sheet-by-codewithharry/python-cheatsheet-by-codewithharry.pdf",
-    "5]. Important Books and Resources/Computer Science Prep.md": "content/resources/computer-science-prep.md",
     "5]. Important Books and Resources/How to Answer the 64 Toughest Interview Questions.pdf": "content/resources/how-to-answer-the-64-toughest-interview-questions.pdf",
-    "5]. Important Books and Resources/Important_Books_Link.md": "content/resources/important-books-link.md",
-    "5]. Important Books and Resources/Important_resources.md": "content/resources/important-resources.md",
     "5]. Important Books and Resources/Readme.md": "content/resources/README.md",
     "5]. Important Books and Resources/cracking the tech career.pdf": "content/resources/cracking-the-tech-career.pdf",
-    "6]. Behavioural Interview/behavioural-interview-ques.md": "content/behavioral-and-career/behavioural-interview-ques.md",
+    "6]. Behavioural Interview/behavioural-interview-ques.md": "content/behavioral-and-career/question-bank.md",
     "AGENTS.md": "AGENTS.md",
     "AUDIT_REPORT.md": "AUDIT_REPORT.md",
     "CODE_OF_CONDUCT.md": "CODE_OF_CONDUCT.md",
@@ -7002,6 +6997,26 @@
     [
       "Repository_Status.md",
       "retired-stale-index"
+    ],
+    [
+      "1]. DSA + CP/2]. Competitive Programming/10]. HackerRank/1]. Prepare/1]. Prepare By Topics/03]. Python/1]. Introduction/05-Division.py",
+      "removed in Phase 3: duplicate of the loops solution"
+    ],
+    [
+      "4]. Projects/Desktop Development/Console Projects/01). Alexa Virtual Desktop Assistant/tempCodeRunnerFile.py",
+      "removed in Phase 3: editor temp file"
+    ],
+    [
+      "5]. Important Books and Resources/Computer Science Prep.md",
+      "retired in Phase 4: replaced by content/resources/README.md"
+    ],
+    [
+      "5]. Important Books and Resources/Important_Books_Link.md",
+      "retired in Phase 4: replaced by content/resources/README.md"
+    ],
+    [
+      "5]. Important Books and Resources/Important_resources.md",
+      "retired in Phase 4: replaced by content/resources/README.md"
     ]
   ],
   "junk_removed": [

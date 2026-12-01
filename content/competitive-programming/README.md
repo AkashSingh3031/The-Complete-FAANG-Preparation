@@ -1,6 +1,7 @@
 <h1 align="center"><a href="../../README.md"> Competitive Programming Sites</a></h1>
 
-### 1. [Google](https://github.com/google/coding-competitions-archive)
+### 1. [Google - discontinued in 2023, archive only](https://github.com/google/coding-competitions-archive)
+   Solutions kept for reference in [`legacy-archive/google-competitions`](legacy-archive/google-competitions/README.md).
    - [ ] [Code Jam](https://github.com/google/coding-competitions-archive)
    - [ ] [Hash Code](https://github.com/google/coding-competitions-archive)
    - [ ] [Kick Start](https://github.com/google/coding-competitions-archive)
@@ -140,7 +141,7 @@
    - [ ] [Machine Coding](https://workat.tech/machine-coding/practice)
 
 ### 9. [CodeSignal](https://app.codesignal.com)
-   - [ ] [Arcade](https://binarysearch.com/problems?order=id)
+   - [ ] [Arcade](https://app.codesignal.com/arcade)
       - [ ] [Intro](https://app.codesignal.com/arcade/intro)
       - [ ] [The Core](https://app.codesignal.com/arcade/code-arcade)
       - [ ] [Databases](https://app.codesignal.com/arcade/db)

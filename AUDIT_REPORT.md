@@ -538,3 +538,109 @@ Phase 2 flagged pairs of *different* problems with identical files. Resolved: `0
 - A GCC/Linux run of `verify_all.py` (for example in CI).
 - Non-critical ruff findings (unused imports, import order, bare `except`) in content were not touched.
 - Roadmap and system-design track READMEs are still short overviews.
+
+---
+
+# Phases 4 & 5: Curriculum, CI/CD and Final Polish
+
+**Branch:** `feat/v2-modernization` (on top of Phase 3 commit `a0fda47c`) · **Date:** 2026-12-02 · **Status:** complete, uncommitted
+
+## P4.1 What was added
+
+| Area | Files | How it was checked |
+|---|---|---|
+| Beginner roadmap | `roadmaps/01-beginner-foundation/`: track + `language-basics`, `complexity-visual-guide`, `recursion-intuition`, `git-basics`, `first-portfolio-projects` | All 15 code blocks extracted and run (Python executed with assertions; the Java and C++ word-count programs compiled and run, same output) |
+| Intermediate roadmap | `roadmaps/02-intermediate-sde/README.md`, `project-blueprints.md` (web, mobile, AI/ML, blockchain) | Links |
+| Experienced roadmap | `roadmaps/03-experienced-senior-ai/README.md` | Links |
+| CS fundamentals | OS, DBMS, networks, OOP and concurrency rewritten: 25 Mermaid diagrams, 43 comparison tables, a Top 25 question set with answer rubrics per subject | The 12 Java blocks in the OOP page compile and were run; the page-replacement example was checked by script; the rest by review |
+| LLD machine coding | 5 designs (parking lot, Splitwise, LRU cache, rate limiter, elevator): README + Python module + tests each | **114 unit tests pass** (`pytest`, re-run independently; also part of `verify_all.py` and CI) |
+| HLD | `trade-off-matrices.md` + 10 case studies, each with an architecture flowchart and a sequence diagram | Review. Every scale number is labelled an assumption; designs are framed as interview reference designs, not real company architectures. Estimation arithmetic was hand-checked, not computed |
+| AI / LLM system design | Production RAG, hybrid search, LLM serving and inference, agentic sandboxes, evals and guardrails | Review; worked examples (RRF, nDCG, cost model) hand-checked; cost numbers labelled assumed |
+| Behavioral and career | `question-bank.md` (72 questions, renamed with `git mv` from the 55-line file), STAR/CARL with 9 example answers by level, Amazon's 16 Leadership Principles (paraphrased), company rubrics, resume/ATS and negotiation guides | Review. Example stories are generic and labelled illustrative; no salary figures or internal rubrics are invented |
+| Resources | `content/resources/README.md` rewritten by level | All 43 external links fetched: 39 returned 200; 4 (`leetcode.com`, `codeforces.com`, `netflixtechblog.com`, `uber.com/blog/engineering`) returned 403/406 to an automated client and are assumed live |
+
+Most of the prose in the CS-fundamentals, HLD, AI and behavioral sections was produced by delegated writing passes and then spot-checked, not line-by-line reviewed. Treat it as a solid first edition that benefits from expert review, especially the HLD and AI documents.
+
+## P4.2 What was removed or retired
+
+- `content/resources/important-books-link.md`, `important-resources.md`, `computer-science-prep.md`: affiliate short links (`amzn.to`), tracking redirects (`click.linksynergy.com`), hot-linked cover images and a dead `binarysearch.com` link. Replaced by plain title/author lists.
+- All `bit.ly` links and the `profile-counter.glitch.me` view counter (gone with the old README). Remaining occurrences of each pattern in the repository: 0.
+- `binarysearch.com` link in `content/competitive-programming/README.md`; Google contests there are now marked discontinued.
+- Three YouTube links from the old behavioral file (could not be verified).
+- `REMAINING_STUBS.md`: empty after Phase 3, retired. `scripts/purge_placeholders.py` recreates it only if a stub reappears.
+- Later renames and removals are recorded in `MIGRATION_MAP.md` (7 retired entries).
+
+## P5.1 CI/CD and governance
+
+| File | Change |
+|---|---|
+| `.github/workflows/codeql-analysis.yml` | `actions/checkout@v4`, `github/codeql-action@v3`; `autobuild` step dropped (only JavaScript/TypeScript and Python are analysed); legacy archive excluded |
+| `.github/workflows/verify-code.yml` (new) | On every PR and push to `master`: ruff, `check_links.py`, `validate_schemas.py`, `pytest`, `verify_all.py`; uploads the JSON report |
+| `.github/dependabot.yml` (new) | Version updates only for GitHub Actions and `scripts/requirements.txt` |
+| `.github/PULL_REQUEST_TEMPLATE.md`, `ISSUE_TEMPLATE/` | Rewritten for the v2 modules; PRs target `master`; added a content-request template and `config.yml` |
+| `CONTRIBUTING.md` | Rewritten (was a copy of the Code of Conduct plus a v1 tree); `develop` references removed |
+| `scripts/validate_schemas.py` (new) | `meta.yaml` / `tests.json` schema, stale skip entries, folder-name rule, Mermaid lint, placeholder text |
+
+**Limits to be aware of**
+
+- **The workflows have never run.** They were parsed as YAML and their commands pass locally, but no GitHub Actions run has happened. In particular everything was compiled with Apple Clang only; the first run on Ubuntu/GCC may expose files that rely on Clang's standard library including headers transitively.
+- **Dependabot security alerts are not controlled by `dependabot.yml`.** Alerts raised from the `package.json` files in `content/projects/legacy-archive/` must be dismissed or disabled in the repository settings.
+- **Mermaid diagrams are linted, not rendered.** The lint checks diagram type, closed fences and balanced quotes/brackets; a diagram can pass it and still fail to render on GitHub.
+
+## P5.2 README
+
+`README.md` went from 1,966 lines to 152: level chooser, module index, quickstart, verification commands and layout. The maintainer block, the contributor table (90 entries) and the placed-students section were moved verbatim to `COMMUNITY.md`.
+
+---
+
+# Final Before vs After
+
+"Before" is the Phase 1 baseline (commit `2393984a`); "After" is the working tree at the end of Phase 5.
+
+| Measure | Before | After |
+|---|---:|---:|
+| Tracked files | 9,593 | 6,668 |
+| Empty placeholder files | 2,883 | 0 |
+| Folders with non-URL-safe names | 4,315 | 0 (17 toolchain-mandated exceptions, listed) |
+| Identical-content duplicate groups | 330 | 46 kept deliberately (project assets), documented |
+| Broken self-referential GitHub links | 350 | 0 |
+| Hardcoded `master` blob/tree links | 507 | 0 |
+| Internal links checked / broken | not checked | 848 / 0 |
+| Files with committed merge-conflict markers | 12 | 0 |
+| C++ files compiling standalone on Clang | 138 of 1,189 | 1,011 of 1,011 (and all link) |
+| C++ files depending on `bits/stdc++.h` | 404 | 0 |
+| Variable-length arrays in C++ | 135 | 0 (rejected by the gate) |
+| Java files failing `javac` | 91 of 154 | 0 of 142 checked; 11 Android files skipped |
+| Python syntax errors / undefined-name errors | 2 / 73 | 0 / 0 |
+| `verify_all.py` failures | 942 (first run) | 0 |
+| Solutions executed against tests | 0 | 93 (31 problems x 3 languages, 190 test cases) |
+| Unit tests | 0 | 114 (5 LLD designs) |
+| Runnable SQL with expected output | 0 | 14 queries |
+| Stub / empty content files | 9 | 0 |
+| Roadmaps | none | 3 levels, 9 documents |
+| System-design content | 1 empty README | 5 LLD designs, 10 HLD case studies + trade-off matrices, 5 AI/LLM guides |
+| Behavioral content | 1 file, 55 lines | 7 files, about 1,600 lines |
+| Mermaid diagrams | 0 | 81 |
+| `README.md` | 1,966 lines | 152 lines |
+| CI | CodeQL on retired `@v1`/`@v2` actions | CodeQL `@v3` + a verification workflow on every PR |
+| Verification scripts | none | `verify_all.py`, `check_links.py`, `validate_schemas.py` |
+
+## Final gate (2026-12-02)
+
+| Command | Result |
+|---|---|
+| `python scripts/verify_all.py` | `TOTAL FAILURES: 0` — C/C++ 1,011, Python 357, Java 142 (+11 skipped), JS 193, TS 2, SQL 16 (+12 skipped), problem solutions 93, unit tests 114 |
+| `python scripts/check_links.py` | 148 Markdown files, 848 internal links, 0 broken |
+| `python scripts/validate_schemas.py` | 31 problem folders, 876 folder names, 81 Mermaid blocks, 0 problems |
+| `ruff check content --select E9,F63,F7,F82` | clean |
+| `python scripts/build_catalog.py --md` | 2,439 content files indexed |
+
+## Still open after Phase 5
+
+1. First real CI run, including GCC on Linux.
+2. Real test cases for the 586 compile-only C++ judge snippets and for the Java / Python judge snippets.
+3. Flagship problem coverage: 27 of Blind 75, 31 of NeetCode 150, 17 of Striver SDE, 16 of Love Babbar 450.
+4. Expert review of the delegated prose (HLD, AI/LLM, CS fundamentals, behavioral) and a rendered check of all Mermaid diagrams.
+5. Skipped by the verifier: 11 Android sources and 12 HackerRank MySQL files. The Rust stub is uncompiled (no toolchain).
+6. Legacy-archive Dependabot alerts (repository setting).
+7. The `content/dsa/sheets/*` folders keep their original per-day layout; only the 31 flagship problems use the standardized `<slug>/` layout.

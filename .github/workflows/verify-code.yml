@@ -1,0 +1,81 @@
+name: verify-code
+
+# Runs the repository's own verification gate on every pull request and on pushes to master.
+# The same commands work locally; see README.md ("Verification").
+
+on:
+  pull_request:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-code-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify_all + ruff + links + schemas
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r scripts/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ sqlite3
+          g++ --version
+          javac -version
+          node --version
+          sqlite3 --version
+
+      - name: Ruff (syntax errors and undefined names in all Python, full lint on scripts/)
+        run: |
+          ruff check content --select E9,F63,F7,F82
+          ruff check scripts --select E,F,W,B,I --ignore E501,B023,B007,B905
+
+      - name: Internal link checker
+        run: python scripts/check_links.py
+
+      - name: Schema validation (meta.yaml, tests.json, verify_skips.json, Mermaid blocks)
+        run: python scripts/validate_schemas.py
+
+      - name: Unit tests (LLD machine-coding designs)
+        run: python -m pytest content/system-design/lld-machine-coding -q
+
+      - name: verify_all.py (compile / parse every source file, run every tested solution)
+        run: python scripts/verify_all.py --json verify-report.json
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-report
+          path: verify-report.json
+          if-no-files-found: ignore

@@ -139,7 +139,11 @@ def main() -> None:
         f"- Empty directories pruned: **{prev[3] + removed_empty_dirs}**",
         "",
     ])
-    STUBS_MD.write_text("\n".join(lines), encoding="utf-8")
+    # The tracking file exists only while stubs remain; once empty it is retired.
+    if remaining_stubs:
+        STUBS_MD.write_text("\n".join(lines), encoding="utf-8")
+    elif STUBS_MD.exists():
+        STUBS_MD.unlink()
 
     summary = {
         "removed_txt": removed_txt,

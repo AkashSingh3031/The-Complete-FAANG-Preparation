@@ -1,319 +1,503 @@
-<h1 align='center'>COMPUTER NETWORK</h1><br>
+# Computer Networks
 
-## Network : 
-- A network is a set of devices that are connected with a physical media link. In a network, two or more nodes are connected by a physical link or two or more networks are connected by one or more nodes. A network is a collection of devices connected to each other to allow the sharing of data.
+Networking questions test whether you can trace a request from a browser to a server and back, and explain what each protocol on the way is responsible for. For SDE-1/SDE-2 roles expect the layered models, TCP vs UDP, the TCP handshake, DNS, HTTP and HTTPS. Senior rounds go into congestion control, HTTP/2 and HTTP/3 trade-offs, load balancing and how you would debug a slow or failing connection.
 
-## Network Topology : 
-- Network topology specifies the layout of a computer network. It shows how devices and cables are connected to each other.
+**How to use this page:** *Beginner* - read sections 1 to 4 and questions 1 to 9. *Intermediate* - add sections 5 to 9 (congestion control, HTTP, TLS, addressing, ARP and DHCP) and questions 10 to 20. *Experienced* - focus on sections 5, 6 and 10 and questions 21 to 25, and practise explaining each trade-off aloud.
 
-### Types of Network Topology :
-- **Star :**
-   - Star topology is a network topology in which all the nodes are connected to a single device known as a central device. 
-   - Star topology requires more cable compared to other topologies. Therefore, it is more robust as a failure in one cable will only disconnect a specific computer connected to this cable.
-   - If the central device is damaged, then the whole network fails.
-   - Star topology is very easy to install, manage and troubleshoot. It is commonly used in office and home networks. 
+## Contents
 
-- **Ring :**
-   - Ring topology is a network topology in which nodes are exactly connected to two or more nodes and thus, forming a single continuous path for the transmission.
-   - It does not need any central server to control the connectivity among the nodes.
-   - If the single node is damaged, then the whole network fails.
-   - Ring topology is very rarely used as it is expensive, difficult to install and manage.
-   - Examples of Ring topology are SONET network, SDH network, etc. 
+1. [Layered models: OSI and TCP/IP](#1-layered-models-osi-and-tcpip)
+2. [What happens when you type a URL](#2-what-happens-when-you-type-a-url)
+3. [DNS resolution](#3-dns-resolution)
+4. [TCP and UDP](#4-tcp-and-udp)
+5. [Flow control and congestion control](#5-flow-control-and-congestion-control)
+6. [HTTP and its versions](#6-http-and-its-versions)
+7. [HTTPS and the TLS handshake](#7-https-and-the-tls-handshake)
+8. [IP addressing, subnetting, CIDR and NAT](#8-ip-addressing-subnetting-cidr-and-nat)
+9. [ARP, DHCP and routing](#9-arp-dhcp-and-routing)
+10. [Load balancers, WebSockets and CDNs](#10-load-balancers-websockets-and-cdns)
+11. [Top 25 Interview Questions](#top-25-interview-questions)
+12. [Further reading in this folder](#further-reading-in-this-folder)
 
-- **Bus :**
-   - Bus topology is a network topology in which all the nodes are connected to a single cable known as a central cable or bus. 
-   - It acts as a shared communication medium, i.e., if any device wants to send the data to other devices, then it will send the data over the bus which in turn sends the data to all the attached devices.
-   - Bus topology is useful for a small number of devices.
-   - As if the bus is damaged then the whole network fails.
+## 1. Layered models: OSI and TCP/IP
 
-- **Mesh :**
-   - Mesh topology is a network topology in which all the nodes are individually connected to other nodes.
-   - It does not need any central switch or hub to control the connectivity among the nodes.
-   - Mesh topology is categorized into two parts: Fully connected mesh topology: In this topology, all the nodes are connected to each other. Partially connected mesh topology: In this topology, all the nodes are not connected to each other.
-   - It is robust as a failure in one cable will only disconnect the specified computer connected to this cable.
-   - Mesh topology is rarely used as installation and configuration are difficult when connectivity gets more.
-   - Cabling cost is high as it requires bulk wiring
+Networking is split into layers so that each layer solves one problem and relies only on the layer below it. On the sender, each layer adds its own header to the data from the layer above (**encapsulation**); the receiver removes them in reverse order.
 
-- **Tree :**
-   - Tree topology is a combination of star and bus topology. It is also known as the expanded star topology.
-   - In tree topology, all the star networks are connected to a single bus.
-   - Ethernet protocol is used in this topology.
-   - In this, the whole network is divided into segments known as star networks which can be easily maintained. If one segment is damaged, there is no effect on other segments. 
-   - Tree topology depends on the "main bus," and if it breaks, then the whole network gets damaged
+| Layer | OSI name | Responsibility | Data unit | Examples |
+| --- | --- | --- | --- | --- |
+| 7 | Application | Services used directly by programs | Data | HTTP, DNS, SMTP, FTP |
+| 6 | Presentation | Data format, encoding, encryption, compression | Data | Character encodings, serialization formats |
+| 5 | Session | Opening, managing and closing dialogues | Data | Session management in RPC systems |
+| 4 | Transport | Process-to-process delivery, identified by ports | Segment (TCP), datagram (UDP) | TCP, UDP |
+| 3 | Network | Host-to-host delivery across networks, logical addressing, routing | Packet | IP, ICMP; routers |
+| 2 | Data link | Delivery between directly connected nodes, physical addressing | Frame | Ethernet, Wi-Fi; switches |
+| 1 | Physical | Transmitting raw bits over a medium | Bits | Cables, radio, hubs, repeaters |
 
-- **Hybrid :**
-   - A hybrid topology is a combination of different topologies to form a resulting topology.
-   - If star topology is connected with another star topology, then it remains a star topology. If star topology is connected with different topology, then it becomes a Hybrid topology.
-   - It provides flexibility as it can be implemented in a different network environment.
+The OSI model is a reference model for teaching and discussion. The Internet actually runs on the TCP/IP model, which has fewer layers.
 
-### Different Types of Networks : `Imp` 
-- Networks can be divided on the basis of area of distribution. 
-- For Example:
-   - **PAN (Personal Area Network):**
-      -  Its range limit is up to 10 meters. It is created for personal use. Generally, personal devices are connected to this network. For example computers, telephones, fax, printers, etc.
-   
-   -  **LAN (Local Area Network):**
-      -  It is used for a small geographical location like office, hospital, school, etc.
- 
-   -  **HAN (Home Area Network):**
-      -  It is actually a LAN that is used within a house and used to connect homely devices like personal computers, phones, printers, etc.
+| TCP/IP layer | Corresponding OSI layers | Protocols |
+| --- | --- | --- |
+| Application | Application, Presentation, Session (7, 6, 5) | HTTP, DNS, SMTP, SSH; TLS sits between the application and transport |
+| Transport | Transport (4) | TCP, UDP |
+| Internet | Network (3) | IPv4, IPv6, ICMP |
+| Link (network access) | Data link, Physical (2, 1) | Ethernet, Wi-Fi, ARP |
 
-   -  **CAN (Campus Area Network):**
-      - It is a connection of devices within a campus area which links to other departments of the organization within the same campus.
+Some protocols do not fit a single OSI layer cleanly. TLS and ARP are the usual examples, so say where they operate rather than insisting on one layer number.
 
-   -  **MAN (Metropolitan Area Network):**
-      - It is used to connect the devices which span to large cities like metropolitan cities over a wide geographical area
+## 2. What happens when you type a URL
 
-   -  **WAN (Wide Area Network):**
-      - It is used over a wide geographical location that may range to connect cities and countries
+This is the most common networking question because it touches every layer. For `https://www.example.com/index.html`:
 
-   -  **GAN (Global Area Network):**
-      -  It uses satellites to connect devices over the global area
+```mermaid
+flowchart TD
+    A["Browser parses the URL: scheme, host, port, path"] --> B{"IP address cached"}
+    B -->|"no"| C["DNS resolution of the host name"]
+    B -->|"yes"| D["TCP three-way handshake to port 443"]
+    C --> D
+    D --> E["TLS handshake: verify certificate, agree on keys"]
+    E --> F["Browser sends HTTP request"]
+    F --> G["Load balancer forwards to an application server"]
+    G --> H["Server builds response, possibly using cache and database"]
+    H --> I["HTTP response returns: status, headers, body"]
+    I --> J["Browser parses HTML and fetches CSS, scripts and images"]
+    J --> K["Browser renders the page"]
+```
 
+Details worth mentioning as you walk through it:
 
-### VPN (Virtual Private Network) :
-- VPN or the Virtual Private Network is a private WAN (Wide Area Network) built on the internet. It allows the creation of a secured tunnel (protected network) between different networks using the internet (public network). By using the VPN, a client can connect to the organization’s network remotely
+- The browser checks its own caches first: a cached copy of the resource may make the request unnecessary.
+- To send the first packet, the host needs the MAC address of its default gateway, which it obtains with ARP. The packet then crosses routers hop by hop, and NAT rewrites the source address when leaving a private network.
+- With HTTP/3 the TCP and TLS steps are replaced by a single QUIC handshake over UDP.
+- Sub-resources may be served by a CDN edge instead of the origin server.
+- Connections are kept open and reused for later requests.
 
-- **Advantages of VPN :**
-   - VPN is used to connect offices in different geographical locations remotely and is cheaper when compared to WAN connections.
-   - VPN is used for secure transactions and confidential data transfer between multiple offices located in different geographical locations. 
-   - VPN keeps an organization’s information secured against any potential threats or intrusions by using virtualization.
-   - VPN encrypts the internet traffic and disguises the online identity 
+## 3. DNS resolution
 
-- **Types of VPN :**
-   - **Access VPN:** 
-      - Access VPN is used to provide connectivity to remote mobile users and telecommuters. It serves as an alternative to dial-up connections or ISDN (Integrated Services Digital Network) connections. It is a low-cost solution and provides a wide range of connectivity.
-   - **Site-to-Site VPN:** 
-      - A Site-to-Site or Router-to-Router VPN is commonly used in large companies having branches in different locations to connect the network of one office to another in different locations. 
-      - There are 2 sub-categories as mentioned below: 
-         - **Intranet VPN:** 
-            - Intranet VPN is useful for connecting remote offices in different geographical locations using shared infrastructure (internet connectivity and servers) with the same accessibility policies as a private WAN (wide area network).
-         - **Extranet VPN:** 
-            - Extranet VPN uses shared infrastructure over an intranet, suppliers, customers, partners, and other entities and connects them using dedicated connections.
-   
-### IPv4 Address:
-- An IP address is a 32-bit dynamic address of a node in the network. An IPv4 address has 4 octets of 8-bit each with each number with a value up to 255. IPv4 classes are differentiated based on the number of hosts it supports on the network. There are five types of IPv4 classes and are based on the first octet of IP addresses which are classified as Class A, B, C, D, or E 
+The Domain Name System maps names such as `www.example.com` to IP addresses. It is a distributed, hierarchical database: root servers know the servers for each top-level domain (TLD), TLD servers know the authoritative servers for each domain, and authoritative servers hold the actual records.
 
-| IPv4 Class | IPv4 Start Address   | IPv4 End Address | Usage |
-| -----------| ---------------------| -----------------| ------|
-| A          | 0.0.0.0              | 127.255.255.255  | Used for Large Network |
-| B          | 128.0.0.0            | 191.255.255.255  | Used for Medium Size Network |
-| C          | 192.0.0.0            | 223.255.255.255  | Used for Local Area Network |
-| D          | 224.0.0.0            | 239.255.255.255  | Reserved for multicasting |
-| E          | 240.0.0.0            | 255.255.255.255  | Study and R&D |
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant R as Recursive resolver
+    participant Root as Root server
+    participant TLD as TLD server for com
+    participant Auth as Authoritative server
+    C->>R: Where is www.example.com
+    R->>Root: Where is www.example.com
+    Root-->>R: Ask the com TLD servers
+    R->>TLD: Where is www.example.com
+    TLD-->>R: Ask the example.com name servers
+    R->>Auth: Where is www.example.com
+    Auth-->>R: A record with the IP address and a TTL
+    R-->>C: IP address, cached until the TTL expires
+```
 
-## OSI (Open System Interconnections) `Imp` : 
-- It is a network architecture model based on the ISO standards. It is called the OSI model as it deals with connecting the systems that are open for communication with other systems. **The OSI model has seven layers**. The principles used to arrive at the seven layers can be summarized briefly as below: 
-   - Create a new layer if a different abstraction is needed. 
-   - Each layer should have a well-defined function. 
-   - The function of each layer is chosen based on internationally standardized protocols
+- The client asks a **recursive resolver** (run by the ISP, the organisation or a public provider), which does the work on the client's behalf. The resolver's queries to root, TLD and authoritative servers are **iterative**: each answer is a referral to the next server.
+- **Caching** happens at every level: browser, operating system and resolver. Each record carries a **TTL** that says how long it may be cached. A low TTL allows quick changes at the cost of more queries.
+- DNS normally uses UDP port 53 and falls back to TCP for responses too large for one datagram and for zone transfers.
 
-- **Seven Layers :**
-   1. **Physical Layer :**
-      - It is the lowest layer of the OSI reference model.
-      - It is used for the transmission of an unstructured raw bit stream over a physical medium.
-      - Physical layer transmits the data either in the form of electrical/optical or mechanical form.
-      - The physical layer is mainly used for the physical connection between the devices, and such physical connection can be made by using twisted-pair cable, fibre-optic or wireless transmission media. 
+Common record types: `A` (name to IPv4 address), `AAAA` (name to IPv6 address), `CNAME` (alias to another name), `MX` (mail servers for a domain), `NS` (authoritative name servers), `TXT` (free text, used for domain verification and mail policies) and `PTR` (reverse lookup, address to name).
 
-   2. **DataLink Layer :**
-      - It is used for transferring the data from one node to another node.
-      - It receives the data from the network layer and converts the data into data frames and then attaches the physical address to these frames which are sent to the physical layer.
-      - It enables the error-free transfer of data from one node to another node.
-      - **Functions of Data-link layer:**
-         - **Frame synchronization:** 
-            - Data-link layer converts the data into frames, and it ensures that the destination must recognize the starting and ending of each frame.
-         - **Flow control:**
-            - Data-link layer controls the data flow within the network.
-         - **Error control:** 
-            - It detects and corrects the error occurred during the transmission from source to destination.
-         - **Addressing:** 
-            - Data-link layers attach the physical address with the data frames so that the individual machines can be easily identified.
-         - **Link management:**
-            - Data-link layer manages the initiation, maintenance and termination of the link between the source and destination for the effective exchange of data.
-   
-   3. **Network Layer :**
-      - Network layer converts the logical address into the physical address.
-      - The routing concept means it determines the best route for the packet to travel from source to the destination.
-      - **Functions of Network Layer :**
-         - **Routing:** 
-            - The network layer determines the best route from source to destination. This function is known as routing.
-         - **Logical addressing:** 
-            - The network layer defines the addressing scheme to identify each device uniquely.
-         - **Packetizing:** 
-            - The network layer receives the data from the upper layer and converts the data into packets. This process is known as packetizing.
-         - **Internetworking:** 
-            - The network layer provides the logical connection between the different types of networks for forming a bigger network.
-         - **Fragmentation:** 
-            - It is a process of dividing the packets into fragments
-   
-   4. **Transport Layer :**
-      - It delivers the message through the network and provides error checking so that no error occurs during the transfer of data.
-      - **It provides two kinds of services:**
-         - **Connection-oriented transmission:**
-            - In this transmission, the receiver sends the acknowledgement to the sender after the packet has been received.
-         - **Connectionless transmission:** 
-            - In this transmission, the receiver does not send the acknowledgement to the sender. 
-   
-   5. **Session Layer :**
-      - The main responsibility of the session layer is beginning, maintaining and ending the communication between the devices.
-      - Session layer also reports the error coming from the upper layers.
-      - Session layer establishes and maintains the session between the two users
-   
-   6. **Presentation Layer :**
-      - The presentation layer is also known as a Translation layer as it translates the data from one format to another format.
-      - At the sender side, this layer translates the data format used by the application layer to the common format and at the receiver side, this layer translates the common format into a format used by the application layer.
-      - **Functions of Presentation Layer :**
-         - Character code translation
-         - Data conversion
-         - Data compression
-         - Data encryption
-   
-   7. **Application Layer :**
-      - Application layer enables the user to access the network.
-      - It is the topmost layer of the OSI reference model.
-      - Application layer protocols are file transfer protocol, simple mail transfer protocol, domain name system, etc.
-      - The most widely used application protocol is HTTP(Hypertext transfer protocol ). A user sends the request for the web page using HTTP.
+## 4. TCP and UDP
 
-## TCP/IP Reference Model :
-- It is a compressed version of the OSI model with only 4 layers. It was developed by the US Department of Defence (DoD) in the 1860s. The name of this model is based on 2 standard protocols used i.e. TCP (Transmission Control Protocol) and IP (Internet Protocol). 1. 
-   - **Link :** 
-      - Decides which links such as serial lines or classic Ethernet must be used to meet the needs of the connectionless internet layer. Ex - Sonet, Ethernet
-   - **Internet :** 
-      - The internet layer is the most important layer which holds the whole architecture together. It delivers the IP packets where they are supposed to be delivered. Ex - IP, ICMP.
-   - **Transport :** 
-      - Its functionality is almost the same as the OSI transport layer. It enables peer entities on the network to carry on a conversation. Ex - TCP, UDP (User Datagram Protocol)
-   - **Application :** 
-      - It contains all the higher-level protocols. Ex - HTTP, SMTP, RTP, DNS.
+Both are transport protocols that deliver data between **ports** on two hosts. A TCP connection is identified by the four values source IP, source port, destination IP and destination port.
 
-### HTTP and HTTPS : 
-- **HTTP is the HyperText Transfer Protocol** which defines the set of rules and standards on how the information can be transmitted on the World Wide Web (WWW). It helps the web browsers and web servers for communication. It is a ‘stateless protocol’ where each command is independent with respect to the previous command. HTTP is an application layer protocol built upon the TCP. It uses port 80 by default. 
-- **HTTPS is the HyperText Transfer Protocol Secure** or **Secure HTTP**. It is an advanced and secured version of HTTP. On top of HTTP, SSL/TLS protocol is used to provide security. It enables secure transactions by encrypting the communication and also helps identify network servers securely. It uses port 443 by default. ● 
+| Aspect | TCP | UDP |
+| --- | --- | --- |
+| Connection | Connection-oriented, handshake before data | Connectionless |
+| Reliability | Acknowledgements and retransmission | None; the application must handle loss if it matters |
+| Ordering | Delivers bytes in order | No ordering guarantee |
+| Data model | Byte stream with no message boundaries | Individual datagrams, boundaries preserved |
+| Flow and congestion control | Yes | No |
+| Header | At least 20 bytes | 8 bytes |
+| Typical uses | Web, email, file transfer, database connections | DNS queries, live voice and video, games, QUIC |
 
-## DNS `Imp` : 
-- DNS is an acronym that stands for Domain Name akashsingh3031.DNS was introduced by Paul Mockapetris and Jon Postel in 1983.
-- It is a naming system for all the resources over the internet which includes physical nodes and applications. It is used to locate resources easily over a network.
-- DNS is an internet which maps the domain names to their associated IP addresses.
-- Without DNS, users must know the IP address of the web page that you wanted to access.
+Choose UDP when timeliness matters more than completeness (a late audio packet is useless), when the exchange is a single small request and reply, or when the application implements its own reliability, as QUIC does.
 
-### Working of DNS `Imp`: 
-- If you want to visit the website of "akashsingh3031", then the user will type "https://www.akashsingh3031.com" into the address bar of the web browser. Once the domain name is entered, then the domain name system will translate the domain name into the IP address which can be easily interpreted by the computer. Using the IP address, the computer can locate the web page requested by the user.
+### Three-way handshake
 
-### DNS Forwarder : 
-- A forwarder is used with a DNS server when it receives DNS queries that cannot be resolved quickly. So it forwards those requests to external DNS servers for resolution. A DNS server which is configured as a forwarder will behave differently than the DNS server which is not configured as a forwarder.
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    Note over S: Listening on a port
+    C->>S: SYN, seq = x
+    S->>C: SYN and ACK, seq = y, ack = x + 1
+    C->>S: ACK, ack = y + 1
+    Note over C,S: Connection established, data can flow both ways
+```
 
-### SMTP Protocol : 
-- SMTP is the Simple Mail Transfer Protocol. SMTP sets the rule for communication between servers. This set of rules helps the software to transmit emails over the internet. It supports both End-to-End and Store-and-Forward methods. It is in always-listening mode on port 25.
+The handshake lets each side choose an initial sequence number and have it acknowledged by the other. Two messages are not enough: the server would not know that the client received its sequence number, and a delayed duplicate SYN from an old connection could open a connection the client never wanted.
 
-### Difference Between TCP (Transmission Control Protocol) and UDP (User Datagram Protocol): 
-- TCP is a connection-oriented protocol, whereas UDP is a connectionless protocol. A key difference between TCP and UDP is speed, as TCP is comparatively slower than UDP. Overall, UDP is a much faster, simpler, and efficient protocol, however, retransmission of lost data packets is only possible with TCP. 
-- TCP provides extensive error checking mechanisms. It is because it provides flow control and acknowledgment of data. UDP has only the basic error checking mechanism using checksums.
+### Connection teardown
 
-## Important Protocols 
-- A protocol is a set of rules which is used to govern all the aspects of information communication.The main elements of a protocol are:
-   - **Syntax:** 
-      - It specifies the structure or format of the data. It also specifies the order in which they are presented.
-   - **Semantics:** 
-      - It specifies the meaning of each section of bits.
-   - **Timing:** 
-      - Timing specifies two characteristics: When data should be sent and how fast it can be sent.
-   - **DHCP:** 
-      - DHCP is the Dynamic Host Configuration Protocol. It is an application layer protocol used to auto-configure devices on IP networks enabling them to use the TCP and UDP-based protocols. The DHCP servers auto-assign the IPs and other network configurations to the devices individually which enables them to communicate over the IP network. It helps to get the subnet mask, IP address and helps to resolve the DNS. It uses port 67 by default.
-   - **FTP :** 
-      - FTP is a File Transfer Protocol. It is an application layer protocol used to transfer files and data reliably and efficiently between hosts. It can also be used to download files from remote servers to your computer. It uses port 27 by default.
-   - **ICMP :** 
-      - ICMP is the Internet Control Message Protocol. It is a network layer protocol used for error handling. It is mainly used by network devices like routers for diagnosing the network connection issues and crucial for error reporting and testing if the data is reaching the preferred destination in time. It uses port 7 by default.
-   - **ARP :** 
-      - ARP is Address Resolution Protocol. It is a network-level protocol used to convert the logical address i.e. IP address to the device's physical address i.e. MAC address. It can also be used to get the MAC address of devices when they are trying to communicate over the local network.
-   - **RIP :** 
-      - RIP stands for Routing Information Protocol. It is accessed by the routers to send data from one network to another. RIP is a dynamic protocol which is used to find the best route from source to the destination over a network by using the hop count algorithm. Routers use this protocol to exchange the network topology information. This protocol can be used by small or medium-sized networks.
+Each direction of a TCP connection is closed separately, which is why closing takes four segments.
 
-### MAC address and IP address `Imp` :
-   - Both MAC (Media Access Control) Address and IP Address are used to uniquely define a device on the internet. NIC Card’s Manufacturer provides the MAC Address, on the other hand Internet Service Provider provides IP Address.
-   - The main difference between MAC and IP address is that MAC Address is used to ensure the physical address of a computer. It uniquely identifies the devices on a network. While IP addresses are used to uniquely identify the connection of a network with that device taking part in a network.
+```mermaid
+sequenceDiagram
+    participant A as Active closer
+    participant B as Passive closer
+    A->>B: FIN
+    B->>A: ACK
+    Note over B: May still send remaining data
+    B->>A: FIN
+    A->>B: ACK
+    Note over A: Waits in TIME_WAIT before fully closing
+```
 
-### Ipconfig and Ifconfig :
-   - **Ipconfig :**
-      - Internet Protocol Configuration, It is a command used in Microsoft operating systems to view and configure network interfaces 
-   - **Ifconfig :**
-      - Interface Configuration, It is a command used in MAC, Linux, UNIX operating systems to view and configure network interfaces 
-       
-### Firewall :
-   - The firewall is a network security system that is used to monitor the incoming and outgoing traffic and blocks the same based on the firewall security policies. It acts as a wall between the internet (public network) and the networking devices (a private network). It is either a hardware device, software program, or a combination of both. It adds a layer of security to the network
+The side that closes first waits in the **TIME_WAIT** state for twice the maximum segment lifetime. This lets it resend the final ACK if the other side's FIN is retransmitted, and ensures that stray segments from this connection expire before the same address and port pair is reused.
 
-# Important Key Points 
-1. **What happens when you enter google.com in the web browser? `Most Imp` :**
-- **Steps**
-   - Check the browser cache first if the content is fresh and present in the cache display the same.
-   - If not, the browser checks if the IP of the URL is present in the cache (browser and OS) if not then requests the OS to do a DNS lookup using UDP to get the corresponding IP address of the URL from the DNS server to establish a new TCP connection.
-   - A new TCP connection is set between the browser and the server using three-way handshaking.
-   - An HTTP request is sent to the server using the TCP connection.
-   - The web servers running on the Servers handle the incoming HTTP request and send the HTTP response.
-   - The browser processes the HTTP response sent by the server and may close the TCP connection or reuse the same for future requests.
-   - If the response data is cacheable then browsers cache the same.
-   - Browser decodes the response and renders the content.
+### How TCP achieves reliability
 
-2. **Hub:** 
-   - Hub is a networking device which is used to transmit the signal to each port (except one port) to respond from which the signal was received. Hub is operated on a Physical layer. In this packet filtering is not available. It is of two types: Active Hub, Passive Hub. 
-- **Switch:**
-   - Switch is a network device which is used to enable the connection establishment and connection termination on the basis of need. Switch is operated on the Data link layer. In this packet filtering is available. It is a type of full duplex transmission mode and it is also called an efficient bridge. 
+- **Sequence numbers** on every byte, so the receiver can order data and discard duplicates.
+- **Cumulative acknowledgements** that tell the sender the next byte expected.
+- **Retransmission** when an acknowledgement does not arrive before a timer expires, or when three duplicate ACKs indicate a lost segment (fast retransmit).
+- A **checksum** to detect corrupted segments.
 
-3. A **subnet** is a network inside a network achieved by the process called subnetting which helps divide a network into subnets. It is used for getting a higher routing efficiency and enhances the security of the network. It reduces the time to extract the host address from the routing table.
+Reference: [RFC 9293, Transmission Control Protocol](https://datatracker.ietf.org/doc/html/rfc9293).
 
-4. **The reliability of a network can be measured by the following factors:** 
-   - **Downtime:** 
-      - The downtime is defined as the required time to recover.
-   - **Failure Frequency:** 
-      - It is the frequency when it fails to work the way it is intended.
-   - **Catastrophe:** 
-      - It indicates that the network has been attacked by some unexpected event such as fire, earthquake. 
- 
-5. There are mainly two criteria which make a network effective and efficient:
-   - **Performance :**
-      - performance can be measured in many ways like transmit time and response time.
-   - **Reliability:**
-      - Reliability is measured by frequency of failure.
-   - **Robustness:**
-      - Robustness specifies the quality or condition of being strong and in good condition.
-   - **Security:**
-      - It specifies how to protect data from unauthorized access and viruses. 
+## 5. Flow control and congestion control
 
-6. **Node and Link :** 
-   - A network is a connection setup of two or more computers directly connected by some physical mediums like optical fiber or coaxial cable. This physical medium of connection is known as a link, and the computers that it is connected to are known as nodes. 
+These solve different problems and are often confused.
 
-7. **Gateway and router :** 
-   - A node that is connected to two or more networks is commonly known as a gateway. It is also known as a router. It is used to forward messages from one network to another. **Both the gateway and router regulate the traffic in the network.** 
-   - **Differences between gateway and router:** 
-      - A router sends the data between two similar networks while gateway sends the data between two dissimilar networks.
+| Aspect | Flow control | Congestion control |
+| --- | --- | --- |
+| Protects | The receiver from being overrun | The network from being overloaded |
+| Signal | Receive window advertised by the receiver in every ACK | Packet loss or delay inferred by the sender |
+| Variable | `rwnd` (receive window) | `cwnd` (congestion window) |
+| Scope | End to end between the two hosts | The path between them, shared with other flows |
 
-8. **NIC `Imp` :** 
-   - NIC stands for **Network Interface Card**. It is a peripheral card attached to the PC to connect to a network. Every NIC has its own MAC address that identifies the PC on the network. It provides a wireless connection to a local area network. NICs were mainly used in desktop computers. 
+The sender may have at most `min(rwnd, cwnd)` bytes of unacknowledged data outstanding. Flow control uses a **sliding window**: as the receiving application reads data, the window opens and the sender may send more.
 
-9. **POP3 stands for Post Office Protocol version3.** POP is responsible for accessing the mail service on a client machine. POP3 works on two models such as Delete mode and Keep mode. 
+Classic TCP congestion control has these phases:
 
-10. **Private IP Address :**
-   - There are three ranges of IP addresses that have been reserved for IP addresses. They are not valid for use on the internet. If you want to access the internet on these private IPs, you must use a proxy server or NAT server. 
-- **Public IP Address :**
-   - A public IP address is an address taken by the Internet Service Provider which facilitates communication on the internet. 
+- **Slow start** - `cwnd` starts small and roughly doubles every round trip until it reaches the slow-start threshold `ssthresh`.
+- **Congestion avoidance** - `cwnd` grows by about one segment per round trip (additive increase).
+- **Fast retransmit and fast recovery** - on three duplicate ACKs the lost segment is resent immediately, `ssthresh` is set to about half of `cwnd`, and sending continues from the reduced window (multiplicative decrease).
+- **Timeout** - a retransmission timeout is treated as severe congestion: `ssthresh` is set to about half of the current window, `cwnd` is reset to its minimum and slow start begins again.
 
-11. **RAID ( Redundant Array of Inexpensive/Independent Disks):** 
-   - It is a method to provide Fault Tolerance by using multiple Hard Disc Drives. 
+```mermaid
+stateDiagram-v2
+    [*] --> SlowStart
+    SlowStart --> CongestionAvoidance: cwnd reaches ssthresh
+    SlowStart --> FastRecovery: three duplicate ACKs
+    CongestionAvoidance --> FastRecovery: three duplicate ACKs
+    FastRecovery --> CongestionAvoidance: new data acknowledged
+    CongestionAvoidance --> SlowStart: timeout
+    FastRecovery --> SlowStart: timeout
+```
 
-12. **Netstat :** 
-   - It is a command line utility program. It gives useful information about the current TCP/IP setting of a connection.
+This pattern is called AIMD (additive increase, multiplicative decrease). Newer algorithms such as CUBIC and BBR change how the window grows or how congestion is detected, but the goal is the same: use the available capacity without collapsing the network.
 
-13. **Ping :** 
-   - The "ping" is a utility program that allows you to check the connectivity between the network devices. You can ping devices using its IP address or name.  
+## 6. HTTP and its versions
 
-14. The processes on each machine that communicate at a given layer are called **peer-peer processes (P2P)**.
+HTTP is a request-response application protocol. A request has a method, a target, headers and an optional body; a response has a status code, headers and an optional body. HTTP is **stateless**: each request is independent, so state such as a login is carried by cookies or tokens sent with every request.
 
-15.**Unicasting :** 
-   - If the message is sent to a single node from the source then it is known as unicasting. This is commonly used in networks to establish a new connection. 
+**Methods.** `GET` reads, `POST` creates or triggers processing, `PUT` replaces a resource, `PATCH` partially updates it, `DELETE` removes it. A method is **safe** if it does not change server state (`GET`, `HEAD`) and **idempotent** if repeating it has the same effect as doing it once (`GET`, `PUT`, `DELETE`, but not `POST`). Idempotency decides whether a client can retry safely.
 
-- **Anycasting :** 
-   - If the message is sent to any of the nodes from the source then it is known as anycasting. It is mainly used to get the content from any of the servers in the Content Delivery System. 
+**Status code classes.** `1xx` informational, `2xx` success (`200 OK`, `201 Created`, `204 No Content`), `3xx` redirection (`301 Moved Permanently`, `304 Not Modified`), `4xx` client error (`400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `429 Too Many Requests`), `5xx` server error (`500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout`).
 
-- **Multicasting :** 
-   - If the message is sent to a subset of nodes from the source then it is known as multicasting. Used to send the same data to multiple receivers. 
+| Aspect | HTTP/1.1 | HTTP/2 | HTTP/3 |
+| --- | --- | --- | --- |
+| Transport | TCP | TCP | QUIC over UDP |
+| Format | Text | Binary frames | Binary frames |
+| Concurrency | One request at a time per connection; browsers open several connections | Many streams multiplexed on one connection | Many streams multiplexed on one connection |
+| Header compression | None | HPACK | QPACK |
+| Head-of-line blocking | At the application level: a slow response blocks those behind it | Removed at the HTTP level, remains at the TCP level: one lost packet stalls all streams | Removed: loss on one stream does not stall the others |
+| Encryption | Optional | Optional in the specification, required by browsers | Always, TLS 1.3 is built into QUIC |
+| Connection setup | TCP handshake, then TLS | TCP handshake, then TLS | Combined transport and TLS handshake |
 
-- **Broadcasting :** 
-   - If the message is sent to all the nodes in a network from a source then it is known as broadcasting. DHCP and ARP in the local network use broadcasting
+HTTP/3 also supports **connection migration**: a QUIC connection is identified by a connection ID rather than by the address and port pair, so it can survive a switch from Wi-Fi to mobile data.
+
+References: [RFC 9110, HTTP Semantics](https://datatracker.ietf.org/doc/html/rfc9110) and [MDN, HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP).
+
+## 7. HTTPS and the TLS handshake
+
+HTTPS is HTTP sent over TLS. TLS provides three guarantees:
+
+- **Confidentiality** - data is encrypted, so an eavesdropper cannot read it.
+- **Integrity** - any modification in transit is detected.
+- **Authentication** - the client verifies it is talking to the genuine server through its certificate.
+
+TLS uses both kinds of cryptography. **Asymmetric** cryptography (a public and private key pair) is used during the handshake to authenticate the server and agree on a shared secret. **Symmetric** cryptography (one shared key) then encrypts the actual data, because it is much faster.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: ClientHello with supported cipher suites and key share
+    S->>C: ServerHello with chosen cipher suite and key share
+    Note over C,S: Both derive handshake keys. Later messages are encrypted.
+    S->>C: Certificate
+    S->>C: CertificateVerify, a signature made with the private key
+    S->>C: Finished
+    Note over C: Validates the certificate chain and the signature
+    C->>S: Finished
+    Note over C,S: Application data encrypted with symmetric session keys
+```
+
+The diagram shows TLS 1.3, which completes in one round trip. TLS 1.2 needs two.
+
+**Certificate validation.** The client checks that the certificate is signed by a chain leading to a certificate authority it already trusts, that the name in the certificate matches the host it asked for, that the current date is within the validity period, and that the certificate has not been revoked. The `CertificateVerify` signature proves the server holds the private key matching the certificate.
+
+**Forward secrecy.** TLS 1.3 always uses an ephemeral Diffie-Hellman key exchange. Session keys are derived from temporary values that are discarded, so recording traffic today and stealing the server's private key later does not allow decryption.
+
+Reference: [RFC 8446, TLS 1.3](https://datatracker.ietf.org/doc/html/rfc8446).
+
+## 8. IP addressing, subnetting, CIDR and NAT
+
+An **IPv4** address is 32 bits, written as four decimal numbers (`192.168.10.77`). An **IPv6** address is 128 bits, written in hexadecimal groups. An address has a **network part** and a **host part**; the **subnet mask** or **prefix length** says where the split is.
+
+**CIDR** notation writes the prefix length after a slash: `192.168.10.0/24` means the first 24 bits identify the network. A prefix of length `n` contains `2^(32 - n)` addresses. In a normal subnet the first address is the network address and the last is the broadcast address, so `2^(32 - n) - 2` are usable for hosts.
+
+| Prefix | Subnet mask | Addresses | Usable hosts |
+| --- | --- | --- | --- |
+| /24 | 255.255.255.0 | 256 | 254 |
+| /25 | 255.255.255.128 | 128 | 126 |
+| /26 | 255.255.255.192 | 64 | 62 |
+| /27 | 255.255.255.224 | 32 | 30 |
+| /28 | 255.255.255.240 | 16 | 14 |
+| /30 | 255.255.255.252 | 4 | 2 |
+
+**Worked example.** Which subnet does `192.168.10.77/26` belong to?
+
+- A /26 has blocks of 64 addresses, so the subnets of `192.168.10.0/24` start at `.0`, `.64`, `.128` and `.192`.
+- 77 falls in the block starting at 64, so the network address is `192.168.10.64`.
+- The broadcast address is `192.168.10.127` and usable hosts are `192.168.10.65` to `192.168.10.126`.
+
+**Private address ranges** (not routable on the public Internet): `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. `127.0.0.0/8` is loopback.
+
+### NAT
+
+Network address translation lets many devices with private addresses share one public address. The common form, port address translation, rewrites the source IP and port of outgoing packets and remembers the mapping so that replies can be translated back.
+
+```mermaid
+flowchart LR
+    H1["Host 192.168.1.10 port 50000"] --> NAT["NAT router with public IP 203.0.113.5"]
+    H2["Host 192.168.1.11 port 50000"] --> NAT
+    NAT -->|"source rewritten to 203.0.113.5 port 40001"| S["Internet server"]
+    NAT -->|"source rewritten to 203.0.113.5 port 40002"| S
+```
+
+NAT conserves IPv4 addresses and hides internal addressing. Its drawbacks are that it breaks the end-to-end model: hosts behind NAT cannot receive unsolicited inbound connections without port forwarding or traversal techniques, which complicates peer-to-peer applications.
+
+## 9. ARP, DHCP and routing
+
+**ARP (Address Resolution Protocol)** finds the MAC address for an IPv4 address on the local network. The sender broadcasts "who has this IP address"; the owner replies directly with its MAC address, and the result is kept in an ARP cache. If the destination is on another network, the host uses ARP to find the MAC address of its **default gateway** and sends the frame there. The IP addresses in a packet stay the same from end to end (apart from NAT), while the MAC addresses change at every hop.
+
+**DHCP (Dynamic Host Configuration Protocol)** configures a host automatically when it joins a network. The exchange has four messages, often remembered as DORA:
+
+1. **Discover** - the client broadcasts a request for configuration.
+2. **Offer** - a server offers an address.
+3. **Request** - the client requests the offered address.
+4. **Acknowledge** - the server confirms.
+
+The client receives an IP address, subnet mask, default gateway, DNS servers and a **lease time** after which the address must be renewed.
+
+**Routing.** A router forwards each packet by looking up the destination address in its routing table and choosing the entry with the **longest matching prefix**; a **default route** catches everything else. Each router decrements the packet's TTL (hop limit) and discards the packet when it reaches zero, which stops loops and is what `traceroute` uses to discover the path. Routing tables are built by routing protocols: interior protocols such as OSPF (link state) and RIP (distance vector) work within one organisation's network, and BGP (path vector) exchanges routes between the autonomous systems that make up the Internet.
+
+| Aspect | Switch | Router |
+| --- | --- | --- |
+| Layer | Data link (2) | Network (3) |
+| Forwards based on | MAC address | IP address |
+| Connects | Devices within one network | Different networks |
+| Table | MAC address table, learned from traffic | Routing table, configured or learned from routing protocols |
+| Broadcasts | Forwards them within the network | Does not forward them between networks |
+
+## 10. Load balancers, WebSockets and CDNs
+
+### Load balancers
+
+A load balancer spreads requests across several servers, removes unhealthy servers using **health checks**, and lets you add capacity without clients noticing.
+
+| Aspect | Layer 4 load balancer | Layer 7 load balancer |
+| --- | --- | --- |
+| Decides using | IP addresses and ports | HTTP content: host, path, headers, cookies |
+| Understands requests | No, it forwards connections | Yes, it parses each request |
+| TLS | Usually passed through | Usually terminated at the balancer |
+| Features | Fast, protocol-agnostic | Path-based routing, cookie-based stickiness, header rewriting, retries |
+| Cost per connection | Lower | Higher |
+
+Common algorithms: round robin, weighted round robin, least connections and hashing on a client attribute (useful for session affinity or cache locality). Sticky sessions keep a client on one server; keeping servers stateless and storing session data in a shared store is usually the better design.
+
+### WebSockets
+
+A WebSocket is a long-lived, full-duplex connection over a single TCP connection. It starts as an HTTP request with an `Upgrade: websocket` header; the server answers `101 Switching Protocols`, and from then on either side can send messages at any time.
+
+| Aspect | Long polling | Server-Sent Events | WebSocket |
+| --- | --- | --- | --- |
+| Direction | Server to client, one response per request | Server to client only | Both directions |
+| Connection | Reopened after every response | One long-lived HTTP response | One long-lived upgraded connection |
+| Overhead per message | Full HTTP request and response | Small | Small frame header |
+| Good for | Occasional updates, maximum compatibility | Feeds and notifications | Chat, collaboration, games |
+
+Because WebSocket connections are long-lived and stateful, they need care at scale: load balancers must support the upgrade, and a message for a user must be routed to whichever server holds that user's connection, usually through a publish-subscribe system.
+
+### CDNs
+
+A content delivery network is a set of **edge servers** placed close to users that cache content from an **origin** server.
+
+- A user's request is directed to a nearby edge, typically through DNS or anycast routing.
+- On a **cache hit** the edge answers directly. On a **cache miss** it fetches from the origin, stores the response and then serves it.
+- How long content stays cached is controlled by headers such as `Cache-Control`; content can also be removed explicitly (invalidation or purge).
+- Benefits: lower latency, less load on the origin and better resilience to traffic spikes.
+- Best suited to static assets such as images, scripts, stylesheets and video segments. Versioned file names make long cache lifetimes safe.
+
+## Top 25 Interview Questions
+
+**1. What are the layers of the OSI model and what does each do?**
+
+From top to bottom: Application (services for programs), Presentation (format and encryption), Session (dialogue management), Transport (process-to-process delivery with ports), Network (addressing and routing between networks), Data link (delivery between adjacent nodes using MAC addresses) and Physical (bits on the medium). Each layer uses the service of the layer below and adds its own header.
+
+*Strong answer signals:* Gives a protocol or device for the main layers and explains encapsulation, rather than reciting names from a mnemonic.
+
+**2. How does the TCP/IP model differ from the OSI model?**
+
+TCP/IP has four layers: Application, Transport, Internet and Link. Its application layer covers the top three OSI layers, and its link layer covers the bottom two. OSI is a reference model; TCP/IP describes the protocols actually used on the Internet.
+
+*Strong answer signals:* Maps the layers correctly and acknowledges that protocols such as TLS and ARP do not fit one OSI layer neatly.
+
+**3. What is the difference between TCP and UDP, and when would you use UDP?**
+
+TCP is connection-oriented and provides reliable, ordered delivery of a byte stream with flow and congestion control. UDP is connectionless and sends independent datagrams with no delivery or ordering guarantee and a smaller header. UDP fits small request-reply exchanges such as DNS, real-time media where late data is useless, and protocols that build their own reliability such as QUIC.
+
+*Strong answer signals:* Justifies the choice from application requirements and knows TCP is a byte stream without message boundaries.
+
+**4. What is the difference between a MAC address and an IP address?**
+
+A MAC address identifies a network interface on its local link and is used at the data link layer. An IP address is a logical address used at the network layer to route packets between networks, and it changes when a device moves to another network. As a packet crosses the Internet its IP addresses stay the same while the frame's MAC addresses are rewritten at each hop.
+
+*Strong answer signals:* Explains why both are needed and what changes hop by hop.
+
+**5. What is DNS and how does a name get resolved?**
+
+DNS translates host names to IP addresses. The client asks a recursive resolver, which, unless it has a cached answer, queries a root server, then the TLD server, then the domain's authoritative server, following referrals. The answer is cached at each level for the record's TTL.
+
+*Strong answer signals:* Distinguishes the recursive resolver from authoritative servers, mentions caching and TTL, and knows the main record types.
+
+**6. What happens when you type a URL into a browser and press Enter?**
+
+The browser parses the URL and checks its caches. It resolves the host name through DNS, opens a TCP connection, performs a TLS handshake for HTTPS and sends the HTTP request. The request typically passes through a load balancer to an application server, which returns a response. The browser parses the HTML, requests sub-resources and renders the page.
+
+*Strong answer signals:* Gives an ordered walk through the layers, mentions caching and connection reuse, and can go deeper on any step when asked.
+
+**7. Explain the TCP three-way handshake. Why three steps?**
+
+The client sends SYN with its initial sequence number, the server replies with SYN-ACK carrying its own sequence number and acknowledging the client's, and the client sends an ACK. Three messages are the minimum for both sides to have their sequence numbers acknowledged. With only two, the server could not confirm that the client received its sequence number, and an old duplicate SYN could create an unwanted connection.
+
+*Strong answer signals:* Explains the purpose (synchronising sequence numbers in both directions), not just the packet names.
+
+**8. How is a TCP connection closed, and what is TIME_WAIT?**
+
+Each direction is closed independently: one side sends FIN and receives an ACK, then the other side sends its FIN and receives an ACK. The side that closed first stays in TIME_WAIT for twice the maximum segment lifetime so it can re-acknowledge a retransmitted FIN and so old segments expire before the same connection identifiers are reused.
+
+*Strong answer signals:* Knows why there are four segments (half-close) and gives both reasons for TIME_WAIT.
+
+**9. How does TCP provide reliable delivery?**
+
+Every byte has a sequence number and the receiver sends cumulative acknowledgements. The sender retransmits when a timer expires or when it receives three duplicate ACKs. A checksum detects corruption, and sequence numbers let the receiver reorder segments and drop duplicates.
+
+*Strong answer signals:* Mentions both retransmission triggers and separates reliability from flow and congestion control.
+
+**10. What is the difference between flow control and congestion control?**
+
+Flow control prevents the sender from overwhelming the receiver; the receiver advertises a window based on its free buffer space. Congestion control prevents the sender from overloading the network; the sender maintains a congestion window that it adjusts from signs of loss or delay. The amount of unacknowledged data is limited by the smaller of the two windows.
+
+*Strong answer signals:* States who sets each window and that the effective window is the minimum of both.
+
+**11. Explain slow start, congestion avoidance and fast retransmit.**
+
+In slow start the congestion window grows exponentially from a small value until it reaches a threshold. In congestion avoidance it grows linearly. Three duplicate ACKs trigger fast retransmit of the missing segment and the window is roughly halved; a timeout is treated more severely and the window is reset to its minimum, followed by slow start again.
+
+*Strong answer signals:* Describes AIMD, explains why duplicate ACKs and timeouts are treated differently, and is aware that modern stacks use other algorithms such as CUBIC or BBR.
+
+**12. What do idempotent and safe mean for HTTP methods?**
+
+A safe method does not modify server state; `GET` and `HEAD` are safe. An idempotent method has the same effect whether it is sent once or several times; `GET`, `PUT` and `DELETE` are idempotent, `POST` is not. Idempotency matters because clients and proxies can retry idempotent requests after a failure without causing duplicate effects.
+
+*Strong answer signals:* Connects idempotency to retries and explains how to make a `POST` safe to retry, for example with an idempotency key.
+
+**13. HTTP is stateless. How do websites keep you logged in?**
+
+The server issues a session identifier or a signed token after login. The browser sends it with every request, usually in a cookie, and the server uses it to find the session or validate the token. Session data is either stored on the server side in a shared store or carried inside the token itself.
+
+*Strong answer signals:* Compares server-side sessions with self-contained tokens and mentions cookie protections such as `HttpOnly` and `Secure`.
+
+**14. Compare HTTP/1.1, HTTP/2 and HTTP/3.**
+
+HTTP/1.1 is text-based and handles one request at a time per connection, so browsers open several connections. HTTP/2 uses binary framing to multiplex many streams over one TCP connection and compresses headers, but a lost TCP packet still stalls every stream. HTTP/3 runs over QUIC on UDP, where streams are independent, encryption is built in, and connection setup takes fewer round trips.
+
+*Strong answer signals:* Explains head-of-line blocking at both the HTTP and TCP levels and why moving to QUIC was needed to remove it.
+
+**15. How does HTTPS work?**
+
+HTTPS runs HTTP over TLS. During the TLS handshake the client and server agree on a cipher suite, the server proves its identity with a certificate, and both sides derive shared session keys through a key exchange. After that, all HTTP data is encrypted and integrity-protected with symmetric keys.
+
+*Strong answer signals:* Names the three guarantees (confidentiality, integrity, authentication) and explains how the certificate is validated.
+
+**16. Why does TLS use both symmetric and asymmetric encryption?**
+
+Asymmetric cryptography solves key distribution and authentication: it lets two parties who have never met agree on a secret and lets the server prove its identity. It is too slow for bulk data. Symmetric encryption is fast, so the handshake uses asymmetric operations only to establish a symmetric session key, which then protects the traffic.
+
+*Strong answer signals:* Explains the role of each, and mentions ephemeral key exchange and forward secrecy.
+
+**17. How many hosts fit in a /26 network, and what are its subnet mask and address range?**
+
+A /26 leaves 6 host bits, giving 64 addresses and 62 usable hosts after removing the network and broadcast addresses. The mask is 255.255.255.192. For example, `192.168.10.64/26` has usable hosts `.65` to `.126` and broadcast address `.127`.
+
+*Strong answer signals:* Computes from the number of host bits and can find the network address for an arbitrary host address.
+
+**18. What are private IP addresses and how does NAT work?**
+
+Private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) are reserved for internal use and are not routed on the public Internet. A NAT device rewrites the source address and port of outgoing packets to its public address, records the mapping, and reverses it for replies. This lets many hosts share one public address.
+
+*Strong answer signals:* Explains the translation table keyed by port and names a drawback, such as difficulty accepting inbound connections.
+
+**19. What do ARP and DHCP do?**
+
+ARP resolves an IPv4 address to a MAC address on the local network using a broadcast request and a direct reply, and caches the result. DHCP assigns a host its IP address, subnet mask, default gateway and DNS servers through the Discover, Offer, Request, Acknowledge exchange, with a lease that must be renewed.
+
+*Strong answer signals:* Knows that for a remote destination the host resolves the gateway's MAC address, and why DHCP discovery has to be a broadcast.
+
+**20. What is the difference between a switch and a router, and how does a router choose where to send a packet?**
+
+A switch forwards frames within one network using MAC addresses it has learned. A router forwards packets between networks using IP addresses. A router picks the routing-table entry with the longest prefix matching the destination, falling back to the default route.
+
+*Strong answer signals:* Mentions longest-prefix match and TTL, and can name interior and exterior routing protocols.
+
+**21. What is the difference between a layer 4 and a layer 7 load balancer?**
+
+A layer 4 balancer routes by IP address and port without inspecting content, so it is fast and works for any TCP or UDP protocol. A layer 7 balancer parses HTTP and can route by host, path, header or cookie, terminate TLS, and apply retries and rewrites, at higher processing cost.
+
+*Strong answer signals:* Chooses between them for a given scenario and mentions health checks and session affinity.
+
+**22. When would you use WebSockets instead of polling or Server-Sent Events?**
+
+Use WebSockets when both client and server need to send messages at any time with low latency, as in chat or collaborative editing. Server-Sent Events are simpler when updates flow only from server to client. Polling is acceptable for infrequent updates. WebSockets hold a connection open per client, which affects load balancing and scaling.
+
+*Strong answer signals:* Describes the upgrade handshake and the operational cost of many long-lived stateful connections.
+
+**23. What is a CDN and how does it speed up a site?**
+
+A CDN caches content on edge servers near users. Requests are routed to a nearby edge, which serves cached content directly or fetches it from the origin on a miss. This cuts round-trip distance, reduces origin load and absorbs traffic spikes.
+
+*Strong answer signals:* Covers cache control and invalidation, and separates what is cacheable from what is not.
+
+**24. What is head-of-line blocking?**
+
+It is when the item at the front of a queue delays everything behind it. In HTTP/1.1 a slow response blocks later requests on the same connection. HTTP/2 multiplexing removes that, but because all streams share one TCP connection, a lost packet delays all of them until it is retransmitted. QUIC gives each stream independent delivery, so loss affects only the stream it belongs to.
+
+*Strong answer signals:* Identifies the layer at which the blocking occurs in each HTTP version.
+
+**25. A user reports that your service is unreachable or slow. How do you troubleshoot?**
+
+Work through the layers and narrow the scope. Check whether the problem affects everyone or one region or client. Verify DNS resolution, then basic reachability and the path (`ping`, `traceroute`), then whether the port accepts connections and the TLS handshake succeeds, then the HTTP response and its timing. On the server side, check load balancer health checks, error rates, latency of dependencies and resource saturation.
+
+*Strong answer signals:* Follows a systematic order, separates network problems from application problems, and names the tool used at each step.
+
+## Further reading in this folder
+
+- [Computer networking notes (PDF)](computer-networking-notes.pdf) - longer course-style notes
+- [Computer networks tutorial (PDF)](cn-tutorialspoint.pdf) - reference tutorial covering topologies, layers and protocols
+
+Related pages: [Operating systems](../operating-systems/README.md), [DBMS and SQL](../dbms-and-sql/README.md), [OOP and concurrency](../oops-and-concurrency/README.md).

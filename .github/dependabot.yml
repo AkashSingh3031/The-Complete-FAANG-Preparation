@@ -1,0 +1,28 @@
+# Dependabot configuration.
+#
+# The repository's own tooling is two small manifests: GitHub Actions workflows and
+# scripts/requirements.txt. Those are kept up to date.
+#
+# The sample projects under content/projects/ are learning material pinned to the versions
+# they were written against, so no version-update pull requests are configured for them.
+#
+# Note: this file controls version updates only. Dependabot *security alerts* are a
+# repository setting and are raised from any package.json it finds, including the two
+# reference-only apps in content/projects/legacy-archive/ (their lockfiles were removed in
+# Phase 2, which removes the transitive-dependency alerts). To silence the rest, dismiss
+# them in the Security tab or disable alerts for those manifests in the repository settings.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: "pip"
+    directory: "/scripts"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore"

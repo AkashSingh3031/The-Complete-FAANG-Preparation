@@ -14,6 +14,7 @@ What "verified" means per language (be precise about this when quoting results):
   SQL       executed with `sqlite3` against the nearest schema.sql + seed.sql
   Problems  every folder holding `tests.json` (flagship problems): each
             solution.{cpp,py,java} is BUILT AND RUN against every test case
+  pytest    every `test_*.py` suite under content/ is EXECUTED
 
 Only the "Problems" check executes code against expected output. Everything
 else is a compile/parse-level check.
@@ -281,12 +282,29 @@ def check_problem(d: Path) -> list[tuple[str, bool, str]]:
     return results
 
 
+def run_pytest() -> dict:
+    """Run every pytest suite under content/ (the LLD machine-coding designs)."""
+    import re
+
+    if not any(CONTENT.rglob("test_*.py")):
+        return {"total": 0, "passed": 0, "failed": [], "skipped": []}
+    code, out = run([sys.executable, "-m", "pytest", str(CONTENT), "-q", "-p", "no:cacheprovider"], cwd=ROOT, timeout=600)
+    tail = out.strip().splitlines()[-1] if out.strip() else ""
+    passed = int(m.group(1)) if (m := re.search(r"(\d+) passed", tail)) else 0
+    failed_n = int(m.group(1)) if (m := re.search(r"(\d+) failed", tail)) else 0
+    errors_n = int(m.group(1)) if (m := re.search(r"(\d+) errors?", tail)) else 0
+    fails = [(ln.split(" ")[1], "pytest " + ln.split(" ")[0]) for ln in out.splitlines() if ln.startswith(("FAILED ", "ERROR "))]
+    if code != 0 and not fails:
+        fails = [("pytest", tail or f"exit code {code}")]
+    return {"total": passed + failed_n + errors_n, "passed": passed, "failed": fails, "skipped": []}
+
+
 # ---------------------------------------------------------------- driver
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lang", nargs="*", default=["cpp", "python", "java", "js", "ts", "sql", "problems"])
+    ap.add_argument("--lang", nargs="*", default=["cpp", "python", "java", "js", "ts", "sql", "problems", "pytest"])
     ap.add_argument("--json")
     ap.add_argument("--max", type=int, default=25)
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
@@ -356,6 +374,9 @@ def main() -> None:
             "skipped": [],
             "folders": len(problem_dirs),
         }
+
+    if "pytest" in args.lang:
+        report["unit tests (pytest, executed)"] = run_pytest()
 
     total_fail = 0
     print(f"{'check':<44}{'total':>7}{'passed':>8}{'failed':>8}{'skipped':>9}")
