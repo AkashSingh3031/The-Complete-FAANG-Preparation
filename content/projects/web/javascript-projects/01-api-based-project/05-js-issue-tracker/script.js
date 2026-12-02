@@ -1,7 +1,7 @@
 document.getElementById('issueInputForm').addEventListener('submit', saveIssue);
 
 function fetchIssues () {
-    var issues = JSON.parse(localStorage.getItem('issues'));
+    var issues = JSON.parse(localStorage.getItem('issues')) || [];
     var issuesList = document.getElementById('issuesList');
     
     issuesList.innerHTML = '';
@@ -13,15 +13,25 @@ function fetchIssues () {
       var assignedTo = issues[i].assignedTo;
       var status = issues[i].status;
       
-      issuesList.innerHTML += '<div class="well">'+
-                              '<div class="labid"> <p><span class="label label-info">' + status + '</span></p>'+
-                              '<h6>Issue ID: ' + id + '</h6> </div>'+
-                              '<h3>' + desc + '</h3>'+
-                              '<p><span class="glyphicon glyphicon-time"></span> ' + severity + ' '+
-                              '<span class="glyphicon glyphicon-user"></span> ' + assignedTo + '</p>'+
-                              '<a href="#" id="closebtn" class="btn btn-warning" onclick="setStatusClosed(\''+id+'\')"><i class="far fa-times-circle"></i> Close</a> '+
-                              '<a href="#" id="delbtn" class="btn btn-danger" onclick="deleteIssue(\''+id+'\')"><i class="fas fa-trash"></i> Delete</a>'+
-                              '</div>';
+      // The values were typed by the user, so they are set with textContent
+      // and never parsed as HTML.
+      var well = document.createElement('div');
+      well.className = 'well';
+      well.innerHTML = '<div class="labid"> <p><span class="label label-info"></span></p>'+
+                       '<h6></h6> </div>'+
+                       '<h3></h3>'+
+                       '<p><span class="glyphicon glyphicon-time"></span> <span class="issue-severity"></span> '+
+                       '<span class="glyphicon glyphicon-user"></span> <span class="issue-assignee"></span></p>'+
+                       '<a href="#" id="closebtn" class="btn btn-warning"><i class="far fa-times-circle"></i> Close</a> '+
+                       '<a href="#" id="delbtn" class="btn btn-danger"><i class="fas fa-trash"></i> Delete</a>';
+      well.querySelector('.label').textContent = status;
+      well.querySelector('h6').textContent = 'Issue ID: ' + id;
+      well.querySelector('h3').textContent = desc;
+      well.querySelector('.issue-severity').textContent = severity;
+      well.querySelector('.issue-assignee').textContent = assignedTo;
+      well.querySelector('.btn-warning').addEventListener('click', setStatusClosed.bind(null, id));
+      well.querySelector('.btn-danger').addEventListener('click', deleteIssue.bind(null, id));
+      issuesList.appendChild(well);
     }
 }
 

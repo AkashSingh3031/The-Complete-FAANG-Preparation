@@ -44,7 +44,7 @@ const addNewNote = (txt = '') => {
     });
 
     textArea.value = txt;
-    noteTxt.innerHTML = txt;
+    noteTxt.textContent = txt;
 
     // edit btn event 
     editBtn.addEventListener('click', () => {
@@ -60,7 +60,7 @@ const addNewNote = (txt = '') => {
 
     textArea.addEventListener('change', (event) => {
         const value = event.target.value;
-        noteTxt.innerHTML = value;
+        noteTxt.textContent = value;
         if(note.value != ""){
             updateNote();
         }

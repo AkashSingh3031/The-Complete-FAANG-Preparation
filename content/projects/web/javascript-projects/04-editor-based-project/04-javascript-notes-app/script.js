@@ -34,7 +34,7 @@ function addNewNote(text = "") {
     const textArea = note.querySelector("textarea");
 
     textArea.value = text;
-    main.innerHTML = marked(text);
+    main.innerHTML = renderNote(text);
 
     editBtn.addEventListener("click", () => {
         main.classList.toggle("hidden");
@@ -50,12 +50,18 @@ function addNewNote(text = "") {
     textArea.addEventListener("input", (e) => {
         const { value } = e.target;
 
-        main.innerHTML = marked(value);
+        main.innerHTML = renderNote(value);
 
         updateLS();
     });
 
     document.body.appendChild(note);
+}
+
+// marked turns the note's Markdown into HTML; DOMPurify then strips anything
+// that could run script (event handlers, javascript: links, <script> tags).
+function renderNote(text) {
+    return DOMPurify.sanitize(marked(text));
 }
 
 function updateLS() {
