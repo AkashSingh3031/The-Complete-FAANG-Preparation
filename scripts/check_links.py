@@ -27,7 +27,8 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", ".ruff_cache"}
+# prepverse-docs holds the website's lessons; their "/docs/..." links are website paths, not repo files.
+SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", ".ruff_cache", "prepverse-docs"}
 SKIP_FILES = {"MIGRATION_MAP.md"}
 EXTERNAL = ("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "attachment:", "ftp://", "//")
 
