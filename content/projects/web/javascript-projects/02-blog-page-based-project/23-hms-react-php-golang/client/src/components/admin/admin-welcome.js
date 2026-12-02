@@ -10,6 +10,7 @@ import LogIn from "../loginIn";
 import AdminRoutes from "../../routes/adminRoutes";
 import LoginNav from "../LoginNav";
 import Cookies from "js-cookie";
+import cookieOptions from "../../cookieOptions";
 import PureLoginCard from "../PureLoginCard";
 import jwt from "jwt-decode";
 class AdminWelcome extends React.Component {
@@ -36,18 +37,18 @@ class AdminWelcome extends React.Component {
 
 			if (res.data.token) {
 				console.log(res.data.token);
-				Cookies.set("token", res.data.token);
+				Cookies.set("token", res.data.token, cookieOptions);
 
 				var name = jwt(res.data.token).name;
 				var id = jwt(res.data.token).Id;
 				var auth = jwt(res.data.token).authorized;
 				// sessionStorage.setItem("token", res.data.token);
 				// sessionStorage.setItem("auth", auth);
-				Cookies.set("auth", auth);
+				Cookies.set("auth", auth, cookieOptions);
 				// sessionStorage.setItem("username", name);
-				Cookies.set("username", name);
+				Cookies.set("username", name, cookieOptions);
 				// sessionStorage.setItem("user_id", id);
-				Cookies.set("user_id", id);
+				Cookies.set("user_id", id, cookieOptions);
 				this.setState({ redirectReq: true });
 			} else {
 				alert(res.data.message);

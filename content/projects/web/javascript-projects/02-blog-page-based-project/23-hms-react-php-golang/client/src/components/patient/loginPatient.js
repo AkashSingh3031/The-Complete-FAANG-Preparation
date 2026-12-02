@@ -12,6 +12,7 @@ import PatientRoutes from "../../routes/patientRoutes";
 import LoginCard from "../LoginCard";
 import jwt from "jwt-decode";
 import Cookies from "js-cookie";
+import cookieOptions from "../../cookieOptions";
 class PatientLogin extends React.Component {
 	constructor(props) {
 		super(props);
@@ -31,20 +32,20 @@ class PatientLogin extends React.Component {
 			console.log(res);
 			if (res.data.token) {
 				// sessionStorage.setItem("token", res.data.token);
-				Cookies.set("token", res.data.token);
+				Cookies.set("token", res.data.token, cookieOptions);
 				// sessionStorage.setItem("patientName", jwt(res.data.token).name);
-				Cookies.set("patientName", jwt(res.data.token).name);
+				Cookies.set("patientName", jwt(res.data.token).name, cookieOptions);
 				// sessionStorage.setItem("patient_id", jwt(res.data.token).Id);
-				Cookies.set("patient_id", jwt(res.data.token).Id);
+				Cookies.set("patient_id", jwt(res.data.token).Id, cookieOptions);
 				// sessionStorage.setItem("auth", jwt(res.data.token).auth);
-				Cookies.set("auth", jwt(res.data.token).auth);
+				Cookies.set("auth", jwt(res.data.token).auth, cookieOptions);
 
 				// 	sessionStorage.setItem(
 				// 		"patientName",
 				// 		res.data.patient_data.patient_name
 				// 	);
 				// sessionStorage.setItem("patientEmail", res.data.email)
-				Cookies.set("patientEmail", res.data.email);
+				Cookies.set("patientEmail", res.data.email, cookieOptions);
 				// 	sessionStorage.setItem(
 				// 		"patientContact",
 				// 		res.data.patient_data.phone
