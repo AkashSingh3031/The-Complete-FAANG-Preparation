@@ -12,6 +12,7 @@ import DoctorRoutes from "../../routes/doctorRoutes";
 import LoginCard from "../LoginCard";
 import jwt from "jwt-decode";
 import Cookies from "js-cookie";
+import cookieOptions from "../../cookieOptions";
 class DoctorLogin extends React.Component {
 	constructor(props) {
 		super(props);
@@ -30,13 +31,13 @@ class DoctorLogin extends React.Component {
 		axios.post("http://localhost:12347/login", this.state).then((res) => {
 			if (res.data.token) {
 				// sessionStorage.setItem("token", res.data.token);
-				Cookies.set("token", res.data.token);
+				Cookies.set("token", res.data.token, cookieOptions);
 				// sessionStorage.setItem("docName", jwt(res.data.token).name);
-				Cookies.set("docName", jwt(res.data.token).name);
+				Cookies.set("docName", jwt(res.data.token).name, cookieOptions);
 				// sessionStorage.setItem("doc_id", jwt(res.data.token).Id);
-				Cookies.set("doc_id", jwt(res.data.token).Id);
+				Cookies.set("doc_id", jwt(res.data.token).Id, cookieOptions);
 				// sessionStorage.setItem("auth", jwt(res.data.token).auth);
-				Cookies.set("auth", jwt(res.data.token).auth);
+				Cookies.set("auth", jwt(res.data.token).auth, cookieOptions);
 				this.setState({ docredirectReq: true });
 			} else {
 				alert(res.data.message);
