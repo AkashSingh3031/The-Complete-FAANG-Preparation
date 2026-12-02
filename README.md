@@ -11,6 +11,22 @@
 </p>
 
 <p align="center">
+  <a href="https://prepverse.vercel.app/"><b>Web portal: prepverse.vercel.app</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://prepverse.vercel.app/docs/getting-started/use-with-ai"><b>Use with AI / MCP</b></a>
+  &nbsp;·&nbsp;
+  <a href="#choose-your-level"><b>Pick a roadmap</b></a>
+</p>
+
+**Start in one step.** Read everything in the browser at [prepverse.vercel.app](https://prepverse.vercel.app/), or connect the hosted MCP server to your AI assistant with nothing to install or clone:
+
+```bash
+claude mcp add --transport http prepverse https://prepverse.vercel.app/mcp
+```
+
+Any MCP client that supports remote (Streamable HTTP) servers can use the same URL. More options, including the Agent Skills and the local server that runs your code, are under [Use it with an AI assistant](#use-it-with-an-ai-assistant).
+
+<p align="center">
   <img src="assets/images/faangm.gif" alt="FAANG / MAANG" width="560">
 </p>
 
@@ -105,7 +121,10 @@ Seven [Agent Skills](skills) and an [MCP server](mcp-server/README.md) turn this
 # install all seven skills (or one with --skill dsa-pattern-coach)
 npx skills add AkashSingh3031/The-Complete-FAANG-Preparation
 
-# MCP server, from a clone (see mcp-server/README.md for the build steps and other clients)
+# hosted MCP server: nothing to install (read-only; it cannot run your code or SQL)
+claude mcp add --transport http prepverse https://prepverse.vercel.app/mcp
+
+# local MCP server, from a clone (see mcp-server/README.md for the build steps and other clients)
 claude mcp add faang-prep -- node /absolute/path/to/mcp-server/build/src/index.js
 ```
 
@@ -119,7 +138,7 @@ claude mcp add faang-prep -- node /absolute/path/to/mcp-server/build/src/index.j
 | [`behavioral-star-coach`](skills/behavioral-star-coach/SKILL.md) | Audit behavioral stories against STAR / CARL |
 | [`study-plan-generator`](skills/study-plan-generator/SKILL.md) | Get a 2-week to 6-month plan for your level |
 
-The MCP server adds tools (`search_problems`, `evaluate_solution`, `run_sql_drill`, `generate_study_plan`, spaced-repetition tracking and more) and serves the same skills over MCP. It is not on npm yet, so `npx @prepverse/faang-mcp` works only after it is published; `npx skills add` needs these folders on the default branch.
+The local MCP server adds tools (`search_problems`, `evaluate_solution`, `run_sql_drill`, `generate_study_plan`, spaced-repetition tracking and more) and serves the same skills over MCP. The hosted server at `https://prepverse.vercel.app/mcp` offers the read-only tools (search, problem bundles with tests and solutions, project blueprints, study plans, SQL drill checking, skills) without code execution or progress tracking. It is not on npm yet, so `npx @prepverse/faang-mcp` works only after it is published; `npx skills add` needs these folders on the default branch.
 
 ## Verification
 
