@@ -58,10 +58,10 @@ function addNewNote(text = "") {
     document.body.appendChild(note);
 }
 
-// Notes are Markdown, not HTML: `sanitize` makes marked escape any raw HTML
-// in the note and drop javascript: links, so a note cannot run script.
+// marked turns the note's Markdown into HTML; DOMPurify then strips anything
+// that could run script (event handlers, javascript: links, <script> tags).
 function renderNote(text) {
-    return marked(text, { sanitize: true });
+    return DOMPurify.sanitize(marked(text));
 }
 
 function updateLS() {
