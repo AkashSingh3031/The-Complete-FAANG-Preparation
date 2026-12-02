@@ -247,7 +247,7 @@
           if (text[i] == '\n')
             document.getElementById("demo").innerHTML += '<br/>';
           else
-            document.getElementById("demo").innerHTML += text1[i].toUpperCase();
+            document.getElementById("demo").appendChild(document.createTextNode(text1[i].toUpperCase()));
         }
 
         document.getElementById("demo").innerHTML += "<br>";
@@ -260,7 +260,7 @@
           if (text[i] == '\n')
             document.getElementById("demo").innerHTML += '<br/>';
           else
-            document.getElementById("demo").innerHTML += text1[i].toLowerCase();
+            document.getElementById("demo").appendChild(document.createTextNode(text1[i].toLowerCase()));
         }
 
         document.getElementById("demo").innerHTML += "<br>";
@@ -294,7 +294,11 @@
         }
 
         document.getElementById("demo").innerHTML += "The frequency of each word in your text is <br>";
-        map1.forEach((value, key) => document.getElementById("demo").innerHTML += ((` ${key}:  ${value}`)) + "<br>");
+        map1.forEach((value, key) => {
+          // the word comes from the user, so add it as text, not HTML
+          document.getElementById("demo").appendChild(document.createTextNode(` ${key}:  ${value}`));
+          document.getElementById("demo").appendChild(document.createElement("br"));
+        });
         map1.clear();
         document.getElementById("demo").innerHTML += "---------------------------------------------------<br>";
       }

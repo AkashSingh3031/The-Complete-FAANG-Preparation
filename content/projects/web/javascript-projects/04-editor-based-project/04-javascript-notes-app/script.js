@@ -34,7 +34,7 @@ function addNewNote(text = "") {
     const textArea = note.querySelector("textarea");
 
     textArea.value = text;
-    main.innerHTML = marked(text);
+    main.innerHTML = renderNote(text);
 
     editBtn.addEventListener("click", () => {
         main.classList.toggle("hidden");
@@ -50,12 +50,18 @@ function addNewNote(text = "") {
     textArea.addEventListener("input", (e) => {
         const { value } = e.target;
 
-        main.innerHTML = marked(value);
+        main.innerHTML = renderNote(value);
 
         updateLS();
     });
 
     document.body.appendChild(note);
+}
+
+// Notes are Markdown, not HTML: `sanitize` makes marked escape any raw HTML
+// in the note and drop javascript: links, so a note cannot run script.
+function renderNote(text) {
+    return marked(text, { sanitize: true });
 }
 
 function updateLS() {

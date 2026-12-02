@@ -26,10 +26,15 @@
       .then(blob => blob.json())
       .then(data => cities.push(...data));
 
+    // treat what was typed as plain text, not as a regular expression
+    function escapeRegExp(text) {
+      return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
     function findMatches(wordToMatch, cities) {
       return cities.filter(place => {
         // here we need to figure out if the city or state matches what was searched
-        const regex = new RegExp(wordToMatch, 'gi');
+        const regex = new RegExp(escapeRegExp(wordToMatch), 'gi');
         return place.city.match(regex) || place.state.match(regex) || place.population.match(regex)
       });
     }
@@ -38,22 +43,42 @@
       return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
 
+    // builds "label + text" with every match wrapped in <span class="hl">,
+    // using text nodes so the typed value is never parsed as HTML
+    function highlighted(label, text, query) {
+      const span = document.createElement('span');
+      span.className = 'name';
+      span.appendChild(document.createTextNode(label));
+      if (!query) {
+        span.appendChild(document.createTextNode(text));
+        return span;
+      }
+      const regex = new RegExp(escapeRegExp(query), 'gi');
+      let last = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        span.appendChild(document.createTextNode(text.slice(last, match.index)));
+        const hl = document.createElement('span');
+        hl.className = 'hl';
+        hl.textContent = query;
+        span.appendChild(hl);
+        last = match.index + match[0].length;
+      }
+      span.appendChild(document.createTextNode(text.slice(last)));
+      return span;
+    }
+
     function displayMatches() {
-      const matchArray = findMatches(this.value, cities);
-      const html = matchArray.map(place => {
-        const regex = new RegExp(this.value, 'gi');
-        const cityName = place.city.replace(regex, `<span class="hl">${this.value}</span>`);
-        const stateName = place.state.replace(regex, `<span class="hl">${this.value}</span>`);
-        const population = place.population.replace(regex, `<span class="hl">${this.value}</span>`);
-        return `
-      <li>
-        <span class="name">cityName:- ${cityName}</span>
-        <span class="name">stateName:- ${stateName}</span>
-        <span class="name">population:- ${population}</span>
-      </li>
-    `;
-      }).join('');
-      suggestions.innerHTML = html;
+      const query = this.value;
+      const matchArray = findMatches(query, cities);
+      suggestions.textContent = '';
+      matchArray.forEach(place => {
+        const li = document.createElement('li');
+        li.appendChild(highlighted('cityName:- ', place.city, query));
+        li.appendChild(highlighted('stateName:- ', place.state, query));
+        li.appendChild(highlighted('population:- ', place.population, query));
+        suggestions.appendChild(li);
+      });
     }
 
     const searchInput = document.querySelector('.search');

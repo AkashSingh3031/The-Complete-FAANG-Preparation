@@ -12,20 +12,31 @@ const lowerLetters = "abcdefghijklmnopqrstuvwxyz";
 const numbers = "0123456789";
 const symbols = "!@#$%^&*()_+=";
 
+// The built-in pseudo-random generator is predictable, so passwords use the
+// browser's cryptographic one. Rejection sampling keeps every index equally likely.
+function randomIndex(max) {
+    const limit = Math.floor(0x100000000 / max) * max;
+    const buf = new Uint32Array(1);
+    do {
+        window.crypto.getRandomValues(buf);
+    } while (buf[0] >= limit);
+    return buf[0] % max;
+}
+
 function getLowercase() {
-    return lowerLetters[Math.floor(Math.random() * lowerLetters.length)];
+    return lowerLetters[randomIndex(lowerLetters.length)];
 }
 
 function getUppercase() {
-    return upperLetters[Math.floor(Math.random() * upperLetters.length)];
+    return upperLetters[randomIndex(upperLetters.length)];
 }
 
 function getNumber() {
-    return numbers[Math.floor(Math.random() * numbers.length)];
+    return numbers[randomIndex(numbers.length)];
 }
 
 function getSymbol() {
-    return symbols[Math.floor(Math.random() * symbols.length)];
+    return symbols[randomIndex(symbols.length)];
 }
 
 function generatePassword() {
@@ -77,7 +88,7 @@ function generateX() {
 
     if (xs.length === 0) return "";
 
-    return xs[Math.floor(Math.random() * xs.length)];
+    return xs[randomIndex(xs.length)];
 }
 
 generateEl.addEventListener("click", generatePassword);
