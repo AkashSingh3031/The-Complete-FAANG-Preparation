@@ -72,6 +72,9 @@ or its peers, in that location, this year.**
   than a precise figure.
 - **Pay ranges in job postings.** Some jurisdictions require employers to publish them, and
   many companies now include them. Check postings for the same role in those locations.
+- **Offer and stated-pay comparison calculators.** Model multi-year cash, equity vesting, and post-tax
+  take-home across currencies alongside stated-pay ranges (for example, the [Tivrin Offer Comparison
+  Calculator](https://tivrin.com/tools/offer-compare)).
 - **Recruiters.** Ask directly: "What is the compensation range for this level?" Many will
   tell you, and in some places they are required to.
 - **People in your network** who recently received offers at a similar level. Ask about ranges
